@@ -1,0 +1,126 @@
+/* One photographed backdrop supplies the refraction source on both routes. */
+.glass-site{
+  isolation:isolate;min-height:100vh;background:#fff;
+  --paper:#fff;--ink:#17201f;--muted:#4e5858;--line:#dce1df;--forest:#253330;
+  --glass-edge:rgb(38 54 51 / .13);--glass-ring:inset 0 1px 0 rgb(255 255 255 / .8);
+  --glass-lift:0 3px 12px -9px rgb(26 39 36 / .24);color:var(--ink)
+}
+/* A lens can mount as its section first enters the viewport. Keep a full viewport of image beyond each edge for Glisse to sample. */
+.glass-world{position:fixed;inset:-100vh 0 auto;z-index:-3;width:100%;height:300vh;object-fit:cover;object-position:50% 63%;filter:grayscale(.96);opacity:.2;pointer-events:none}
+.glass-site::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background:linear-gradient(155deg,#fff 8%,#ffffffa8 53%,#ffffff35 85%,#ffffffad)}
+/* Glisse supplies the lens, rim and live optics. The wash stays below real text and native links. */
+:where([data-material]){position:relative}
+[data-material]{
+  isolation:isolate;--wash:rgb(250 252 251 / .68);--floor:#f8faf9;
+  --lg-glass:rgb(240 245 242 / .24);--lg-glass-clear:rgb(250 252 251 / .12);
+  border:1px solid var(--glass-edge);background:var(--floor);box-shadow:var(--glass-ring),var(--glass-lift)
+}
+[data-material]:has(> .material-optics > .lg-glass){background:transparent}
+.dock-optics,.material-optics,.material-glass.lg-glass,.material-optics::after{
+  position:absolute;inset:0;border-radius:inherit;pointer-events:none
+}
+.material-optics{z-index:-1;overflow:hidden;filter:grayscale(.96)}
+.material-optics::after{content:"";inset:1px;background:var(--wash)}
+.glass-site .mast{
+  position:sticky;inset-block-start:0;width:100%;margin:0;border:0;border-block-end:1px solid var(--line);border-radius:0;
+  --wash:#ffffffea;--floor:white;box-shadow:none
+}
+.glass-site .mast .bar{max-width:1180px;width:calc(100% - var(--gutter)*2);padding-inline:0;margin-inline:auto;flex-wrap:nowrap}
+.glass-site .mast .mark{color:#31443e;width:27px}
+.glass-site .mast .wordmark{font-size:21px}
+.glass-site .mast nav a{font-weight:500}
+.glass-site .bar-actions{flex-wrap:nowrap;gap:7px}
+.glass-site .hero{gap:0;padding-block:clamp(54px,7vw,100px) clamp(40px,6vw,80px)}
+.glass-site .pitch{width:min(100%,1080px);padding:0 0 18px;border:0;border-radius:0;box-shadow:none;--floor:white;--wash:#ffffffc9}
+.glass-site .pitch>.material-optics{opacity:.34;mask-image:radial-gradient(ellipse 52% 54% at 50% 58%,#000 10%,transparent 100%)}
+.glass-site .hero h1{max-width:20ch;margin:17px auto 18px;font-size:clamp(3.2rem,6.1vw,5.75rem);letter-spacing:-.07em;line-height:1.04;font-weight:550}
+.glass-site .hero h1 span,.glass-site .hero h1 strong{display:inline}
+.glass-site .hero h1 strong{color:inherit}
+[lang=fa] .glass-site .hero h1{max-width:22ch;letter-spacing:normal;font-size:clamp(2.9rem,5.45vw,5rem);line-height:1.34;font-weight:625}
+.glass-site .intro{color:var(--muted);max-width:51ch;font-size:clamp(1rem,1.3vw,1.16rem)}
+[lang=fa] .glass-site .intro{max-width:51ch;line-height:1.85}
+.glass-site .hero-actions{margin-top:24px;gap:10px}
+.glass-site :is(.release-label,.language,.secondary,.advance,.source-guide,.back-top,.guide-primary){
+  --wash:rgb(252 253 252 / .85);--floor:#f7f9f8;--glass-lift:0 0 transparent;
+  border-radius:8px
+}
+.glass-site :is(.language,.source-guide,.back-top,.guide-primary){padding:8px 13px}
+.glass-site .release-label{min-height:34px;padding:3px 7px;border:0;box-shadow:none;--floor:#fff;color:var(--muted);font-weight:450}
+.glass-site .release-label>.material-optics{opacity:.22;mask-image:linear-gradient(90deg,transparent,#000 30%,#000 70%,transparent)}
+.release-label bdi{color:var(--ink)}
+.glass-site :is(.primary,.nav-cta,.code-panel,.guide-command,.steps button[aria-pressed=true]){
+  --floor:#26332f;--wash:linear-gradient(145deg,#33433ddd,#17241feb);
+  --lg-glass:rgb(38 50 45 / .32);--lg-glass-clear:rgb(38 50 45 / .2);
+  color:#fff;border-color:transparent
+}
+.glass-site :is(.primary,.nav-cta,.secondary,.advance,.steps button,.copy-commands){border-radius:8px}
+.glass-site .mast :is(.language,.section-menu summary){--wash:#fff;--floor:white;border-color:transparent;box-shadow:none}
+.glass-site .mast :is(.language,.section-menu summary)>.material-optics{opacity:.15;mask-image:radial-gradient(ellipse at center,#000,transparent 83%)}
+.glass-site :is(.primary,.nav-cta,.advance,.secondary,.language,.back-top,.source-guide):hover{
+  box-shadow:0 0 0 1px #83928b
+}
+.session-dock{
+  position:relative;display:grid;grid-template-columns:1fr 22px 1fr;align-items:center;width:min(298px,100%);
+  border-radius:28px;min-height:50px;padding:1px 5px;--floor:#f2f5f2;--wash:linear-gradient(130deg,#ffffffda,#edf2efcf);
+  color:#25352c
+}
+.session-dock a{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:3px 6px;border-radius:35px;color:inherit;line-height:1.2}
+.session-dock a>span{display:grid;gap:3px;text-align:start}
+.session-dock small{font-size:.72rem;line-height:1.35;color:#34453c}
+.session-dock bdi{font:650 .94rem/1.2 "DM Sans",sans-serif;letter-spacing:-.02em}
+.session-dock .icon-star,.session-dock .icon-terminal{color:#405949}
+.dock-transfer{text-align:center;color:#46554d}
+.session-dock a:hover,.session-dock a:focus-visible{background:#dce7df88}
+.glass-site .session-dock :focus-visible{outline:2px solid #284a38;outline-offset:0}
+.glass-site :is(.code-panel,.guide-command) :focus-visible{outline:2px solid #fff;outline-offset:0}
+.glass-site :is(.proof>.wrap,.band>.wrap,.footer-row,.guide-chapter,.guide-intro,.guide-contents,.guide-footer){
+  --wash:linear-gradient(135deg,#ffffffdc,#f8faf9ce);--floor:#fafbf9
+}
+.glass-site .band{padding-block:0;background:#ffffffcc}
+.glass-site :is(.proof>.wrap,.band>.wrap){
+  max-width:1100px;padding:clamp(42px,6.1vw,85px) 0;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;--floor:white
+}
+.glass-site :is(.proof>.wrap,.band>.wrap,.guide-chapter,.guide-intro,.guide-contents)>.material-optics{
+  opacity:.22;mask-image:radial-gradient(ellipse 70% 65% at 48% 50%,#000 4%,transparent 86%)
+}
+.glass-site .proof{padding:0}
+.glass-site .proof>.wrap{padding-block:clamp(25px,3vw,44px)}
+.glass-site .stats dd{font-weight:510;color:#24312b}
+.glass-site .proof-source{border:0;margin-top:16px;padding:0}
+.glass-site .section-label,.glass-site .actor,.glass-site .method-icon{color:#4b6258}
+.glass-site :is(.console,.ticket){--wash:#fdfefdda;--floor:#f9fbf9;border-radius:12px}
+.glass-site .ticket details{padding-block:8px}
+.glass-site .console{box-shadow:0 3px 18px -14px #39483e}
+.glass-site :is(.ticket,.method-icon){box-shadow:none}
+.glass-site .copy-commands{--wash:#26332de6;--floor:#26332d}
+.glass-site .ticket summary{border-radius:8px;width:fit-content;padding:6px 12px}
+.glass-site .steps button{--glass-lift:0 2px 6px #19395521}
+.glass-site .ticket-foot,.glass-site .ticket-bar,.glass-site .console-bar{border-color:var(--line)}
+.glass-site .workflow-head .section-label{grid-column:1/-1}
+.glass-site .proof-source a{white-space:nowrap}
+.glass-site .hero-actions .primary,.glass-site .hero-actions .secondary{min-height:46px;padding-inline:20px}
+.glass-site .hero-actions .secondary{border-color:transparent;box-shadow:none}
+.glass-site .hero-actions .secondary>.material-optics{opacity:.3;mask-image:radial-gradient(ellipse at center,#000,transparent 83%)}
+@media(max-width:480px){
+  .glass-site .mast .bar{width:calc(100% - 24px);gap:4px}
+  .glass-site .mast .wordmark{font-size:18px}.glass-site .mast .mark{width:22px}
+  .glass-site .language{padding-inline:6px}.glass-site .bar-actions{gap:3px}
+  .glass-world{object-position:57% center}
+  .glass-site .hero{padding-block:46px 32px}.glass-site .pitch{padding:0 0 18px}
+  .glass-site .hero h1{font-size:clamp(2.85rem,11.8vw,3.55rem);max-width:12ch;line-height:1.07}
+  [lang=fa] .glass-site .hero h1{font-size:clamp(2.55rem,10vw,3.35rem);max-width:13ch;line-height:1.35}
+  .glass-site .intro,[lang=fa] .glass-site .intro{font-size:1rem}
+  .glass-site .hero-actions{gap:8px;margin-top:18px}
+  .glass-site .hero-actions .button{padding-inline:14px}
+  .glass-site .proof-source a{white-space:normal}
+}
+@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){
+  .glass-world,.glass-site::before,.material-optics{display:none!important}
+  .glass-site [data-material]{background:var(--floor)!important;border-color:#708499;box-shadow:none;backdrop-filter:none}
+}
+@media(forced-colors:active){
+  .glass-world,.glass-site::before,.material-optics{display:none!important}
+  .glass-site [data-material]{background:Canvas!important;color:CanvasText;border:1px solid ButtonText;box-shadow:none;backdrop-filter:none}
+  .glass-site :is(a,button,.session-dock small,.dock-transfer){color:LinkText}
+  .glass-site [aria-pressed=true]{outline:2px solid Highlight}
+}
