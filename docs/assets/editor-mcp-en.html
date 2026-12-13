@@ -1,5 +1,4 @@
-<!doctype html>
-<html lang="en" dir="ltr"><head>
+<!DOCTYPE html><html lang="en" dir="ltr"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Connect Cursor or Google Antigravity · Agent Engine</title><link rel="icon" type="image/svg+xml" href="/agent-engine-releases/assets/brand/favicon.svg"><link rel="icon" sizes="any" href="/agent-engine-releases/assets/brand/agent-engine.ico"><link rel="apple-touch-icon" sizes="180x180" href="/agent-engine-releases/assets/brand/apple-touch-icon.png">
 <link rel="stylesheet" href="/agent-engine-releases/assets/site.css"><link rel="stylesheet" href="/agent-engine-releases/assets/guide.css">
@@ -9,74 +8,74 @@
   <nav><a href="#cursor">Cursor</a><a href="#antigravity">Antigravity</a><a href="#verify">Verify the connection</a><a href="#handoff">Continue the same mission in another editor</a></nav>
   <section><h2>Before you connect</h2><p>Install the CLI in your repository by following the setup guide. Use the same repository and external state directory in every editor. <a href="/agent-engine-releases/start/">Setup guide</a></p><p>Replace the sample executable, repository and state paths below with yours. Keep the unpacked <code dir="ltr">assist-cross/</code> directory beside the executable. Absolute paths also work when a desktop app starts without your shell environment.</p><p>If you use the default state directory, it is <code dir="ltr">%LOCALAPPDATA%/project-assist</code> on Windows and <code dir="ltr">$XDG_DATA_HOME/project-assist</code> on Linux, falling back to <code dir="ltr">~/.local/share/project-assist</code> when XDG_DATA_HOME is unset.</p></section>
   <section id="cursor"><h2>Cursor</h2><p>Open the repository as the workspace and edit <code dir="ltr">.cursor/mcp.json</code> at its root. The project configuration substitutes the root for <code dir="ltr">${workspaceFolder}</code>. A user-wide configuration also works at <code dir="ltr">~/.cursor/mcp.json</code>. Use an absolute project path there. If a configuration file already has other servers, add the agent-engine entry inside its existing <code dir="ltr">mcpServers</code> object.</p><details><summary lang="en">Windows</summary><pre dir="ltr" tabindex="0"><code>{
-  &quot;mcpServers&quot;: {
-    &quot;agent-engine&quot;: {
-      &quot;type&quot;: &quot;stdio&quot;,
-      &quot;command&quot;: &quot;C:/Tools/agent-engine/assist.exe&quot;,
-      &quot;args&quot;: [
-        &quot;--project&quot;,
-        &quot;${workspaceFolder}&quot;,
-        &quot;--state&quot;,
-        &quot;C:/Users/you/AppData/Local/project-assist&quot;,
-        &quot;mcp&quot;,
-        &quot;--host&quot;,
-        &quot;generic&quot;
+  "mcpServers": {
+    "agent-engine": {
+      "type": "stdio",
+      "command": "C:/Tools/agent-engine/assist.exe",
+      "args": [
+        "--project",
+        "${workspaceFolder}",
+        "--state",
+        "C:/Users/you/AppData/Local/project-assist",
+        "mcp",
+        "--host",
+        "generic"
       ]
     }
   }
 }</code></pre></details><details><summary lang="en">Linux</summary><pre dir="ltr" tabindex="0"><code>{
-  &quot;mcpServers&quot;: {
-    &quot;agent-engine&quot;: {
-      &quot;type&quot;: &quot;stdio&quot;,
-      &quot;command&quot;: &quot;/home/you/tools/agent-engine/assist&quot;,
-      &quot;args&quot;: [
-        &quot;--project&quot;,
-        &quot;${workspaceFolder}&quot;,
-        &quot;--state&quot;,
-        &quot;/home/you/.local/share/project-assist&quot;,
-        &quot;mcp&quot;,
-        &quot;--host&quot;,
-        &quot;generic&quot;
+  "mcpServers": {
+    "agent-engine": {
+      "type": "stdio",
+      "command": "/home/you/tools/agent-engine/assist",
+      "args": [
+        "--project",
+        "${workspaceFolder}",
+        "--state",
+        "/home/you/.local/share/project-assist",
+        "mcp",
+        "--host",
+        "generic"
       ]
     }
   }
 }</code></pre></details><p>Enable agent-engine in the MCP server list. The current Cursor documentation redirects to the Grok Build Agents Window guide, which places this list under Customize. Its Output panel has an MCP Logs channel. <a href="https://cursor.com/docs/context/mcp">Cursor configuration documentation</a></p></section>
   <section id="antigravity"><h2>Google Antigravity</h2><p>In the IDE’s agent sidebar, open the … menu, choose MCP Servers, then Manage MCP Servers and View raw config. Use <code dir="ltr">.agents/mcp_config.json</code> in the workspace or <code dir="ltr">~/.gemini/config/mcp_config.json</code> for the user-wide configuration. In the Antigravity app, open Customizations, Installed, MCP Servers and use Copy Config File Path. Keep other configured servers when adding this entry.</p><details><summary lang="en">Windows</summary><pre dir="ltr" tabindex="0"><code>{
-  &quot;mcpServers&quot;: {
-    &quot;agent-engine&quot;: {
-      &quot;command&quot;: &quot;C:/Tools/agent-engine/assist.exe&quot;,
-      &quot;args&quot;: [
-        &quot;--project&quot;,
-        &quot;C:/work/my-repo&quot;,
-        &quot;--state&quot;,
-        &quot;C:/Users/you/AppData/Local/project-assist&quot;,
-        &quot;mcp&quot;,
-        &quot;--host&quot;,
-        &quot;generic&quot;
+  "mcpServers": {
+    "agent-engine": {
+      "command": "C:/Tools/agent-engine/assist.exe",
+      "args": [
+        "--project",
+        "C:/work/my-repo",
+        "--state",
+        "C:/Users/you/AppData/Local/project-assist",
+        "mcp",
+        "--host",
+        "generic"
       ]
     }
   }
 }</code></pre></details><details><summary lang="en">Linux</summary><pre dir="ltr" tabindex="0"><code>{
-  &quot;mcpServers&quot;: {
-    &quot;agent-engine&quot;: {
-      &quot;command&quot;: &quot;/home/you/tools/agent-engine/assist&quot;,
-      &quot;args&quot;: [
-        &quot;--project&quot;,
-        &quot;/home/you/work/my-repo&quot;,
-        &quot;--state&quot;,
-        &quot;/home/you/.local/share/project-assist&quot;,
-        &quot;mcp&quot;,
-        &quot;--host&quot;,
-        &quot;generic&quot;
+  "mcpServers": {
+    "agent-engine": {
+      "command": "/home/you/tools/agent-engine/assist",
+      "args": [
+        "--project",
+        "/home/you/work/my-repo",
+        "--state",
+        "/home/you/.local/share/project-assist",
+        "mcp",
+        "--host",
+        "generic"
       ]
     }
   }
 }</code></pre></details><p>Restart agent-engine in the server menu after editing the file. A connected server shows its status and enabled tool count. Antigravity asks before running unconfigured tools by default. <a href="https://antigravity.google/docs/mcp/">Google Antigravity MCP documentation</a></p></section>
   <section id="verify"><h2>Verify the connection</h2><p>Start a fresh editor chat and ask it to call <code dir="ltr">project_goal</code> on the agent-engine server. The result contains the recorded goal, or <code dir="ltr">project_goal_question</code> if the project still needs one.</p><details><summary>Check the stdio connection from a terminal</summary>
-    <p>After substituting your paths, start the server and send this first JSON line to its standard input.</p><pre dir="ltr" tabindex="0"><code>assist --project &quot;&lt;repo&gt;&quot; --state &quot;&lt;state&gt;&quot; mcp --host generic</code></pre><pre dir="ltr" tabindex="0"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-06-18&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;agent-engine-check&quot;,&quot;version&quot;:&quot;1.0&quot;}}}</code></pre><p>Wait for reply 1. Its protocol version should be <code dir="ltr">2025-06-18</code>. Then send these two lines. Reply 2 lists 19 tools in version 1.4. Close standard input to exit (Ctrl+D on Linux, Ctrl+Z then Enter on Windows).</p>
-    <pre dir="ltr" tabindex="0"><code>{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;method&quot;:&quot;notifications/initialized&quot;}
-{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:2,&quot;method&quot;:&quot;tools/list&quot;}</code></pre>
+    <p>After substituting your paths, start the server and send this first JSON line to its standard input.</p><pre dir="ltr" tabindex="0"><code>assist --project "&lt;repo&gt;" --state "&lt;state&gt;" mcp --host generic</code></pre><pre dir="ltr" tabindex="0"><code>{"jsonrpc":"2.0","id":1,"method":"initialize","params":{"protocolVersion":"2025-06-18","capabilities":{},"clientInfo":{"name":"agent-engine-check","version":"1.0"}}}</code></pre><p>Wait for reply 1. Its protocol version should be <code dir="ltr">2025-06-18</code>. Then send these two lines. Reply 2 lists 19 tools in version 1.4. Close standard input to exit (Ctrl+D on Linux, Ctrl+Z then Enter on Windows).</p>
+    <pre dir="ltr" tabindex="0"><code>{"jsonrpc":"2.0","method":"notifications/initialized"}
+{"jsonrpc":"2.0","id":2,"method":"tools/list"}</code></pre>
     <p><a href="https://modelcontextprotocol.io/specification/2025-06-18/basic/lifecycle">MCP connection lifecycle</a></p></details><p>If you see <code dir="ltr">project is not installed</code>, check the repository and state paths against your installation. If you see <code dir="ltr">state must be outside and separate from the project</code>, choose a state directory outside the repository. If the editor cannot start the process, check the executable path and restart the server.</p></section>
   <section id="handoff"><h2>Continue the same mission in another editor</h2><p>From Cursor or Antigravity, ask the agent to call <code dir="ltr">handoff_mission</code> with <code dir="ltr">mission_id</code> and <code dir="ltr">to</code> set to <code dir="ltr">claude</code> or <code dir="ltr">codex</code>. Paste the returned prompt into a fresh chat using that host and the same project and state directory.</p><p>To bring a mission from Claude Code or Codex into your MCP editor, run this command with the actual paths and mission ID.</p>
-    <pre dir="ltr" tabindex="0"><code>assist --project &quot;&lt;repo&gt;&quot; --state &quot;&lt;state&gt;&quot; handoff &lt;mission&gt; --to generic</code></pre><p>Give the editor the returned <code dir="ltr">mission_id</code> and <code dir="ltr">handoff_id</code> and ask it to call <code dir="ltr">resume_mission</code> with both. Check that the reply contains the original mission and packet. The agent can then claim and submit a ready step.</p></section>
+    <pre dir="ltr" tabindex="0"><code>assist --project "&lt;repo&gt;" --state "&lt;state&gt;" handoff &lt;mission&gt; --to generic</code></pre><p>Give the editor the returned <code dir="ltr">mission_id</code> and <code dir="ltr">handoff_id</code> and ask it to call <code dir="ltr">resume_mission</code> with both. Check that the reply contains the original mission and packet. The agent can then claim and submit a ready step.</p></section>
 </main></body></html>

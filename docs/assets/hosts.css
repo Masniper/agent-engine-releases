@@ -83,6 +83,8 @@ code.cmd>span{white-space:nowrap}
 .capability-grid h3 .icon,.board-cards h3 .icon{width:1.2em;height:1.2em;flex:none;color:#354dae}
 .capability-grid p,.board-cards p{margin:0;font-size:.92rem;line-height:1.55;color:var(--muted)}
 .capability-grid .capability-commands{display:flex;flex-wrap:wrap;gap:5px;margin-block-start:2px}
+.capability-links{display:flex;flex-wrap:wrap;gap:8px;margin-block:18px 0}
+.capability-links a{display:inline-flex;align-items:center;gap:8px;min-height:44px}
 .board-note{margin:16px 0 8px;font-size:.92rem;line-height:1.55;color:var(--muted);max-width:65ch}
 
 @media(max-width:48em){

@@ -129,6 +129,9 @@ html[lang=fa] .flow-stages>.page-item::before{content:counter(flow,persian);lett
 .catalog-commands{display:flex;flex-wrap:wrap;gap:4px 8px}.catalog-commands code{font-size:.84rem;color:#243955}
 @media (min-width:1100px){.flow-stages{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:16px!important}}
 .flow-stages+p{margin-block-start:18px}html:is([lang=fa],[lang=ar]) .flow-stages>.page-item::before{font-size:1rem}
-.catalog-commands{margin-block:8px 4px}
+.catalog-commands{margin-block:12px 4px;gap:6px;direction:ltr}
+.catalog-commands code{background:#e7edf5;border-radius:4px;padding:2px 6px;overflow-wrap:anywhere}
+.catalog .page-item:target{border-block-start-color:var(--accent)}
+html[dir=rtl] .catalog-commands{justify-content:flex-end}
 
 .release-commands { max-inline-size: 100%; overflow-x: auto; }
