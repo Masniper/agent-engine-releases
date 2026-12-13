@@ -21,7 +21,7 @@ This repository holds install files only. The source code is private.
 
    If the hash does not match, delete the file and download it again.
 
-Setup steps and release notes are on the [Agent Engine site](https://project-assist-phi.vercel.app/).
+Setup steps and release notes are on the [Agent Engine site](https://masniper.github.io/agent-engine-releases/).
 
 ---
 
@@ -39,6 +39,6 @@ Agent Engine تصمیم‌ها، اصلاح‌ها و نتیجهٔ آزمون‌
 
 ۲. پیش از باز کردن فایل، هش آن را با خط همان فایل در `SHA256SUMS` مقایسه کنید (دستورهای بالا برای لینوکس و ویندوز). اگر یکی نبود، فایل را پاک و دوباره دریافت کنید.
 
-راهنمای نصب و یادداشت‌های هر نسخه در [سایت Agent Engine](https://project-assist-phi.vercel.app/) است.
+راهنمای نصب و یادداشت‌های هر نسخه در [سایت Agent Engine](https://masniper.github.io/agent-engine-releases/) است.
 
 </div>
