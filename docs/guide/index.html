@@ -39,8 +39,9 @@
         <ol><li><a href="#install">Install in your repository</a></li><li><a href="#handoff">Hand off between agents</a></li><li><a href="#hosts">Connect another host</a></li><li><a href="#verify">Verify an upgrade</a></li><li><a href="#source-beta">How experts are selected</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Install in your repository</h2><p>Download the Windows or Linux <bdi dir="ltr">x86-64</bdi> archive and <bdi dir="ltr">SHA256SUMS</bdi> from the version 1.5 release. Check the <bdi dir="ltr">ZIP</bdi> against the matching entry and extract it to a permanent directory. Keep <bdi dir="ltr">assist-cross/</bdi> beside the executable for offline Persian–English retrieval. Add that directory to <bdi dir="ltr">PATH</bdi>, then run these commands from your test repository.</p>
+        <h2 id="install-title">Install in your repository</h2><p>Download the Windows or Linux <bdi dir="ltr">x86-64</bdi> archive and <bdi dir="ltr">SHA256SUMS</bdi> from the version 1.7 release. Check the <bdi dir="ltr">ZIP</bdi> against the matching entry and extract it to a permanent directory. Keep <bdi dir="ltr">assist-cross/</bdi> beside the executable for offline Persian–English retrieval. Add that directory to <bdi dir="ltr">PATH</bdi>, then run these commands from your test repository.</p>
         
+        <p>Upgrading? Stop all writers and back up the entire state directory and every project that shares it before running 1.7. Opening the ledger upgrades it to schema 15. Older versions cannot open it.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -50,6 +51,7 @@ assist init plan --format text</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="handoff" aria-labelledby="handoff-title">
         <h2 id="handoff-title">Hand off between agents</h2><p>Review the project hooks in <bdi dir="ltr">Claude Code</bdi> or <bdi dir="ltr">Codex</bdi>. Ask the agent to keep ticket IDs and allow optional callback numbers. Then explain that callbacks are now handled separately. Ask it to retain the IDs, remove saved numbers and hand off the migration. Give the mission and handoff IDs to a fresh agent in the same project and state directory. Check which decision it followed.</p>
         <p>For a separate CLI exercise, run one line at a time in the same test project with the default state. Replace MISSION_ID and REVISION with the first result and HANDOFF_ID with the handoff result.</p>
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist invoke --host claude -- "Keep ticket IDs and callback numbers."
 assist amend MISSION_ID --revision REVISION --host claude -- "Keep IDs. Remove callback numbers."
 assist step add MISSION_ID --kind read --task "Review the migration for saved numbers."
@@ -61,12 +63,14 @@ assist resume MISSION_ID --host codex --handoff HANDOFF_ID</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="hosts" aria-labelledby="hosts-title">
         <h2 id="hosts-title">Connect another host</h2><p>For a local model or another <bdi dir="ltr">MCP</bdi> client, configure this executable and its arguments as a <bdi dir="ltr">stdio</bdi> server. Your client runs the model. Record the decisions and results explicitly and reuse the same state directory.</p>
         
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist --project "&lt;repo&gt;" --state "&lt;external-directory&gt;" mcp --host generic</code></pre></div>
         
         <p><a class="editor-setup" data-turbo="false" href="/agent-engine-releases/assets/editor-mcp-en.html"><svg class="icon icon-terminal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"></path></svg><span>Connect Cursor, Antigravity or another MCP editor</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></p>
         
       </section><section class="guide-chapter" data-material="regular" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">Verify an upgrade</h2><p>Use the host you want to check in both commands. Run the first command and ask its unique question in a fresh chat. Run the second with the returned probe ID, then compare the stored answer to the reply you saw. If the prompt is missing, review the hook approval and the project and state paths. If only the reply is missing, check the <bdi dir="ltr">Stop</bdi> hook.</p>
+        
         
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist capture-check --host claude
 assist capture-check --host claude --probe PROBE_ID</code></pre></div>

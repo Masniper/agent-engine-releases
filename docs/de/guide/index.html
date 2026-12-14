@@ -39,8 +39,9 @@
         <ol><li><a href="#install">Im eigenen Repository installieren</a></li><li><a href="#handoff">Übergabe zwischen Agenten</a></li><li><a href="#hosts">Einen anderen Rechner verbinden</a></li><li><a href="#verify">Überprüfung eines Upgrades</a></li><li><a href="#source-beta">So werden Experten ausgewählt</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Im eigenen Repository installieren</h2><p>Laden Sie das Windows- oder Linux-Archiv <bdi dir="ltr">x86-64</bdi> und <bdi dir="ltr">SHA256SUMS</bdi> aus der Version 1.5 herunter. Prüfen Sie <bdi dir="ltr">ZIP</bdi> anhand des passenden Eintrags und entpacken Sie es in ein dauerhaftes Verzeichnis. Lassen Sie <bdi dir="ltr">assist-cross/</bdi> für die Offline-Suche zwischen Persisch und Englisch neben der ausführbaren Datei. Fügen Sie dieses Verzeichnis zu <bdi dir="ltr">PATH</bdi> hinzu und führen Sie dann diese Befehle in Ihrem Test-Repository aus.</p>
+        <h2 id="install-title">Im eigenen Repository installieren</h2><p>Laden Sie das Windows- oder Linux-Archiv <bdi dir="ltr">x86-64</bdi> und <bdi dir="ltr">SHA256SUMS</bdi> aus der Version 1.7 herunter. Prüfen Sie <bdi dir="ltr">ZIP</bdi> anhand des passenden Eintrags und entpacken Sie es in ein dauerhaftes Verzeichnis. Lassen Sie <bdi dir="ltr">assist-cross/</bdi> für die Offline-Suche zwischen Persisch und Englisch neben der ausführbaren Datei. Fügen Sie dieses Verzeichnis zu <bdi dir="ltr">PATH</bdi> hinzu und führen Sie dann diese Befehle in Ihrem Test-Repository aus.</p>
         
+        <p>Du nutzt eine ältere Version? Beende vor dem ersten Start von 1.7 alle Prozesse mit Schreibzugriff. Sichere das gesamte Datenverzeichnis zusammen mit allen Projekten, die es verwenden. Beim Öffnen wird das Journal auf Schema 15 umgestellt. Ältere Versionen können es dann nicht mehr öffnen.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -50,6 +51,7 @@ assist init plan --format text</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="handoff" aria-labelledby="handoff-title">
         <h2 id="handoff-title">Übergabe zwischen Agenten</h2><p>Überprüfen Sie die Projekt-Hooks in <bdi dir="ltr">Claude Code</bdi> oder <bdi dir="ltr">Codex</bdi>. Bitten Sie den Agenten, Ticket-IDs zu behalten und optionale Callback-Nummern zu erlauben. Dann erklären Sie, dass Callbacks jetzt separat behandelt werden. Bitten Sie ihn, die IDs zu behalten, gespeicherte Nummern zu entfernen und die Migration abzugeben. Geben Sie die Missions- und Übergabe-IDs an einen neuen Agenten im gleichen Projekt- und Zustandsverzeichnis. Überprüfen Sie, welche Entscheidung es gefolgt ist.</p>
         <p>Führe diese separate CLI-Übung im selben Testprojekt mit dem Standarddatenverzeichnis Zeile für Zeile aus. Übernimm MISSION_ID und REVISION aus dem ersten Ergebnis und HANDOFF_ID aus der Übergabe.</p>
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist invoke --host claude -- "Keep ticket IDs and callback numbers."
 assist amend MISSION_ID --revision REVISION --host claude -- "Keep IDs. Remove callback numbers."
 assist step add MISSION_ID --kind read --task "Review the migration for saved numbers."
@@ -61,12 +63,14 @@ assist resume MISSION_ID --host codex --handoff HANDOFF_ID</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="hosts" aria-labelledby="hosts-title">
         <h2 id="hosts-title">Einen anderen Rechner verbinden</h2><p>Konfigurieren Sie für ein lokales Modell oder einen anderen <bdi dir="ltr">MCP</bdi>-Client diese ausführbare Datei und ihre Argumente als <bdi dir="ltr">stdio</bdi>-Server. Ihr Client führt das Modell aus.</p>
         
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist --project "&lt;repo&gt;" --state "&lt;external-directory&gt;" mcp --host generic</code></pre></div>
         
         <p><a class="editor-setup" data-turbo="false" href="/agent-engine-releases/assets/editor-mcp-en.html"><svg class="icon icon-terminal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"></path></svg><span>Cursor, Antigravity oder einen anderen MCP-Editor verbinden</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></p>
         
       </section><section class="guide-chapter" data-material="regular" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">Überprüfung eines Upgrades</h2><p>Verwenden Sie den Host, den Sie beide Befehle einchecken möchten. Führen Sie den ersten Befehl aus und stellen Sie seine eindeutige Frage in einem neuen Chat. Führen Sie den zweiten mit der zurückgegebenen Sonden-ID aus und vergleichen Sie die gespeicherte Antwort mit der Antwort, die Sie gesehen haben. Wenn die Eingabeaufforderung fehlt, überprüfen Sie die Hook-Zulassung und die Projekt- und Zustandspfade. Wenn nur die Antwort fehlt, überprüfen Sie den Haken <bdi dir="ltr">Stop</bdi>.</p>
+        
         
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist capture-check --host claude
 assist capture-check --host claude --probe PROBE_ID</code></pre></div>

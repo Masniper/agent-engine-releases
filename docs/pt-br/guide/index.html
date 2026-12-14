@@ -39,8 +39,9 @@
         <ol><li><a href="#install">Instalar no seu repositório</a></li><li><a href="#handoff">Transferência entre agentes</a></li><li><a href="#hosts">Conectar outro hospedeiro</a></li><li><a href="#verify">Verificar uma atualização</a></li><li><a href="#source-beta">Como os especialistas são escolhidos</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Instalar no seu repositório</h2><p>Baixe o arquivo <bdi dir="ltr">x86-64</bdi> do Windows ou Linux e <bdi dir="ltr">SHA256SUMS</bdi> da versão 1.5. Confira <bdi dir="ltr">ZIP</bdi> com a entrada correspondente e extraia-o em um diretório permanente. Mantenha <bdi dir="ltr">assist-cross/</bdi> ao lado do executável para a busca persa–inglês offline. Adicione esse diretório a <bdi dir="ltr">PATH</bdi> e execute estes comandos no seu repositório de teste.</p>
+        <h2 id="install-title">Instalar no seu repositório</h2><p>Baixe o arquivo <bdi dir="ltr">x86-64</bdi> do Windows ou Linux e <bdi dir="ltr">SHA256SUMS</bdi> da versão 1.7. Confira <bdi dir="ltr">ZIP</bdi> com a entrada correspondente e extraia-o em um diretório permanente. Mantenha <bdi dir="ltr">assist-cross/</bdi> ao lado do executável para a busca persa–inglês offline. Adicione esse diretório a <bdi dir="ltr">PATH</bdi> e execute estes comandos no seu repositório de teste.</p>
         
+        <p>Vai atualizar? Antes de executar a versão 1.7, pare todos os processos de gravação e faça um backup de todo o diretório de estado e dos projetos que o compartilham. Ao abrir o registro, o sistema o atualiza para o esquema 15. As versões anteriores não conseguem mais abri-lo.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -50,6 +51,7 @@ assist init plan --format text</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="handoff" aria-labelledby="handoff-title">
         <h2 id="handoff-title">Transferência entre agentes</h2><p>Revise os ganchos do projeto em <bdi dir="ltr">Claude Code</bdi> ou <bdi dir="ltr">Codex</bdi>. Peça ao agente para manter os IDs dos tickets e permitir números de chamadas opcionais. Em seguida, explique que as chamadas são agora tratadas separadamente. Peça- lhe para reter os IDs, remover os números salvos e entregar a migração. Dê a missão e os IDs de entrega a um novo agente no mesmo projeto e diretório do estado. Verifique qual decisão seguiu.</p>
         <p>Neste exercício separado da CLI, execute uma linha por vez no mesmo projeto de teste com o estado padrão. Use MISSION_ID e REVISION do primeiro resultado e HANDOFF_ID da transferência.</p>
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist invoke --host claude -- "Keep ticket IDs and callback numbers."
 assist amend MISSION_ID --revision REVISION --host claude -- "Keep IDs. Remove callback numbers."
 assist step add MISSION_ID --kind read --task "Review the migration for saved numbers."
@@ -61,12 +63,14 @@ assist resume MISSION_ID --host codex --handoff HANDOFF_ID</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="hosts" aria-labelledby="hosts-title">
         <h2 id="hosts-title">Conectar outro hospedeiro</h2><p>Para um modelo local ou outro cliente <bdi dir="ltr">MCP</bdi>, configure este executável e seus argumentos como um servidor <bdi dir="ltr">stdio</bdi>. O seu cliente executa o modelo. Grave explicitamente as decisões e os resultados e reutilize o mesmo diretório de estado.</p>
         
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist --project "&lt;repo&gt;" --state "&lt;external-directory&gt;" mcp --host generic</code></pre></div>
         
         <p><a class="editor-setup" data-turbo="false" href="/agent-engine-releases/assets/editor-mcp-en.html"><svg class="icon icon-terminal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"></path></svg><span>Conectar o Cursor, o Antigravity ou outro editor compatível com MCP</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></p>
         
       </section><section class="guide-chapter" data-material="regular" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">Verificar uma atualização</h2><p>Use o host que deseja verificar em ambos os comandos. Execute o primeiro comando e pergunte a sua pergunta única em um chat novo. Execute o segundo com o ID da sonda devolvida, em seguida compare a resposta armazenada com a resposta que viu. Se o aviso está faltando, revise a aprovação do gancho e os caminhos do projeto e do estado. Se apenas a resposta estiver faltando, verifique o gancho <bdi dir="ltr">Stop</bdi>.</p>
+        
         
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist capture-check --host claude
 assist capture-check --host claude --probe PROBE_ID</code></pre></div>

@@ -39,8 +39,9 @@
         <ol><li><a href="#install">نصب در مخزن پروژه</a></li><li><a href="#handoff">ادامه دادن کار در چت تازه</a></li><li><a href="#hosts">اتصال یک برنامهٔ دیگر</a></li><li><a href="#verify">بررسی پس از ارتقا</a></li><li><a href="#create-expert">ساخت متخصص برای پروژهٔ خودت</a></li><li><a href="#source-beta">متخصص چطور انتخاب می‌شود؟</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">نصب در مخزن پروژه</h2><p>از انتشار نسخهٔ ۱٫۵، بستهٔ ویندوز یا لینوکس <bdi dir="ltr">x86-64</bdi> را همراه <bdi dir="ltr">SHA256SUMS</bdi> بگیر. هش فایل <bdi dir="ltr">ZIP</bdi> را با سطر مربوط به همان بسته تطبیق بده و آن را در یک مسیر دائمی باز کن. برای بازیابی آفلاین فارسی و انگلیسی، پوشهٔ <bdi dir="ltr">assist-cross/</bdi> را کنار فایل اجرایی نگه دار. آن مسیر را به <bdi dir="ltr">PATH</bdi> اضافه کن و فرمان‌ها را در مخزن آزمایشی اجرا کن.</p>
+        <h2 id="install-title">نصب در مخزن پروژه</h2><p>از انتشار نسخهٔ ۱٫۷، بستهٔ ویندوز یا لینوکس <bdi dir="ltr">x86-64</bdi> را همراه <bdi dir="ltr">SHA256SUMS</bdi> بگیر. هش فایل <bdi dir="ltr">ZIP</bdi> را با سطر مربوط به همان بسته تطبیق بده و آن را در یک مسیر دائمی باز کن. برای بازیابی آفلاین فارسی و انگلیسی، پوشهٔ <bdi dir="ltr">assist-cross/</bdi> را کنار فایل اجرایی نگه دار. آن مسیر را به <bdi dir="ltr">PATH</bdi> اضافه کن و فرمان‌ها را در مخزن آزمایشی اجرا کن.</p>
         
+        <p>نسخهٔ قبلی را داری؟ پیش از اجرای ۱٫۷ همهٔ برنامه‌هایی را که در دفتر می‌نویسند متوقف کن. از کل پوشهٔ داده‌ها و همهٔ پروژه‌های متصل به آن با هم پشتیبان بگیر. با اولین بار باز کردن دفتر، ساختار پایگاه داده به نسخهٔ ۱۵ ارتقا می‌یابد و نسخه‌های قبلی دیگر نمی‌توانند آن را باز کنند.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -50,6 +51,7 @@ assist init plan --format text</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="handoff" aria-labelledby="handoff-title">
         <h2 id="handoff-title">ادامه دادن کار در چت تازه</h2><p>در چت پروژه بنویس «هر کاری رو تیک زدم پاک کن.» بعد بگو «نظرم عوض شد. ببرش توی انجام‌شده‌ها که بتونم برش گردونم. انتقال رو بساز و تست کن. دکمهٔ برگردون بمونه برای فردا.» بعد از تست، از دستیار بخواه نتیجه را ثبت کند و با فرمان handoff متن تحویل را بسازد. آن متن را در چت تازهٔ همین پروژه بفرست و بپرس «چی تست شده و چی مونده؟» جواب را با نتیجهٔ تست و درخواست آخرت مقایسه کن.</p>
         <p>برای تمرینی جداگانه با خط فرمان، این فرمان‌ها را در همان پروژهٔ آزمایشی با پوشهٔ داده‌های پیش‌فرض، یکی‌یکی اجرا کن. مقدار MISSION_ID و REVISION را از خروجی اول و HANDOFF_ID را از خروجی تحویل بردار.</p>
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist invoke --host claude -- "Keep ticket IDs and callback numbers."
 assist amend MISSION_ID --revision REVISION --host claude -- "Keep IDs. Remove callback numbers."
 assist step add MISSION_ID --kind read --task "Review the migration for saved numbers."
@@ -61,12 +63,14 @@ assist resume MISSION_ID --host codex --handoff HANDOFF_ID</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="hosts" aria-labelledby="hosts-title">
         <h2 id="hosts-title">اتصال یک برنامهٔ دیگر</h2><p>برای مدل محلی یا کلاینت دیگری که از <bdi dir="ltr">MCP</bdi> پشتیبانی می‌کند، فایل اجرایی و آرگومان‌های زیر را به‌عنوان سرور <bdi dir="ltr">stdio</bdi> تنظیم کن. کلاینت خودت مدل را اجرا می‌کند. تصمیم‌ها و نتیجه‌ها را صریح ثبت کن و همان مسیر دفتر را نگه دار.</p>
         
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist --project "&lt;repo&gt;" --state "&lt;external-directory&gt;" mcp --host generic</code></pre></div>
         
         <p><a class="editor-setup" data-turbo="false" href="/agent-engine-releases/assets/editor-mcp-fa.html"><svg class="icon icon-terminal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"></path></svg><span>اتصال Cursor، Antigravity و دیگر ویرایشگرهای MCP</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></p>
         
       </section><section class="guide-chapter" data-material="regular" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">بررسی پس از ارتقا</h2><p>در هر دو فرمان نام میزبانی را بگذار که می‌خواهی بررسی کنی. فرمان اول یک سؤال یکتا می‌سازد. آن را در چت تازه بپرس و فرمان دوم را با شناسهٔ آزمون اجرا کن. پاسخ دفتر را با متنی که در چت دیدی مقایسه کن. اگر سؤال پیدا نشد، تأیید هوک و مسیرهای پروژه و دفتر را بررسی کن. اگر فقط پاسخ پیدا نشد، هوک <bdi dir="ltr">Stop</bdi> را بررسی کن.</p>
+        
         
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist capture-check --host claude
 assist capture-check --host claude --probe PROBE_ID</code></pre></div>

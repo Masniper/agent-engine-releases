@@ -39,8 +39,9 @@
         <ol><li><a href="#install">التثبيت في مستودعك</a></li><li><a href="#handoff">تسليم العمل بين وكيلين</a></li><li><a href="#hosts">ربط بيئة مضيفة أخرى</a></li><li><a href="#verify">التحقّق من الترقية</a></li><li><a href="#source-beta">كيف يتم اختيار الخبراء؟</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">التثبيت في مستودعك</h2><p>نزّل أرشيف <bdi dir="ltr">x86-64</bdi> لنظام Windows أو Linux و<bdi dir="ltr">SHA256SUMS</bdi> من الإصدار 1.5. تحقّق من <bdi dir="ltr">ZIP</bdi> مقابل السطر المطابق واستخرجه إلى مجلد دائم. أبقِ <bdi dir="ltr">assist-cross/</bdi> بجانب الملف التنفيذي للبحث الفارسي–الإنجليزي دون اتصال. أضف ذلك المجلد إلى <bdi dir="ltr">PATH</bdi>، ثم شغّل هذه الأوامر من مستودع الاختبار.</p>
+        <h2 id="install-title">التثبيت في مستودعك</h2><p>نزّل أرشيف <bdi dir="ltr">x86-64</bdi> لنظام Windows أو Linux و<bdi dir="ltr">SHA256SUMS</bdi> من الإصدار 1.7. تحقّق من <bdi dir="ltr">ZIP</bdi> مقابل السطر المطابق واستخرجه إلى مجلد دائم. أبقِ <bdi dir="ltr">assist-cross/</bdi> بجانب الملف التنفيذي للبحث الفارسي–الإنجليزي دون اتصال. أضف ذلك المجلد إلى <bdi dir="ltr">PATH</bdi>، ثم شغّل هذه الأوامر من مستودع الاختبار.</p>
         
+        <p>هل تريد الترقية؟ قبل تشغيل الإصدار 1.7، أوقف كل العمليات التي تكتب في السجل وانسخ مجلد الحالة كاملًا مع جميع المشاريع التي تستخدمه احتياطيًا. عند فتح السجل، يُحدّث مخطط قاعدة البيانات إلى الإصدار 15، ولن تتمكن الإصدارات السابقة من فتحه.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -50,6 +51,7 @@ assist init plan --format text</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="handoff" aria-labelledby="handoff-title">
         <h2 id="handoff-title">تسليم العمل بين وكيلين</h2><p>راجع خطّافات المشروع في <bdi dir="ltr">Claude Code</bdi> أو <bdi dir="ltr">Codex</bdi>. اطلب من الوكيل الاحتفاظ بمعرّفات التذاكر والسماح بترك رقم اختياري لمعاودة الاتصال. ثم وضّح أن معالجة تلك الاتصالات تتم الآن في نظام منفصل. اطلب منه الاحتفاظ بالمعرّفات وحذف الأرقام المحفوظة وتسليم مهمة الترحيل. أعطِ معرّفَي المهمة والتسليم لوكيل في جلسة جديدة يستخدم المشروع ودليل الحالة نفسيهما، وتحقّق من القرار الذي اتّبعه.</p>
         <p>لهذا التمرين المنفصل في سطر الأوامر نفّذ كل سطر على حدة في المشروع التجريبي نفسه بالحالة الافتراضية. خذ MISSION_ID وREVISION من النتيجة الأولى وHANDOFF_ID من نتيجة التسليم.</p>
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist invoke --host claude -- "Keep ticket IDs and callback numbers."
 assist amend MISSION_ID --revision REVISION --host claude -- "Keep IDs. Remove callback numbers."
 assist step add MISSION_ID --kind read --task "Review the migration for saved numbers."
@@ -61,12 +63,14 @@ assist resume MISSION_ID --host codex --handoff HANDOFF_ID</code></pre></div>
       </section><section class="guide-chapter" data-material="regular" id="hosts" aria-labelledby="hosts-title">
         <h2 id="hosts-title">ربط بيئة مضيفة أخرى</h2><p>لاستخدام نموذج محلي أو تطبيق <bdi dir="ltr">MCP</bdi> آخر، اضبط الملف التنفيذي ووسائطه ليعملا كخادم <bdi dir="ltr">stdio</bdi>. يشغّل تطبيقك النموذج. سجّل القرارات والنتائج صراحةً واستخدم دليل الحالة نفسه عند المتابعة.</p>
         
+        
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist --project "&lt;repo&gt;" --state "&lt;external-directory&gt;" mcp --host generic</code></pre></div>
         
         <p><a class="editor-setup" data-turbo="false" href="/agent-engine-releases/assets/editor-mcp-en.html"><svg class="icon icon-terminal" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m4 6 6 6-6 6m9 0h7"></path></svg><span>ربط Cursor أو Antigravity أو أي محرر يدعم MCP</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></p>
         
       </section><section class="guide-chapter" data-material="regular" id="verify" aria-labelledby="verify-title">
         <h2 id="verify-title">التحقّق من الترقية</h2><p>حدّد البيئة المضيفة التي تريد فحصها في كلا الأمرين. نفّذ الأول وأرسل سؤاله الفريد في محادثة جديدة. ثم نفّذ الثاني باستخدام معرّف الفحص الناتج وقارن الإجابة المحفوظة بالرد الذي رأيته. إذا كان السؤال مفقودًا، فراجع اعتماد الخطّافات ومسارَي المشروع والحالة. وإذا كان الرد وحده مفقودًا، فتحقّق من خطّاف <bdi dir="ltr">Stop</bdi>.</p>
+        
         
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist capture-check --host claude
 assist capture-check --host claude --probe PROBE_ID</code></pre></div>
