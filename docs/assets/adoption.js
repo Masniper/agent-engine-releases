@@ -8,8 +8,8 @@ function addCopyControls(root, ui) {
   status.className = "sr-only";
   status.setAttribute("role", "status");
   root.append(status);
-  for (const terminal of root.querySelectorAll(".ad-terminal")) {
-    const command = terminal.querySelector("code");
+  for (const terminal of root.querySelectorAll(".ad-terminal,.ad-request")) {
+    const command = terminal.querySelector("blockquote") ?? terminal.querySelector("code");
     if (!command) continue;
     const copy = document.createElement("button");
     copy.type = "button";
@@ -41,6 +41,7 @@ function addCopyControls(root, ui) {
 function mountAdoption(signal, changeUrl) {
   const root = document.querySelector("[data-adoption]");
   if (!root) return;
+  if (root.dataset.adoption === "profile") return addCopyControls(root, readUi());
   const form = root.querySelector("[data-ad-controls]");
   if (!form) return;
   const catalog = root.dataset.adoption === "experts";

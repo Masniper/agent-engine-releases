@@ -68,6 +68,13 @@
 .ad-cards:not(:has(.ad-pack:not([hidden]) details[open])) {grid-auto-rows:1fr}
 .ad-pack {display:flex;flex-direction:column;padding:clamp(17px,2.2vw,24px);overflow-wrap:anywhere}
 .ad-pack h2 {font-size:clamp(1.3rem,2.2vw,1.65rem);margin-block:16px 10px;min-height:36px}
+.ad-pack .expert-heading {min-height:44px;color:var(--accent);text-underline-offset:.2em}
+.ad-pack .expert-heading:is(:hover,:focus-visible) {text-decoration:underline}
+.ad-pack .expert-heading .icon {flex:none;width:18px;height:18px;margin-inline-start:auto}
+.ad-request {display:grid;gap:14px;padding:clamp(16px,3vw,32px);border-inline-start:4px solid var(--accent);background:#e6edd4}
+.ad-request blockquote {margin:0;font-size:clamp(1.08rem,1.6vw,1.3rem);line-height:1.75;overflow-wrap:anywhere}
+.ad-request code {display:block;font:600 .9rem/1.6 var(--mono);color:var(--accent);margin-block-end:8px}
+.ad-request .ad-copy {grid-row:auto;margin:0;background:var(--forest)}
 .ad-pack-meta {justify-content:space-between;flex-wrap:wrap;gap:2px 6px;font-size:.8rem;color:#53617a;font-weight:600}
 .ad-pack p {line-height:1.6}
 .ad-pack-actions {display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 10px;margin-block-start:auto;padding-block:12px 4px;font-size:.86rem}
