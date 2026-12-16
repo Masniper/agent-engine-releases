@@ -2,7 +2,7 @@
 
 Agent Engine keeps a project's decisions, corrections and test results in one shared memory, so work started with one AI assistant can continue in another chat, model or host.
 
-This repository holds install files only. The source code is private.
+This repository hosts [public documentation](https://masniper.github.io/agent-engine-releases/), installers and checksums. The Agent Engine source code is private.
 
 ## Download and verify
 
@@ -31,7 +31,7 @@ Setup steps and release notes are on the [Agent Engine site](https://masniper.gi
 
 Agent Engine تصمیم‌ها، اصلاح‌ها و نتیجهٔ آزمون‌های یک پروژه را در یک حافظهٔ مشترک نگه می‌دارد تا کاری که با یک دستیار هوش مصنوعی شروع شده، در چت، مدل یا میزبان دیگری ادامه پیدا کند.
 
-این مخزن فقط فایل‌های نصب را نگه می‌دارد. کد منبع خصوصی است.
+این مخزن شامل مستندات عمومی، فایل‌های نصب و هش آن‌هاست. کد منبع Agent Engine خصوصی است.
 
 ## دریافت و بررسی
 

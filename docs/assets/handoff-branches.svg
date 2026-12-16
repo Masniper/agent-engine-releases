@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" preserveAspectRatio="none" fill="none">
+  <defs>
+    <linearGradient id="fern" x2="1" y2=".2">
+      <stop stop-color="#12534b"/><stop offset=".34" stop-color="#3a8b70"/><stop offset=".68" stop-color="#74b089"/><stop offset="1" stop-color="#186358"/>
+    </linearGradient>
+    <path id="upper" d="M0 176C106 176 104 43 219 43S371 175 467 175 533 72 640 72"/>
+    <path id="lower" d="M0 187C119 187 107 151 206 151S349 61 469 61 547 139 640 139"/>
+  </defs>
+  <g stroke="url(#fern)">
+    <use href="#upper" stroke-width="22" opacity=".55"/>
+    <use href="#upper" y="-16" stroke-width="1.5"/><use href="#upper" y="-22" opacity=".6"/>
+    <use href="#lower" stroke-width="9" opacity=".6"/>
+    <use href="#lower" y="9" stroke-width="2"/><use href="#lower" y="13"/>
+  </g>
+  <g stroke="#fcfff0" stroke-width="2"><use href="#upper" y="-6"/><use href="#lower" y="-2"/></g>
+</svg>

@@ -1,0 +1,54 @@
+.section-menu{position:static}
+.section-menu summary,.menu-list a,.resource-list a,.faq-list summary{display:flex;align-items:center;min-height:44px}
+.section-menu summary{gap:7px;cursor:pointer;list-style:none;padding:6px 12px;border-radius:28px;font-size:.88rem;font-weight:650}
+.section-menu summary i{width:16px;height:8px;border-block:1.75px solid currentColor}
+.section-menu summary::-webkit-details-marker,.faq-list summary::-webkit-details-marker{display:none}
+.section-menu[open] summary{background:#edf1ee}
+.menu-list{
+  position:absolute;z-index:6;inset-block-start:calc(100% + 7px);inset-inline-end:0;width:min(100%,32rem);max-height:68vh;overflow:auto;
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 6px;padding:12px;border-radius:19px;
+  --wash:#ffffffef;--floor:#fff
+}
+.menu-list a{padding:7px 12px;border-radius:8px;font-size:.95rem;line-height:1.4;overflow-wrap:anywhere}
+.menu-list a:hover,.menu-list a:focus-visible{background:#e8eeea}
+.research-grid{display:grid;grid-template-columns:minmax(0,.84fr) minmax(0,1.16fr);gap:clamp(24px,6vw,86px);align-items:start}
+.research-grid h2,#trust h2{font-size:clamp(1.9rem,3.8vw,3.45rem);max-width:23ch;overflow-wrap:anywhere}
+.research-grid p,.data-path p,.resource-list small,.faq-list p{line-height:1.65;color:var(--muted);max-width:65ch}
+.research-grid h2+p{margin-block:14px}
+.resource-link{display:inline-flex;align-items:center;gap:6px;min-height:44px;text-decoration:underline;text-underline-offset:.2em}
+.resource-link .icon{width:15px;height:15px}
+.scorecard{width:100%;border-collapse:collapse;line-height:1.4}
+.scorecard th,.scorecard td{text-align:start;padding:12px 6px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.scorecard thead th{font-size:.84rem;color:var(--muted);font-weight:550}
+.scorecard tbody th{max-width:16ch;font-size:.95rem}
+.sample-score{display:inline-grid;gap:6px;color:#34443e}.sample-score bdi{font-size:1.18rem;font-weight:600}
+.sample-marks{display:grid;grid-template-columns:repeat(8,1fr);gap:2px;direction:ltr;width:clamp(40px,6vw,82px)}
+.sample-marks i{height:4px;background:#c4ccc7;border-radius:1px}
+.sample-marks .hit{background:#6a7c72}.scorecard td:last-child .hit{background:#314b3f}
+.score-note{margin-top:13px;font-size:.88rem}
+.data-path{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,4vw,48px);padding:0;margin-block:30px 12px}
+.data-path li{border-block-start:1px solid var(--line);padding-block:15px}
+.data-path .icon{color:#486152;margin-block-end:10px}
+.data-path h3{margin-block-end:7px}
+.resource-list{list-style:none;margin:0;padding:0}
+.resource-list li,.faq-list details{border-block-start:1px solid var(--line)}
+.resource-list a,.faq-list summary{justify-content:space-between;gap:15px;padding:13px 2px}
+.resource-list a:hover strong,.faq-list summary:hover{text-decoration:underline;text-underline-offset:.18em}
+.resource-list strong,.resource-list small{display:block}
+.resource-list small{font-size:.92rem;margin-block-start:2px}
+.faq-list summary{cursor:pointer;list-style:none;font-weight:620}
+.faq-list summary::after{content:"+";font:500 1.4rem/1 var(--mono);flex:none}
+.faq-list details[open] summary::after{content:"−"}
+.faq-list p{padding:0 0 17px}
+@media(max-width:760px){.research-grid,.data-path{grid-template-columns:1fr}.data-path{gap:5px}}
+@media(max-width:540px){
+  .section-menu summary{width:38px;justify-content:center;padding:0}
+  .section-menu summary span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .scorecard th,.scorecard td{padding:8px 3px}
+  .scorecard th{max-width:14ch}
+  .menu-list a{padding:6px 7px}
+}
+@media(max-width:360px){.glass-site .nav-cta .nav-action-label{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.glass-site .nav-cta .icon{display:block}.glass-site .nav-cta{min-width:40px}}
+.decision-example {margin:0;padding:clamp(20px,4vw,48px);border-inline-start:2px solid #9faed5;background:#f4f6fb;border-radius:0 12px 12px 0}
+.decision-example figcaption{color:var(--muted);font-size:.84rem}
+.decision-example blockquote{margin:1rem 0 .6rem;color:var(--ink-deep);font:600 clamp(1.2rem,2vw,1.65rem)/1.35 var(--display)}

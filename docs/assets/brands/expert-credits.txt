@@ -1,0 +1,38 @@
+Expert catalog artwork
+
+These marks identify the technologies covered by the expert packs. The respective
+owners retain their trademarks. Agent Engine created the database storage,
+UI/UX layout-and-pointer, and Vue component hierarchy illustrations. The Vue
+expert uses an original diagram of a parent component and its children.
+
+Devicon artwork (MIT, copyright 2015 konpa and contributors). The SVGs below
+come from the original variant in icons/<name>/<name>-original.svg, except Go
+(go-original-wordmark.svg). react-native.svg comes from icons/reactnative/.
+Names: blender, docker, expo, flutter, go, javascript, kubernetes, nestjs,
+nextjs, nodejs, python, react, reactnative, rust, swift, threejs and unity.
+Source: https://github.com/devicons/devicon/tree/54cfe13ac10eaa1ef817a343ab0a9437eb3c2e08/icons
+License text: /assets/brands/devicon-LICENSE.txt
+
+Android is a trademark of Google LLC. The Android robot is reproduced or
+modified from work created and shared by Google and used according to terms
+described in the Creative Commons 3.0 Attribution License.
+Source: https://developer.android.com/static/images/brand/android-head_flat.svg
+Brand guidance: https://developer.android.com/distribute/marketing-tools/brand-guidelines
+License: https://creativecommons.org/licenses/by/3.0/
+
+Java's Duke mascot by Joe Palrang. The OpenJDK Wave artwork is cropped to its
+original drawing bounds. Oracle recommends Duke for community use.
+Source: https://github.com/openjdk/duke/blob/eacfa3a4ee49a5f1810238e8adb15430bf42688a/vector/Wave.svg
+Usage: https://dev.java/duke/
+License text: /assets/brands/duke-LICENSE.txt
+
+GSAP wordmark from the GSAP brand kit. Unmodified gsap-black.svg.
+Brand assets: https://gsap.com/brand/
+Source archive: https://gsap.com/gsap-brand-assets.zip
+Archive SHA-256: cd9187248868df56b7ba9d1e870fa17a407781787603df7d8d19f1a3c0c840a6
+
+TypeScript logo by Microsoft. The unmodified primary blue mark identifies the TypeScript expert. Microsoft owns the trademark.
+Source archive: https://www.typescriptlang.org/branding/typescript-design-assets.zip
+Archive SHA-256: 35fa9da1bea31bd25c7f5e70f7a8e02c37d12ba3082b58ea123c038c0ee2d9d7
+Asset: ts-logo-128.svg
+Usage guidance: https://www.typescriptlang.org/branding/
