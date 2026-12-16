@@ -39,9 +39,9 @@
         <ol><li><a href="#install">在仓库中安装</a></li><li><a href="#handoff">在智能体之间交接</a></li><li><a href="#hosts">连接其他宿主</a></li><li><a href="#verify">验证升级</a></li><li><a href="#source-beta">如何选择专家</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">在仓库中安装</h2><p>从 1.7 版发行中下载 Windows 或 Linux 的 <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。将 <bdi dir="ltr">ZIP</bdi> 与对应条目核对，然后解压到一个固定目录。将 <bdi dir="ltr">assist-cross/</bdi> 放在可执行文件旁边，以便离线进行波斯语–英语检索。把该目录添加到 <bdi dir="ltr">PATH</bdi>，然后在测试仓库中运行这些命令。</p>
+        <h2 id="install-title">在仓库中安装</h2><p>从 1.8 版发行中下载 Windows 或 Linux 的 <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。将 <bdi dir="ltr">ZIP</bdi> 与对应条目核对，然后解压到一个固定目录。将 <bdi dir="ltr">assist-cross/</bdi> 放在可执行文件旁边，以便离线进行波斯语–英语检索。把该目录添加到 <bdi dir="ltr">PATH</bdi>，然后在测试仓库中运行这些命令。</p>
         
-        <p>准备升级？运行 1.7 版之前，请停止所有写入进程，将整个状态目录与共用该目录的所有项目一起备份。打开账本时，数据库架构会升级到版本 15，旧版程序将无法再打开它。</p>
+        <p>升级前，请停止所有写入进程，备份整个状态目录以及共享该目录的所有项目。CLI 使用架构 15，并在打开旧账本时进行迁移。请保留备份，以便退回使用旧架构的版本。</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
