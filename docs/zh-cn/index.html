@@ -31,7 +31,7 @@
       <div class="pitch" data-material="regular">
         <a data-material="clear" class="release-label" href="/agent-engine-releases/zh-cn/releases/"><bdi>1.10 版</bdi><span>适用于 Windows 和 Linux</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
         <h1><span>换智能体，</span> <strong>上下文不丢。</strong></h1>
-        <p class="intro">为每个编程智能体分配不同的任务。在同一份项目历史中保存你的更正和测试结果。可从 42 个专家包中选择。</p>
+        <p class="intro">让一个智能体保留工单并删除电话号码。下一个智能体能看到改了什么、通过了哪些检查，以及还有哪些事待办。</p>
         <div class="hero-actions"><a data-material="regular" class="button primary" href="/agent-engine-releases/zh-cn/start/" data-host-start="">获取 1.10 版 <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
           <a data-material="clear" class="button secondary" href="#demo"><span class="play-icon"><svg class="icon icon-play" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 5 11 7-11 7z"></path></svg></span> 试试交接</a></div>
         <a class="feature-more" href="/agent-engine-releases/zh-cn/releases/#whats-new"><span>1.10 版有哪些新功能？</span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
@@ -210,8 +210,8 @@
     <ul class="resource-list"><li><a href="/agent-engine-releases/zh-cn/guide/"><span><strong>进行第一次交接</strong><small>安装、把任务交给另一台主机并验证，无需访问代码仓库。</small></span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></li><li><a href="/agent-engine-releases/zh-cn/use-cases/"><span><strong>探索其他用法</strong><small>可在测试仓库中尝试的三个简短流程。</small></span><svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></li></ul>
   </div></section>
     <section class="band capability-map" id="capabilities" aria-labelledby="capabilities-title"><div class="wrap" data-material="regular">
-    <div class="product-section-head"><h2 id="capabilities-title">一件事，一条命令</h2>
-      <p>下面的命令都随 1.10 版提供。用 <code dir="ltr">assist &lt;command&gt; --help</code> 查看选项。</p></div>
+    <div class="product-section-head"><h2 id="capabilities-title">各引擎如何协作</h2>
+      <p>任务引擎记录你的更正，记忆引擎保留你写下的原因，接续引擎告诉下一个智能体从哪里继续。</p></div>
     <ul class="capability-grid"><li>
       <h3><svg class="icon icon-folder" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h7l2.5 3H21v11H3z"></path></svg><span>从你自己的文件开始配置</span></h3><p>在写入任何内容之前，先预览各宿主环境的接入方式，以及根据你的仓库生成的项目方案。</p>
       <p class="capability-commands"><code dir="ltr" class="cmd">setup</code> <code dir="ltr" class="cmd">init plan</code> <code dir="ltr" class="cmd">init apply</code></p></li><li>
@@ -231,7 +231,7 @@
       <p class="capability-commands"><code dir="ltr" class="cmd">op plan</code> <code dir="ltr" class="cmd">op grant</code> <code dir="ltr" class="cmd">op apply</code> <code dir="ltr" class="cmd">op rollback</code></p></li><li>
       <h3><svg class="icon icon-repeat" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 1 1 2.5 6M4 5v7h7"></path></svg><span>共享与镜像</span></h3><p>可以有意把一条脱敏后的笔记分享给你的其他项目，也可以把记录镜像到 <bdi dir="ltr">PostgreSQL</bdi>。<bdi dir="ltr">SQLite</bdi> 始终是权威记录。</p>
       <p class="capability-commands"><code dir="ltr" class="cmd">promote</code> <code dir="ltr" class="cmd">sync-postgres</code></p></li></ul>
-    <p class="capability-links"><a class="source-guide" href="/agent-engine-releases/zh-cn/product/#feature-catalog"><span>按任务分类的 92 个命令</span> <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
+    <p class="capability-links"><a class="source-guide" href="/agent-engine-releases/zh-cn/product/#feature-catalog"><span>查看全部 19 个部分</span> <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a>
       <a class="source-guide" href="/agent-engine-releases/zh-cn/product/#mcp-tools"><span>27 个 MCP 工具</span> <svg class="icon icon-arrow" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15m-6-6 6 6-6 6"></path></svg></a></p>
   </div></section>
     <section class="band" id="benchmarks" tabindex="-1" aria-labelledby="bench-h"><div class="wrap research-grid" data-material="regular">

@@ -132,6 +132,9 @@ html[lang=fa] .flow-stages>.page-item::before{content:counter(flow,persian);lett
 .catalog-commands{margin-block:12px 4px;gap:6px;direction:ltr}
 .catalog-commands code{background:#e7edf5;border-radius:4px;padding:2px 6px;overflow-wrap:anywhere}
 .catalog .page-item:target{border-block-start-color:var(--accent)}
+.catalog h4{font-size:1.12rem;line-height:1.4;margin:0 0 8px}
+.page-section h3:has(+.catalog){margin-block:2rem 1rem}
+.page-section h3:has(+.catalog),.catalog .page-item{scroll-margin-block-start:calc(var(--mast) + 10px)}
 html[dir=rtl] .catalog-commands{justify-content:flex-end}
 
 .release-commands { max-inline-size: 100%; overflow-x: auto; }
