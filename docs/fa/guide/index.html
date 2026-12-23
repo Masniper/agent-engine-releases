@@ -36,10 +36,10 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">در این راهنما</h2>
-        <ol><li><a href="#install">نصب در مخزن پروژه</a></li><li><a href="#handoff">ادامه دادن کار در چت تازه</a></li><li><a href="#hosts">اتصال یک برنامهٔ دیگر</a></li><li><a href="#verify">بررسی پس از ارتقا</a></li><li><a href="#create-expert">ساخت متخصص برای پروژهٔ خودت</a></li><li><a href="#source-beta">متخصص چطور انتخاب می‌شود؟</a></li></ol>
+        <ol><li><a href="#install">نصب در مخزن پروژه</a></li><li><a href="#handoff">ادامه دادن کار در چت تازه</a></li><li><a href="#hosts">اتصال یک برنامهٔ دیگر</a></li><li><a href="#verify">بررسی پس از ارتقا</a></li><li><a href="#review-112">بررسی نتیجه در ۱٫۱۲</a></li><li><a href="#create-expert">ساخت متخصص برای پروژهٔ خودت</a></li><li><a href="#source-beta">متخصص چطور انتخاب می‌شود؟</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">نصب در مخزن پروژه</h2><p>از انتشار نسخهٔ ۱٫۱۰، بستهٔ ویندوز یا لینوکس <bdi dir="ltr">x86-64</bdi> را همراه <bdi dir="ltr">SHA256SUMS</bdi> بگیر. هش فایل <bdi dir="ltr">ZIP</bdi> را با سطر مربوط به همان بسته تطبیق بده و آن را در یک مسیر دائمی باز کن. برای بازیابی آفلاین فارسی و انگلیسی، پوشهٔ <bdi dir="ltr">assist-cross/</bdi> را کنار فایل اجرایی نگه دار. آن مسیر را به <bdi dir="ltr">PATH</bdi> اضافه کن و فرمان‌ها را در مخزن آزمایشی اجرا کن.</p>
+        <h2 id="install-title">نصب در مخزن پروژه</h2><p>از انتشار نسخهٔ ۱٫۱۲، بستهٔ ویندوز یا لینوکس <bdi dir="ltr">x86-64</bdi> را همراه <bdi dir="ltr">SHA256SUMS</bdi> بگیر. هش فایل <bdi dir="ltr">ZIP</bdi> را با سطر مربوط به همان بسته تطبیق بده و آن را در یک مسیر دائمی باز کن. برای بازیابی آفلاین فارسی و انگلیسی، پوشهٔ <bdi dir="ltr">assist-cross/</bdi> را کنار فایل اجرایی نگه دار. آن مسیر را به <bdi dir="ltr">PATH</bdi> اضافه کن و فرمان‌ها را در مخزن آزمایشی اجرا کن.</p>
         
         <p>پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر می‌نویسند متوقف کن و از کل پوشهٔ داده‌ها و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. ابزار خط فرمان از ساختار نسخهٔ ۱۶ استفاده می‌کند و دفترهای قدیمی را هنگام باز کردن ارتقا می‌دهد. برای بازگشت به نسخه‌ای که ساختار قدیمی‌تری دارد، پشتیبان را نگه دار.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist preview
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/fa/releases/#upgrade">اگر نسخهٔ قبلی را داری</a></p>
-      </section><section class="guide-chapter" data-material="regular" id="create-expert" aria-labelledby="create-expert-title">
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">بررسی نتیجه در ۱٫۱۲</h2>
+      <p>بعد از تحویل کار، شناسهٔ مأموریت را در این دو فرمان بگذار. موتور تداوم کار آخرین اصلاح را نشان می‌دهد. از موتور وظایف ببین چه کسی کدام قدم را گرفته و چه کاری مانده.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>اگر بازبینی رد شد، تعداد تلاش‌های ثبت‌شده را ببین. پوشهٔ تعیین‌شده باید تا زمان ثبت نتیجه تمیز و روی همان کامیت بماند.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>در طرح بازبینی می‌توانی سقف واژه را با این گزینه تعیین کنی. نمونهٔ زیر از ایجنت می‌خواهد در یک خط بگوید چه تصمیمی گرفته، چه چیزی بررسی شده، چه مانده و قدم بعدی چیست.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="فرمان"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>این پاسخ نمونه است. هر چهار بخش باید متن داشته باشند. اگر یکی خالی باشد، پاسخ رد می‌شود و ایجنت می‌تواند تا پیش از پایان مهلت آن را اصلاح کند.</p>
+      <p><a href="/agent-engine-releases/fa/releases/#review-workflow">یک بازبینی را در ۱٫۱۲ دنبال کن</a></p>
+    </section><section class="guide-chapter" data-material="regular" id="create-expert" aria-labelledby="create-expert-title">
       <h2 id="create-expert-title">ساخت متخصص برای پروژهٔ خودت</h2>
       <p>در بخش «متخصص‌ها» می‌توانی یک بستهٔ آماده بگیری. برای ساختن متخصص خودت، به دستیار بگو «برای فهرست کارهای من یک بررسی بنویس. وقتی کاری را تیک می‌زنم باید به انجام‌شده‌ها برود و متنش حفظ شود.» از او بخواه این دو شرط را در فایل متنی <code dir="ltr">todo-check.md</code> داخل پروژه بنویسد. فایل را بخوان و با یک کار آزمایشی امتحانش کن.</p>
       <p>فرمان‌ها را در پوشهٔ پروژه اجرا کن. اگر هنگام نصب با <code dir="ltr">--state</code> مسیر جداگانه‌ای برای داده‌ها دادی، در هر سه فرمان همان گزینه و مسیر را بعد از <code dir="ltr">assist</code> بیاور. به‌جای <code dir="ltr">&lt;HTTPS-URL&gt;</code> نشانی مخزن خودت و به‌جای <code dir="ltr">&lt;LICENSE&gt;</code> مجوزی را بگذار که برای نوشته‌ات انتخاب کرده‌ای.</p>

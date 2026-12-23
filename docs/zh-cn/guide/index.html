@@ -36,10 +36,10 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">本指南内容</h2>
-        <ol><li><a href="#install">在仓库中安装</a></li><li><a href="#handoff">在智能体之间交接</a></li><li><a href="#hosts">连接其他宿主</a></li><li><a href="#verify">验证升级</a></li><li><a href="#source-beta">如何选择专家</a></li></ol>
+        <ol><li><a href="#install">在仓库中安装</a></li><li><a href="#handoff">在智能体之间交接</a></li><li><a href="#hosts">连接其他宿主</a></li><li><a href="#verify">验证升级</a></li><li><a href="#review-112">在 1.12 中核查审查结果</a></li><li><a href="#source-beta">如何选择专家</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">在仓库中安装</h2><p>从 1.10 版发行中下载 Windows 或 Linux 的 <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。将 <bdi dir="ltr">ZIP</bdi> 与对应条目核对，然后解压到一个固定目录。将 <bdi dir="ltr">assist-cross/</bdi> 放在可执行文件旁边，以便离线进行波斯语–英语检索。把该目录添加到 <bdi dir="ltr">PATH</bdi>，然后在测试仓库中运行这些命令。</p>
+        <h2 id="install-title">在仓库中安装</h2><p>从 1.12 版发行中下载 Windows 或 Linux 的 <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。将 <bdi dir="ltr">ZIP</bdi> 与对应条目核对，然后解压到一个固定目录。将 <bdi dir="ltr">assist-cross/</bdi> 放在可执行文件旁边，以便离线进行波斯语–英语检索。把该目录添加到 <bdi dir="ltr">PATH</bdi>，然后在测试仓库中运行这些命令。</p>
         
         <p>升级前，请停止所有写入进程，备份整个状态目录以及共享该目录的所有项目。CLI 使用架构 16，并在打开旧账本时进行迁移。请保留备份，以便退回使用旧架构的版本。</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">assist preview
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/zh-cn/releases/#upgrade">升级已有项目</a></p>
-      </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">如何选择专家</h2>
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">在 1.12 中核查审查结果</h2>
+      <p>交接后使用任务 ID。接续引擎会显示最新修正，步骤引擎会列出每个步骤的认领者和待办事项。</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>如果审查中断，请查看尝试次数。提交结果前，指定的工作树须保持干净并指向同一提交。</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>在审查计划中设置字数上限。本例要求用一行写出结论、已做的检查、待解决的问题和下一步。</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>这是一条示例回复。任一字段留空都会导致回复被拒绝。只要认领仍然有效，智能体就可以更正回复。</p>
+      <p><a href="/agent-engine-releases/zh-cn/releases/#review-workflow">跟踪 1.12 中的审查</a></p>
+    </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">如何选择专家</h2>
     <ul><li>两个下载包都包含 42 个专家包。首次标准安装会选择 10 个通用包，并根据项目技术栈选择其他匹配的包。</li><li>升级会保留你选择和排除的项目。先查看目录，再核对已安装的版本及其哈希值。</li><li>一个请求可以选用多个已批准的方法。要使用特定专家，请指明名称。有些方法必须明确选择。</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts
