@@ -36,12 +36,12 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">In dieser Anleitung</h2>
-        <ol><li><a href="#install">Im eigenen Repository installieren</a></li><li><a href="#handoff">Übergabe zwischen Agenten</a></li><li><a href="#hosts">Einen anderen Rechner verbinden</a></li><li><a href="#verify">Überprüfung eines Upgrades</a></li><li><a href="#source-beta">So werden Experten ausgewählt</a></li></ol>
+        <ol><li><a href="#install">Im eigenen Repository installieren</a></li><li><a href="#handoff">Übergabe zwischen Agenten</a></li><li><a href="#hosts">Einen anderen Rechner verbinden</a></li><li><a href="#verify">Überprüfung eines Upgrades</a></li><li><a href="#review-112">Eine Prüfung in 1.12 nachvollziehen</a></li><li><a href="#source-beta">So werden Experten ausgewählt</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Im eigenen Repository installieren</h2><p>Laden Sie das Windows- oder Linux-Archiv <bdi dir="ltr">x86-64</bdi> und <bdi dir="ltr">SHA256SUMS</bdi> aus der Version 1.8.1 herunter. Prüfen Sie <bdi dir="ltr">ZIP</bdi> anhand des passenden Eintrags und entpacken Sie es in ein dauerhaftes Verzeichnis. Lassen Sie <bdi dir="ltr">assist-cross/</bdi> für die Offline-Suche zwischen Persisch und Englisch neben der ausführbaren Datei. Fügen Sie dieses Verzeichnis zu <bdi dir="ltr">PATH</bdi> hinzu und führen Sie dann diese Befehle in Ihrem Test-Repository aus.</p>
+        <h2 id="install-title">Im eigenen Repository installieren</h2><p>Laden Sie das Windows- oder Linux-Archiv <bdi dir="ltr">x86-64</bdi> und <bdi dir="ltr">SHA256SUMS</bdi> aus der Version 1.12 herunter. Prüfen Sie <bdi dir="ltr">ZIP</bdi> anhand des passenden Eintrags und entpacken Sie es in ein dauerhaftes Verzeichnis. Lassen Sie <bdi dir="ltr">assist-cross/</bdi> für die Offline-Suche zwischen Persisch und Englisch neben der ausführbaren Datei. Fügen Sie dieses Verzeichnis zu <bdi dir="ltr">PATH</bdi> hinzu und führen Sie dann diese Befehle in Ihrem Test-Repository aus.</p>
         
-        <p>Beenden Sie vor dem Upgrade alle schreibenden Prozesse. Sichern Sie das gesamte Statusverzeichnis und alle Projekte, die es gemeinsam nutzen. Die CLI verwendet Schema 15 und aktualisiert ältere Journale beim Öffnen. Bewahren Sie die Sicherung auf, falls Sie zu einer Version mit älterem Schema zurückkehren müssen.</p>
+        <p>Beenden Sie vor dem Upgrade alle schreibenden Prozesse. Sichern Sie das gesamte Statusverzeichnis und alle Projekte, die es gemeinsam nutzen. Die CLI verwendet Schema 16 und aktualisiert ältere Journale beim Öffnen. Bewahren Sie die Sicherung auf, falls Sie zu einer Version mit älterem Schema zurückkehren müssen.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/de/releases/#upgrade">Vorhandenes Projekt aktualisieren</a></p>
-      </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">So werden Experten ausgewählt</h2>
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">Eine Prüfung in 1.12 nachvollziehen</h2>
+      <p>Verwende nach der Übergabe deine Missions-ID. Die Übergabe-Engine zeigt die letzte Korrektur. Die Aufgaben-Engine zeigt, wer welchen Schritt übernommen hat und was noch offen ist.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>Wenn die Prüfung stoppt, sieh dir die Anzahl der Versuche an. Halte den festgelegten Arbeitsbaum bis zur Abgabe sauber und auf demselben Commit.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>Lege im Prüfplan eine Wortgrenze fest. Fordere in diesem Beispiel die Entscheidung, eine Prüfung, eine offene Frage und den nächsten Schritt in einer Zeile an.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Befehl"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>Dies ist eine Beispielantwort. Bei einem leeren Feld wird die Antwort abgelehnt. Der Agent kann sie korrigieren, solange der Schritt ihm noch zugewiesen ist.</p>
+      <p><a href="/agent-engine-releases/de/releases/#review-workflow">Einer Prüfung in 1.12 folgen</a></p>
+    </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">So werden Experten ausgewählt</h2>
     <ul><li>Beide Downloads enthalten 42 Pakete. Eine neue Standardinstallation wählt 10 allgemeine Pakete und weitere passend zu den Technologien deines Projekts aus.</li><li>Deine Auswahl und abgelehnte Empfehlungen bleiben bei Updates erhalten. Sieh im Katalog nach und prüfe die installierten Versionen und ihre Hashwerte.</li><li>Eine Anfrage kann mehrere genehmigte Methoden auswählen. Nenne den gewünschten Experten. Manche Methoden erfordern eine ausdrückliche Auswahl.</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts

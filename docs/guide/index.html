@@ -36,12 +36,12 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">In this guide</h2>
-        <ol><li><a href="#install">Install in your repository</a></li><li><a href="#handoff">Hand off between agents</a></li><li><a href="#hosts">Connect another host</a></li><li><a href="#verify">Verify an upgrade</a></li><li><a href="#source-beta">How experts are selected</a></li></ol>
+        <ol><li><a href="#install">Install in your repository</a></li><li><a href="#handoff">Hand off between agents</a></li><li><a href="#hosts">Connect another host</a></li><li><a href="#verify">Verify an upgrade</a></li><li><a href="#review-112">Check a review in 1.12</a></li><li><a href="#source-beta">How experts are selected</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Install in your repository</h2><p>Download the Windows or Linux <bdi dir="ltr">x86-64</bdi> archive and <bdi dir="ltr">SHA256SUMS</bdi> from the version 1.8.1 release. Check the <bdi dir="ltr">ZIP</bdi> against the matching entry and extract it to a permanent directory. Keep <bdi dir="ltr">assist-cross/</bdi> beside the executable for offline Persian–English retrieval. Add that directory to <bdi dir="ltr">PATH</bdi>, then run these commands from your test repository.</p>
+        <h2 id="install-title">Install in your repository</h2><p>Download the Windows or Linux <bdi dir="ltr">x86-64</bdi> archive and <bdi dir="ltr">SHA256SUMS</bdi> from the version 1.12 release. Check the <bdi dir="ltr">ZIP</bdi> against the matching entry and extract it to a permanent directory. Keep <bdi dir="ltr">assist-cross/</bdi> beside the executable for offline Persian–English retrieval. Add that directory to <bdi dir="ltr">PATH</bdi>, then run these commands from your test repository.</p>
         
-        <p>Before upgrading, stop all writers and back up the entire state directory and every project that shares it. The CLI uses schema 15 and upgrades older ledgers when it opens them. Keep the backup to return to a version that uses an earlier schema.</p>
+        <p>Before upgrading, stop all writers and back up the entire state directory and every project that shares it. The CLI uses schema 16 and upgrades older ledgers when it opens them. Keep the backup to return to a version that uses an earlier schema.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/releases/#upgrade">Upgrading an existing project</a></p>
-      </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">How experts are selected</h2>
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">Check a review in 1.12</h2>
+      <p>Use your mission ID after a handoff. The Continuity Engine shows the latest correction. The Task Engine shows who claimed each step and what remains open.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>If the review stops, check the attempt count. Keep the pinned worktree clean and on the same commit until submission.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>Set a word limit in the review plan. In this example, ask for a decision, a check, an open question and a next step on one line.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>This is a sample answer. Leave a field empty and the answer is rejected. The agent can correct it while the claim is still valid.</p>
+      <p><a href="/agent-engine-releases/releases/#review-workflow">Follow a review in 1.12</a></p>
+    </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">How experts are selected</h2>
     <ul><li>Both downloads include 42 packs. A fresh standard install selects 10 general packs plus matches for your project’s technologies.</li><li>Your choices and opt-outs survive upgrades. Inspect the catalog, then check the installed versions and their hashes.</li><li>A request can select several approved methods. Name an expert to request it. Some methods require an explicit choice.</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts

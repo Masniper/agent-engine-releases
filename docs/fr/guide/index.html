@@ -36,12 +36,12 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">Dans ce guide</h2>
-        <ol><li><a href="#install">Installer dans votre dépôt</a></li><li><a href="#handoff">Passation entre agents</a></li><li><a href="#hosts">Connecter un autre hôte</a></li><li><a href="#verify">Vérifier une mise à niveau</a></li><li><a href="#source-beta">Comment les experts sont choisis</a></li></ol>
+        <ol><li><a href="#install">Installer dans votre dépôt</a></li><li><a href="#handoff">Passation entre agents</a></li><li><a href="#hosts">Connecter un autre hôte</a></li><li><a href="#verify">Vérifier une mise à niveau</a></li><li><a href="#review-112">Vérifier une revue dans la version 1.12</a></li><li><a href="#source-beta">Comment les experts sont choisis</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Installer dans votre dépôt</h2><p>Téléchargez l’archive <bdi dir="ltr">x86-64</bdi> pour Windows ou Linux et <bdi dir="ltr">SHA256SUMS</bdi> depuis la version 1.8.1. Vérifiez <bdi dir="ltr">ZIP</bdi> avec l’entrée correspondante et extrayez-la dans un répertoire permanent. Gardez <bdi dir="ltr">assist-cross/</bdi> à côté de l’exécutable pour la recherche persan–anglais hors ligne. Ajoutez ce répertoire à <bdi dir="ltr">PATH</bdi>, puis lancez ces commandes depuis votre dépôt de test.</p>
+        <h2 id="install-title">Installer dans votre dépôt</h2><p>Téléchargez l’archive <bdi dir="ltr">x86-64</bdi> pour Windows ou Linux et <bdi dir="ltr">SHA256SUMS</bdi> depuis la version 1.12. Vérifiez <bdi dir="ltr">ZIP</bdi> avec l’entrée correspondante et extrayez-la dans un répertoire permanent. Gardez <bdi dir="ltr">assist-cross/</bdi> à côté de l’exécutable pour la recherche persan–anglais hors ligne. Ajoutez ce répertoire à <bdi dir="ltr">PATH</bdi>, puis lancez ces commandes depuis votre dépôt de test.</p>
         
-        <p>Avant la mise à niveau, arrêtez tous les processus qui écrivent dans le registre. Sauvegardez le répertoire d’état entier et tous les projets qui le partagent. La CLI utilise le schéma 15 et migre les anciens registres à l’ouverture. Conservez la sauvegarde pour revenir à une version qui utilise un schéma antérieur.</p>
+        <p>Avant la mise à niveau, arrêtez tous les processus qui écrivent dans le registre. Sauvegardez le répertoire d’état entier et tous les projets qui le partagent. La CLI utilise le schéma 16 et migre les anciens registres à l’ouverture. Conservez la sauvegarde pour revenir à une version qui utilise un schéma antérieur.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Commande"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/fr/releases/#upgrade">Mettre à jour un projet existant</a></p>
-      </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">Comment les experts sont choisis</h2>
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">Vérifier une revue dans la version 1.12</h2>
+      <p>Utilisez l’identifiant de mission après le transfert. Le moteur de continuité affiche la dernière correction. Le moteur de tâches indique qui a pris chaque étape et ce qui reste à faire.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Commande"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>Si la revue s’arrête, consultez le nombre de tentatives. Gardez l’arbre de travail désigné propre et sur le même commit jusqu’à la remise du résultat.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Commande"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>Fixez une limite de mots dans le plan de revue. Pour cet exemple, demandez sur une seule ligne la décision, une vérification, une question ouverte et la prochaine étape.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Commande"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>Voici un exemple de réponse. Un champ vide entraîne le rejet de la réponse. L’agent peut la corriger tant que son affectation reste valide.</p>
+      <p><a href="/agent-engine-releases/fr/releases/#review-workflow">Suivre une revue dans la version 1.12</a></p>
+    </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">Comment les experts sont choisis</h2>
     <ul><li>Les deux téléchargements incluent 42 packs. Une nouvelle installation standard sélectionne 10 packs généraux ainsi que les packs adaptés aux technologies du projet.</li><li>Vos choix et exclusions sont conservés lors des mises à jour. Consultez le catalogue, puis vérifiez les versions installées et leurs empreintes.</li><li>Une demande peut sélectionner plusieurs méthodes approuvées. Nommez l’expert souhaité. Certaines méthodes exigent une sélection explicite.</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts

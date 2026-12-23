@@ -36,12 +36,12 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">في هذا الدليل</h2>
-        <ol><li><a href="#install">التثبيت في مستودعك</a></li><li><a href="#handoff">تسليم العمل بين وكيلين</a></li><li><a href="#hosts">ربط بيئة مضيفة أخرى</a></li><li><a href="#verify">التحقّق من الترقية</a></li><li><a href="#source-beta">كيف يتم اختيار الخبراء؟</a></li></ol>
+        <ol><li><a href="#install">التثبيت في مستودعك</a></li><li><a href="#handoff">تسليم العمل بين وكيلين</a></li><li><a href="#hosts">ربط بيئة مضيفة أخرى</a></li><li><a href="#verify">التحقّق من الترقية</a></li><li><a href="#review-112">تحقّق من مراجعة في 1.12</a></li><li><a href="#source-beta">كيف يتم اختيار الخبراء؟</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">التثبيت في مستودعك</h2><p>نزّل أرشيف <bdi dir="ltr">x86-64</bdi> لنظام Windows أو Linux و<bdi dir="ltr">SHA256SUMS</bdi> من الإصدار 1.8.1. تحقّق من <bdi dir="ltr">ZIP</bdi> مقابل السطر المطابق واستخرجه إلى مجلد دائم. أبقِ <bdi dir="ltr">assist-cross/</bdi> بجانب الملف التنفيذي للبحث الفارسي–الإنجليزي دون اتصال. أضف ذلك المجلد إلى <bdi dir="ltr">PATH</bdi>، ثم شغّل هذه الأوامر من مستودع الاختبار.</p>
+        <h2 id="install-title">التثبيت في مستودعك</h2><p>نزّل أرشيف <bdi dir="ltr">x86-64</bdi> لنظام Windows أو Linux و<bdi dir="ltr">SHA256SUMS</bdi> من الإصدار 1.12. تحقّق من <bdi dir="ltr">ZIP</bdi> مقابل السطر المطابق واستخرجه إلى مجلد دائم. أبقِ <bdi dir="ltr">assist-cross/</bdi> بجانب الملف التنفيذي للبحث الفارسي–الإنجليزي دون اتصال. أضف ذلك المجلد إلى <bdi dir="ltr">PATH</bdi>، ثم شغّل هذه الأوامر من مستودع الاختبار.</p>
         
-        <p>قبل الترقية، أوقف كل العمليات التي تكتب البيانات، وانسخ احتياطيًا مجلد الحالة بالكامل مع جميع المشاريع التي تشاركه. تستخدم أداة سطر الأوامر المخطط 15 وترقّي السجلات القديمة عند فتحها. احتفظ بالنسخة الاحتياطية للعودة إلى إصدار يستخدم مخططًا أقدم.</p>
+        <p>قبل الترقية، أوقف كل العمليات التي تكتب البيانات، وانسخ احتياطيًا مجلد الحالة بالكامل مع جميع المشاريع التي تشاركه. تستخدم أداة سطر الأوامر المخطط 16 وترقّي السجلات القديمة عند فتحها. احتفظ بالنسخة الاحتياطية للعودة إلى إصدار يستخدم مخططًا أقدم.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist preview
 assist install
 assist init plan --format text</code></pre></div>
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/ar/releases/#upgrade">ترقية مشروع موجود</a></p>
-      </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">كيف يتم اختيار الخبراء؟</h2>
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">تحقّق من مراجعة في 1.12</h2>
+      <p>استخدم معرّف المهمة بعد تسليم العمل. يعرض محرك الاستمرارية آخر تصحيح، ويبيّن محرك الخطوات من تولّى كل خطوة وما الذي لا يزال مفتوحًا.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>إذا توقفت المراجعة، تحقّق من عدد المحاولات. أبقِ شجرة العمل المحددة خالية من التغييرات وعلى الالتزام نفسه حتى تسليم النتيجة.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>حدّد عدد الكلمات في خطة المراجعة. في هذا المثال، اطلب في سطر واحد القرار وفحصًا أُجري وسؤالًا مفتوحًا والخطوة التالية.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="الأمر"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>هذه إجابة توضيحية. إذا تركت حقلًا فارغًا تُرفض الإجابة. يمكن للوكيل تصحيحها ما دام إسناد الخطوة إليه ساريًا.</p>
+      <p><a href="/agent-engine-releases/ar/releases/#review-workflow">تابع مراجعة في 1.12</a></p>
+    </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">كيف يتم اختيار الخبراء؟</h2>
     <ul><li>تتضمن كلتا النسختين 42 حزمة. يختار التثبيت القياسي الجديد 10 حزم عامة إضافةً إلى الحزم المناسبة لتقنيات مشروعك.</li><li>تبقى اختياراتك واستثناءاتك بعد الترقية. استعرض الفهرس ثم تحقّق من الإصدارات المثبّتة وبصماتها.</li><li>يمكن للطلب اختيار عدة أساليب معتمدة. اذكر اسم الخبير المطلوب، فبعض الأساليب تتطلب اختيارًا صريحًا.</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts
