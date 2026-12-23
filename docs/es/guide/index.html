@@ -36,10 +36,10 @@
     <div class="guide-body">
       <nav class="guide-contents" data-material="regular" aria-labelledby="guide-sections">
         <h2 id="guide-sections">En esta guía</h2>
-        <ol><li><a href="#install">Instalar en tu repositorio</a></li><li><a href="#handoff">Traspaso entre agentes</a></li><li><a href="#hosts">Conectar otro host</a></li><li><a href="#verify">Verificar una actualización</a></li><li><a href="#source-beta">Cómo se eligen los expertos</a></li></ol>
+        <ol><li><a href="#install">Instalar en tu repositorio</a></li><li><a href="#handoff">Traspaso entre agentes</a></li><li><a href="#hosts">Conectar otro host</a></li><li><a href="#verify">Verificar una actualización</a></li><li><a href="#review-112">Comprueba una revisión en la versión 1.12</a></li><li><a href="#source-beta">Cómo se eligen los expertos</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Instalar en tu repositorio</h2><p>Descarga el archivo <bdi dir="ltr">x86-64</bdi> de Windows o Linux y <bdi dir="ltr">SHA256SUMS</bdi> de la versión 1.10. Comprueba <bdi dir="ltr">ZIP</bdi> con la entrada correspondiente y extráelo en un directorio permanente. Deja <bdi dir="ltr">assist-cross/</bdi> junto al ejecutable para la búsqueda persa–inglés sin conexión. Añade ese directorio a <bdi dir="ltr">PATH</bdi> y ejecuta estos comandos desde tu repositorio de prueba.</p>
+        <h2 id="install-title">Instalar en tu repositorio</h2><p>Descarga el archivo <bdi dir="ltr">x86-64</bdi> de Windows o Linux y <bdi dir="ltr">SHA256SUMS</bdi> de la versión 1.12. Comprueba <bdi dir="ltr">ZIP</bdi> con la entrada correspondiente y extráelo en un directorio permanente. Deja <bdi dir="ltr">assist-cross/</bdi> junto al ejecutable para la búsqueda persa–inglés sin conexión. Añade ese directorio a <bdi dir="ltr">PATH</bdi> y ejecuta estos comandos desde tu repositorio de prueba.</p>
         
         <p>Antes de actualizar, detén todos los procesos que escriben datos y haz una copia de seguridad de todo el directorio de estado y de los proyectos que lo comparten. La CLI usa el esquema 16 y migra los registros antiguos al abrirlos. Conserva la copia para volver a una versión que utilice un esquema anterior.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist preview
@@ -80,7 +80,19 @@ assist capture-check --host claude --probe PROBE_ID</code></pre></div>
 assist steps MISSION_ID
 assist events MISSION_ID --revision REVISION</code></pre></div>
           <p><a href="/agent-engine-releases/es/releases/#upgrade">Actualizar un proyecto existente</a></p>
-      </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">Cómo se eligen los expertos</h2>
+      </section><section class="guide-chapter" data-material="regular" id="review-112" aria-labelledby="review-112-title">
+      <h2 id="review-112-title">Comprueba una revisión en la versión 1.12</h2>
+      <p>Usa el ID de la misión tras el traspaso. El motor de continuidad muestra la última corrección. El motor de tareas indica quién se hizo cargo de cada paso y qué queda pendiente.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist resume MISSION_ID --host codex --context
+assist steps MISSION_ID</code></pre></div>
+      <p>Si la revisión se detiene, consulta los intentos usados. Mantén el árbol de trabajo fijado limpio y en el mismo commit hasta enviar el resultado.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">assist trace MISSION_ID</code></pre></div>
+      <p>Fija un límite de palabras en el plan de revisión. En este ejemplo, pide en una línea la decisión, una comprobación, una duda pendiente y el paso siguiente.</p>
+      <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Comando"><code dir="ltr">"result_line_max_words": 95</code></pre></div>
+      <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
+      <p>Es una respuesta de ejemplo. Si dejas un campo vacío, se rechaza la respuesta. El agente puede corregirla mientras la asignación siga vigente.</p>
+      <p><a href="/agent-engine-releases/es/releases/#review-workflow">Sigue una revisión en 1.12</a></p>
+    </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">Cómo se eligen los expertos</h2>
     <ul><li>Ambas descargas incluyen 42 paquetes. Una instalación estándar nueva selecciona 10 paquetes generales y otros según las tecnologías del proyecto.</li><li>Las actualizaciones respetan tus selecciones y exclusiones. Consulta el catálogo y comprueba las versiones instaladas y sus hashes.</li><li>Una petición puede seleccionar varios métodos aprobados. Nombra al experto que quieras usar. Algunos métodos requieren una selección explícita.</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts
