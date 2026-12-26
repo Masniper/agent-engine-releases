@@ -1,35 +1,35 @@
-# Agent Engine 1.12.0
+# Agent Engine 1.13.0
 
-[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.12.0) · [Guide](https://masniper.github.io/agent-engine-releases/guide/#review-112) · [Earlier releases](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
+[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.13.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with other tools](https://masniper.github.io/agent-engine-releases/benchmarks/)
 
-This release includes the changes developed for 1.11. The previous public version was 1.10.0.
+Correct your coding agent once. The next session still knows.
 
-- **Mission Engine** keeps the current assignment when the prompt hook recognizes a progress question. A correction starts a new revision.
-- **Continuity Engine** shows what is ready, claimed or blocked. Use `assist resume MISSION_ID --host codex --context` to recover the current instructions.
-- **Agent Execution** checks a planned read before reserving an attempt. A dirty checkout without a valid pinned worktree stops the reservation.
-- **Verification Engine** can require four meaningful fields on a single line. A rejected reply can be corrected while the claim is valid.
-- **Skill Engine** includes 42 offline experts. The Kubernetes expert adds a K3s guide for a single Linux x86-64 node.
+- **Ask while work runs.** Thanks and recognized status questions leave running work alone. Any other message makes it wait until the model in your chat says whether you asked something or changed the task.
+- **A refused expert stays out.** "Do not use X" is saved and enforced, in English and Persian. Unclear wording becomes a question for the model.
+- **17 new offline experts**, 13 for games and 4 for product design. The library now has 59.
+- **Less repeated text in Claude Code.** Guides the chat already has are sent once, and again after a compaction that Claude Code reports. This is not a promise of lower cost: our trials went both ways.
+- **Safer merges of agent work.** Files that Git does not list are protected, your signing policy is kept and an interrupted merge can be recovered.
 
-The ledger stays at schema 16. Stop all writers and back up the state and related projects before upgrading. Keep the same version across all writers on constrained steps.
+**Before you upgrade.** Stop all writers and back up the state directory and every project that shares it. Then run `install` with the new program and the approvals it prints. Codex asks you to trust its changed hooks. Update every host: 1.12.0 opens the same ledger (schema 16) but does not fully respect a waiting message.
 
-**Known search limits**. In the local comparison, both 1.10 and 1.12 found the expected note in the first three results for 25 of 27 cases. Both missed a Japanese question about a Persian note and a partial English query with a typo.
+**Tested on** Windows and on Ubuntu 24.04 in WSL. macOS and Linux outside WSL were not tested. A message that arrives in the moment a merge starts does not stop that merge. Of 568 expert checks, ten automatic selections failed, so name the expert when it matters. If you go back to 1.12.0, decide waiting messages first.
 
 <div dir="rtl">
 
-## تغییرات نسخهٔ ۱٫۱۲٫۰
+## تغییرات نسخهٔ ۱٫۱۳٫۰
 
-[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.12.0) · [راهنما](https://masniper.github.io/agent-engine-releases/fa/guide/#review-112) · [نسخه‌های پیشین](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
+[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.13.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با ابزارهای دیگر](https://masniper.github.io/agent-engine-releases/fa/benchmarks/)
 
-این نسخه تغییرات ۱٫۱۱ را هم دارد. نسخهٔ عمومی قبلی ۱٫۱۰٫۰ بود.
+نظرت عوض شد؟ چت بعدی خبر دارد.
 
-- **موتور مأموریت** وقتی هوک تشخیص می‌دهد که فقط وضعیت را پرسیده‌ای، کار را در اختیار همان ایجنت نگه می‌دارد. با تغییر درخواست، بازبینی تازه‌ای ثبت می‌شود.
-- **موتور تداوم کار** نشان می‌دهد کدام قدم آماده است، کدام را ایجنت گرفته و کدام متوقف شده است. با `assist resume MISSION_ID --host codex --context` آخرین دستورها را بازیابی کن.
-- **بخش اجرای ایجنت‌ها** پیش از مصرف سهمیهٔ تلاش، پوشهٔ کار را برای بازبینی برنامه‌دار بررسی می‌کند. اگر تغییر ثبت‌نشده داشته باشی و پوشهٔ تمیزی روی کامیت تعیین‌شده معرفی نکرده باشی، رزرو انجام نمی‌شود.
-- **موتور تأیید نتیجه** می‌تواند پاسخ یک‌خطی با چهار بخش معنادار را الزامی کند. اگر پاسخ رد شود، ایجنت تا پایان مهلت می‌تواند آن را اصلاح کند.
-- **موتور مهارت** ۴۲ متخصص آفلاین دارد. راهنمای K3s برای یک گرهٔ لینوکسی x86-64 به متخصص Kubernetes اضافه شده است.
+- **وسط کار سؤال بپرس.** تشکر و سؤال‌هایی که معلوم است فقط وضعیت را می‌پرسند، کار در حال اجرا را به هم نمی‌زنند. با هر پیام دیگری کار صبر می‌کند تا مدلِ همان چت بگوید سؤال بوده یا تغییر.
+- **متخصصی که رد کردی برنمی‌گردد.** «از فلان متخصص استفاده نکن» ثبت و رعایت می‌شود، چه فارسی بنویسی چه انگلیسی. اگر جمله‌ات روشن نباشد، از مدل پرسیده می‌شود.
+- **۱۷ متخصص آفلاین تازه**، ۱۳ تا برای بازی و ۴ تا برای طراحی محصول. حالا ۵۹ متخصص داری.
+- **متن تکراری کمتر در Claude Code.** راهنمایی که چت از قبل دارد یک بار فرستاده می‌شود و وقتی Claude Code خبر فشرده شدن چت را بدهد دوباره. قول هزینهٔ کمتر نمی‌دهیم، چون آزمایش‌هایمان هر دو نتیجه را داشت.
+- **ادغام امن‌تر کار ایجنت‌ها.** فایل‌هایی که Git در فهرستش ندارد محافظت می‌شوند، تنظیم امضای تو سر جایش می‌ماند و ادغام نیمه‌کاره را می‌شود بازیابی کرد.
 
-ساختار دفتر همچنان نسخهٔ ۱۶ است. پیش از ارتقا، برنامه‌هایی را که در دفتر می‌نویسند متوقف کن و از پوشهٔ داده و پروژه‌های مرتبط پشتیبان بگیر. برای قدم‌هایی که قالب پاسخ مشخص دارند، همهٔ این برنامه‌ها باید از یک نسخه استفاده کنند.
+**قبل از ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از آن استفاده می‌کنند پشتیبان بگیر. بعد `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن. Codex یک بار تأیید هوک‌های تغییرکرده را می‌خواهد. همهٔ دستیارها را با هم به‌روز کن، چون ۱٫۱۲٫۰ همان دفتر (ساختار ۱۶) را باز می‌کند ولی انتظار پیام‌ها را کامل رعایت نمی‌کند.
 
-**محدودیت جست‌وجو**. در آزمون محلی، هر دو نسخهٔ ۱٫۱۰ و ۱٫۱۲ در ۲۵ مورد از ۲۷ مورد، یادداشت موردنظر را بین سه نتیجهٔ اول پیدا کردند. در دو مورد هر دو نسخه جا ماندند. یکی پرسشی ژاپنی دربارهٔ یک یادداشت فارسی بود و دیگری جست‌وجوی انگلیسی ناقص با غلط تایپی.
+**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. پیامی که درست لحظهٔ شروع ادغام برسد، جلوی همان ادغام را نمی‌گیرد. از ۵۶۸ بررسی متخصص‌ها ده انتخاب خودکار هنوز درست نیست، پس وقتی مهم است اسم متخصص را بیاور. اگر خواستی به ۱٫۱۲٫۰ برگردی، اول تکلیف پیام‌های منتظر را روشن کن.
 
 </div>

@@ -1,25 +1,25 @@
-# Agent Engine beta 6 · Teampilot
+# Agent Engine · Team-Pilot
 
-Führen Sie dies in einem Einweg-Repository aus. Beide Teilnehmer benötigen das gleiche Projekt- und externe Zustandsverzeichnis. Verwenden Sie ein Beispielticket mit einer fiktiven Callback-Nummer.
+Führen Sie das in einem Wegwerf-Repository aus. Beide Personen brauchen dasselbe Projekt und dasselbe Zustandsverzeichnis außerhalb davon. Verwenden Sie ein Beispielticket mit erfundener Telefonnummer.
 
-| Vor der Sitzung | Ausfüllen |
+| Bevor Sie beginnen | Ausfüllen |
 | --- | --- |
 | Pilotbesitzer und Datum | |
-| CLI-Version und Hosts | |
-| Erwartetes Ergebnis | Behalten Sie die Ticket-ID, entfernen Sie die Callback-Nummer und setzen Sie die offene Migration fort. |
+| Version von Agent Engine und verwendete Agenten | |
+| Erwartetes Ergebnis | Behalte die Ticket-ID, entferne die Telefonnummer und erledige das offene Aufräumen. |
 
-1. In der ersten Sitzung bitten Sie den Agenten, eine Ticket-ID und eine optionale Callback-Nummer zu behalten. Dann sagen Sie ihm, dass ein anderes System nun Callbacks verarbeitet. Bitten Sie ihn, Ticket-IDs zu bewahren, die gespeicherten Nummern zu entfernen und die Migration für den nächsten Teilnehmer zu verlassen.
-2. Nehmen Sie Missions- und Übergabekennungen auf. Geben Sie dem zweiten Teilnehmer nur diese Kennungen an. Öffnen Sie eine neue Sitzung im gleichen Projekt- und Zustandsverzeichnis.
-3. Lassen Sie vor der Bearbeitung den zweiten Teilnehmer die Korrektur zurückgewinnen, zeigen Sie auf seine Quelle und nennen Sie den offenen Schritt. Danach überprüft der Besitzer das Ergebnis mit dem erwarteten Ergebnis.
+1. Bitten Sie den Agenten im ersten Chat um ein Ticket mit ID und optionaler Telefonnummer. Sagen Sie ihm dann, dass Anrufe in ein anderes System gewandert sind. Bitten Sie ihn, die IDs zu behalten, die gespeicherten Nummern zu entfernen und das Aufräumen der nächsten Person zu überlassen.
+2. Erstellen Sie eine Übergabe. Geben Sie der zweiten Person nur die Missions-ID und die Übergabe-ID. Sie öffnet einen neuen Chat im selben Projekt mit demselben Zustandsverzeichnis.
+3. Bevor sie etwas ändert, findet die zweite Person die Korrektur, zeigt auf ihre Quelle und benennt den offenen Schritt. Danach vergleicht die verantwortliche Person das Ergebnis mit dem erwarteten.
 
-| Kontrolle | Hinweis auf Beobachtungen oder Beweise |
+| Kontrolle | Was Sie gesehen haben oder wo der Beleg ist |
 | --- | --- |
-| Letzte Korrektur wiedereingezogen | |
+| Neueste Korrektur gefunden | |
 | Quelle und offener Schritt identifiziert | |
-| Ticket-ID erhalten und Rückruf entfernt | |
-| Zeit für die Wiederaufnahme und jede manuelle Zusammenfassung erforderlich | |
-| Wer könnte den Staat lesen und wer wird ihn unterstützen? | |
+| Ticket-ID behalten und Telefonnummer entfernt | |
+| Zeit bis zum Weiterarbeiten und alles, was erneut erklärt wurde | |
+| Wer darf den Zustand lesen, und wer sichert ihn? | |
 
-Entscheidung: für einen begrenzten Workflow übernehmen / den Piloten wiederholen / stoppen.
+Entscheidung: für einen Workflow nutzen / Pilot wiederholen / beenden.
 
 Grund, nächster Eigentümer und Überprüfungsdatum:

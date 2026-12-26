@@ -208,11 +208,9 @@ html[lang=ar] .directory-page[data-page=teams] .page-section:has(#pilot) .page-i
 .directory-page[data-page=trust] .page-section:has(#capture){max-width:76ch}
 .benchmark-scope{max-width:76ch;border-inline-start:4px solid var(--accent);padding:24px clamp(20px,3vw,40px);background:#e6edd4;line-height:1.8}
 .directory-page[data-page=benchmarks] .page-section{border-block-start:1px solid var(--line);padding-block-start:32px}
-.directory-page[data-page=benchmarks] .page-section:has(#specialist-selection){border-inline-start:4px solid var(--accent);padding-inline-start:clamp(20px,3vw,40px)}
 .directory-page[data-page=benchmarks] .page-section h2{font-size:clamp(1.65rem,2.5vw,2.4rem)}
 .directory-page[data-page=benchmarks] .page-table thead{background:#e6edd4}
 .directory-page[data-page=benchmarks] .page-table caption{color:var(--muted)}
-.directory-page[data-page=benchmarks] .recall-cells .found{background:var(--accent)}
 .benchmark-source{font-size:.92rem;margin-block-start:20px}
 @media(max-width:700px){
   .case-chooser,.directory-page[data-page=teams] .page-section:has(#pilot) .page-grid,.directory-page[data-page=trust] .page-section:has(#boundaries) dl{grid-template-columns:minmax(0,1fr)}
@@ -224,3 +222,19 @@ html[lang=ar] .directory-page[data-page=teams] .page-section:has(#pilot) .page-i
   .directory-page[data-page=teams] #pilot,.directory-page[data-page=teams] .page-section:has(#pilot) .page-item::before{color:CanvasText}
   .directory-page[data-page=trust] .page-section:has(#boundaries) .page-item:nth-child(-n+2),.directory-page[data-page=benchmarks] .page-table thead{background:Canvas}
 }
+/* Measured comparisons: the number is text, the bar repeats it. */
+.compare-table{min-width:0}.compare-table th small{display:block;font-weight:400;color:var(--muted)}
+.compare-table :is(td,th){overflow-wrap:break-word}.compare-table tbody :is(td,th){vertical-align:top}.compare-table .score{display:block;white-space:nowrap;font-weight:600}.compare-table .score small{font-weight:400;color:var(--muted)}
+.score-bar{display:block;block-size:8px;margin-block-start:6px;border-radius:2px;background:#dfe5d6}.score-bar i{display:block;block-size:100%;border-radius:2px;background:#8aa198}
+.is-ours .score-bar i{background:var(--accent)}.is-ours>th{color:var(--ink-deep)}
+.bench-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,64px);margin-block:28px}.bench-pair p{margin-block-start:14px;color:var(--muted);line-height:1.65}
+.others-better{margin-block:28px;padding:20px clamp(18px,3vw,32px);border-inline-start:4px solid #a8642f;background:#f6ecdf}.others-better h3{margin-block-end:8px}
+.benchmark-source{color:var(--muted)}:is(.benchmark-method,.benchmark-history,.older-files){padding-block:14px;border-block-start:1px solid #b5c2d1}:is(.benchmark-method,.benchmark-history,.older-files) summary{cursor:pointer;font-weight:600;padding-block:6px}
+.benchmark-history h3{margin-block:20px 4px;scroll-margin-block-start:calc(var(--mast) + 10px)}
+.home-site .studio-hero h1{font-size:clamp(2.5rem,3.7vw,3.4rem)}[lang=fa] .home-site .studio-hero h1{font-size:clamp(2.3rem,3.7vw,3.4rem)}
+.home-site .studio-hero{padding-block-start:clamp(36px,4vw,56px)}
+.home-site .studio-hero .hero-difference{margin-block-start:14px;color:var(--ink-deep)}
+.directory-page[data-page=benchmarks] .page-table-scroll+.page-table-scroll{margin-block-start:28px}
+@media(max-width:760px){.bench-pair{grid-template-columns:minmax(0,1fr)}
+  .directory-page .compare-table{min-width:640px}.directory-page .compare-table caption{padding-inline-end:max(0px,640px - 84vw)}}
+@media(forced-colors:active){.score-bar{background:Canvas;border:1px solid CanvasText}.score-bar i{background:CanvasText;forced-color-adjust:none}.is-ours .score-bar i{background:Highlight}.others-better{background:Canvas;border:1px solid CanvasText}}
