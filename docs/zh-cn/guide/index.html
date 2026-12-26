@@ -39,7 +39,7 @@
         <ol><li><a href="#install">在仓库中安装</a></li><li><a href="#handoff">在智能体之间交接</a></li><li><a href="#hosts">连接其他宿主</a></li><li><a href="#verify">验证升级</a></li><li><a href="#ask-mid-task">工作进行中提问</a></li><li><a href="#review-112">检查一次审查</a></li><li><a href="#source-beta">这活交给哪个专家？</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">在仓库中安装</h2><p>下载 1.13 版的 Windows 或 Linux <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。将 <bdi dir="ltr">ZIP</bdi> 与对应条目核对，然后解压到一个长期保留的文件夹。把 <bdi dir="ltr">assist-cross/</bdi> 放在程序旁边，以便离线进行波斯语和英语搜索。将该文件夹添加到 <bdi dir="ltr">PATH</bdi>，然后在测试仓库中运行这些命令。安装命令只有带上预览打印出的批准项才会写入钩子文件。</p>
+        <h2 id="install-title">在仓库中安装</h2><p>下载 1.14 版的 Windows 或 Linux <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。将 <bdi dir="ltr">ZIP</bdi> 与对应条目核对，然后解压到一个长期保留的文件夹。把 <bdi dir="ltr">assist-cross/</bdi> 放在程序旁边，以便离线进行波斯语和英语搜索。将该文件夹添加到 <bdi dir="ltr">PATH</bdi>，然后在测试仓库中运行这些命令。安装命令只有带上预览打印出的批准项才会写入钩子文件。</p>
         
         <p>升级之前，停止所有向记录库写入的进程，并备份整个状态目录以及共用它的每个项目。然后用新程序运行安装命令，并带上它打印出的批准项。记录库使用架构 16，早于 1.9 的记录库会在新程序打开时升级。如果你可能需要退回到这样的版本，请保留备份。</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">assist preview
@@ -99,11 +99,11 @@ assist steps MISSION_ID</code></pre></div>
       <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
       <p>这是一条示例回复。任一字段留空都会导致回复被拒绝。只要认领仍然有效，智能体就可以更正回复。</p>
     </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">这活交给哪个专家？</h2>
-    <ul><li>点名某个专家，它就会被使用。说不要某个，它就不参与，英语或波斯语都可以。拒绝会随任务一起保存。</li><li>如果你没有点名，就由请求里的措辞在本项目批准的专家包中决定。句子含义不清时，模型会收到一个提问。</li><li>只是提到 “skill” 或 «مهارت» 的消息，把选择权留给模型。</li><li>两个下载包都包含 59 个专家包。首次标准安装会选择 10 个通用包，并根据项目技术栈选择其他匹配的包。</li><li>你的选择和拒绝在升级后依然保留。这些命令显示专家目录、已安装的内容，以及每个包的确切版本。</li></ul>
+    <ul><li>点名某个专家，它就会被使用。说不要某个，它就不参与，英语或波斯语都可以。拒绝会随任务一起保存。</li><li>如果你没有点名，就由请求里的措辞在本项目批准的专家包中决定。句子含义不清时，模型会收到一个提问。</li><li>只是提到 “skill” 或 «مهارت» 的消息，把选择权留给模型。</li><li>两个下载包都包含 60 个专家包。首次标准安装会选择 10 个通用包，并根据项目技术栈选择其他匹配的包。</li><li>你的选择和拒绝在升级后依然保留。这些命令显示专家目录、已安装的内容，以及每个包的确切版本。</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts
 assist skills list</code></pre>
-    <p><a class="page-link" href="/agent-engine-releases/zh-cn/experts/">浏览 59 个专家</a></p></section></div>
+    <p><a class="page-link" href="/agent-engine-releases/zh-cn/experts/">浏览 60 个专家</a></p></section></div>
     </div>
   </main>
   <footer class="site-footer" id="footer">
