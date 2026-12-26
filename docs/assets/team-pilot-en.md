@@ -1,25 +1,25 @@
-# Agent Engine beta 6 · team pilot
+# Agent Engine · team pilot
 
-Run this in a disposable repository. Both participants need the same project and external state directory. Use a sample ticket with a fictitious callback number.
+Run this in a repository you can throw away. Both people need the same project and the same state directory outside it. Use a sample ticket with a made-up phone number.
 
-| Before the session | Fill in |
+| Before you start | Fill in |
 | --- | --- |
 | Pilot owner and date | |
-| CLI version and hosts | |
-| Expected result | Keep the ticket ID, remove the callback number and continue the open migration. |
+| Agent Engine version and agents used | |
+| Expected result | Keep the ticket ID, remove the phone number and finish the open cleanup. |
 
-1. In the first session, ask the agent to retain a ticket ID and an optional callback number. Then tell it that another system now handles callbacks. Ask it to preserve ticket IDs, remove the saved numbers and leave the migration for the next participant.
-2. Record the mission and handoff identifiers. Give just these identifiers to the second participant. Open a fresh session in the same project and state directory.
-3. Before editing, have the second participant recover the correction, point to its source and name the open step. Afterward, the owner checks the result against the expected outcome.
+1. In the first chat, ask the agent for a ticket with an ID and an optional phone number. Then tell it that calls moved to another system. Ask it to keep the IDs, remove the saved numbers and leave the cleanup for the next person.
+2. Create a handoff. Give the second person only the mission ID and the handoff ID. They open a fresh chat in the same project with the same state directory.
+3. Before editing anything, the second person finds the correction, points to its source and names the open step. Afterward, the owner compares the result with the expected one.
 
-| Check | Observation or evidence reference |
+| Check | What you saw, or where the evidence is |
 | --- | --- |
-| Most recent correction recovered | |
+| Latest correction found | |
 | Source and open step identified | |
-| Ticket ID preserved and callback removed | |
-| Time to resume and any manual recap needed | |
-| Who could read the state and who will back it up? | |
+| Ticket ID kept and phone number removed | |
+| Time to resume, and anything explained again | |
+| Who may read the state, and who backs it up? | |
 
-Decision: adopt for a limited workflow / repeat the pilot / stop.
+Decision: use it for one workflow / repeat the pilot / stop.
 
 Reason, next owner and review date:

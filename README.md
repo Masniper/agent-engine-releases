@@ -1,14 +1,14 @@
 # Agent Engine releases
 
-Agent Engine keeps a project's decisions, corrections and test results in one shared memory, so work started with one AI assistant can continue in another chat, model or host.
+**Correct your coding agent once. The next session still knows.** Agent Engine keeps your request, every correction, the open steps and the checks that ran on your computer. Claude Code and Codex both read and write that record, so either one can pick up the work.
 
 This repository hosts [public documentation](https://masniper.github.io/agent-engine-releases/), installers and checksums. The Agent Engine source code is private.
 
-## Agent Engine 1.12.0
+## Agent Engine 1.13.0
 
-Ask a second agent to review a migration while you edit a file. Agent Execution checks the review checkout before it uses an attempt. The Verification Engine can require the decision, the check, an open question and a next step in one line.
+Ask a question while an agent works and the work goes on. Refuse an expert and it stays out. The library now has 59 offline experts, 17 of them new.
 
-[Start a project](https://masniper.github.io/agent-engine-releases/start/) · [Follow the review](https://masniper.github.io/agent-engine-releases/guide/#review-112) · [Explore 19 areas](https://masniper.github.io/agent-engine-releases/product/#feature-catalog) · [Changelog](CHANGELOG.md)
+[Start a project](https://masniper.github.io/agent-engine-releases/start/) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with Engram, MCP Memory, SpannerCG and Graphify](https://masniper.github.io/agent-engine-releases/benchmarks/) · [Changelog](CHANGELOG.md)
 
 ## Download and verify
 
@@ -27,9 +27,9 @@ Ask a second agent to review a migration while you edit a file. Agent Execution 
 
    If the hash does not match, delete the file and download it again.
 
-3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.12.0`. Keep the companion files beside the executable.
+3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.13.0`. Keep the companion files beside the executable.
 
-Before upgrading, stop all writers and back up the state directory and every project that shares it. Update all writers before you require one-line review results.
+Before upgrading, stop all writers and back up the state directory and every project that shares it. Update every host that shares it, because 1.12.0 does not fully respect a waiting message.
 
 ---
 
@@ -37,15 +37,15 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 # فایل‌های نصب Agent Engine
 
-Agent Engine تصمیم‌ها، اصلاح‌ها و نتیجهٔ آزمون‌های یک پروژه را در یک حافظهٔ مشترک نگه می‌دارد تا کاری که با یک دستیار هوش مصنوعی شروع شده، در چت، مدل یا میزبان دیگری ادامه پیدا کند.
+**نظرت عوض شد؟ چت بعدی خبر دارد.** Agent Engine درخواستت، همهٔ اصلاح‌ها، کارهای باز و نتیجهٔ تست‌ها را روی رایانهٔ خودت نگه می‌دارد. Claude Code و Codex هر دو همین سابقه را می‌خوانند و در آن می‌نویسند، پس هر کدام می‌تواند کار را ادامه بدهد.
 
 این مخزن شامل مستندات عمومی، فایل‌های نصب و هش آن‌هاست. کد منبع Agent Engine خصوصی است.
 
-## نسخهٔ ۱٫۱۲٫۰
+## نسخهٔ ۱٫۱۳٫۰
 
-فرض کن داری فایلی را تغییر می‌دهی و از ایجنت دیگری می‌خواهی انتقال داده‌ها را بازبینی کند. بخش اجرای ایجنت‌ها پیش از مصرف سهمیهٔ تلاش، پوشهٔ بازبینی را بررسی می‌کند. می‌توانی از موتور تأیید نتیجه بخواهی فقط پاسخی را بپذیرد که تصمیم، بررسی انجام‌شده، پرسش باز و قدم بعدی را در یک خط بیاورد.
+وسط کار سؤال بپرس و کار سر جایش می‌ماند. متخصصی را رد کن و دیگر برنمی‌گردد. حالا ۵۹ متخصص آفلاین داری که ۱۷ تایشان تازه‌اند.
 
-[شروع کار](https://masniper.github.io/agent-engine-releases/fa/start/) · [تمرین بازبینی](https://masniper.github.io/agent-engine-releases/fa/guide/#review-112) · [آشنایی با ۱۹ بخش](https://masniper.github.io/agent-engine-releases/fa/product/#feature-catalog) · [تغییرات نسخه](CHANGELOG.md)
+[شروع کار](https://masniper.github.io/agent-engine-releases/fa/start/) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با Engram، MCP Memory، SpannerCG و Graphify](https://masniper.github.io/agent-engine-releases/fa/benchmarks/) · [تغییرات نسخه](CHANGELOG.md)
 
 ## دریافت و بررسی
 
@@ -53,8 +53,8 @@ Agent Engine تصمیم‌ها، اصلاح‌ها و نتیجهٔ آزمون‌
 
 ۲. پیش از باز کردن فایل، هش آن را با خط همان فایل در `SHA256SUMS` مقایسه کن (دستورهای بالا برای لینوکس و ویندوز). اگر یکی نبود، فایل را پاک و دوباره دریافت کن.
 
-۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.12.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
+۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.13.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
 
-پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر پروژه می‌نویسند متوقف کن و از پوشهٔ داده و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. پیش از اجباری کردن نتیجهٔ یک‌خطی، همهٔ این برنامه‌ها را به‌روز کن.
+پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر پروژه می‌نویسند متوقف کن و از پوشهٔ داده و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. همهٔ دستیارهایی را که به این دفتر وصل‌اند با هم به‌روز کن، چون ۱٫۱۲٫۰ انتظار پیام‌ها را کامل رعایت نمی‌کند.
 
 </div>

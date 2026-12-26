@@ -87,9 +87,6 @@ html[lang=fa]{--display:Estedad,Vazirmatn,sans-serif;font-family:Estedad,Vazirma
 .page-table{border-collapse:collapse;width:100%;text-align:start}.page-table caption{text-align:start;color:#4c5972;padding-block:12px}
 .page-table :is(td,th){border-bottom:1px solid #dae0e5;text-align:start;padding:12px 9px;overflow-wrap:anywhere}
 .page-table thead{background:#e8edf5}.directory-page code{overflow-wrap:anywhere}
-.recall-score{display:inline-grid;gap:4px;vertical-align:middle}
-.recall-cells{direction:ltr;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;width:clamp(40px,6vw,88px)}
-.recall-cells i{height:6px;border-radius:1px;background:#d7deea}.recall-cells .found{background:#4659a4}
 @media(prefers-contrast:no-preference) and (prefers-reduced-transparency:no-preference) and (forced-colors:none){
   .glass-site .studio-hero .pitch{background:transparent}
 }
