@@ -1,25 +1,25 @@
-# Agent Engine bêta 6 · pilote d'équipe
+# Agent Engine · pilote d’équipe
 
-Exécutez ceci dans un dépôt jetable. Les deux participants ont besoin du même répertoire d'état et de projet externe. Utilisez un exemple de ticket avec un numéro de rappel fictif.
+Faites ceci dans un dépôt jetable. Les deux personnes ont besoin du même projet et du même répertoire d’état situé en dehors. Utilisez un ticket d’exemple avec un numéro de téléphone inventé.
 
-| Avant la session | Remplir |
+| Avant de commencer | Remplir |
 | --- | --- |
 | Propriétaire du pilote et date | |
-| Version CLI et hôtes | |
-| Résultat attendu | Gardez l'ID du billet, retirez le numéro de rappel et continuez la migration ouverte. |
+| Version d’Agent Engine et agents utilisés | |
+| Résultat attendu | Garde l’ID du ticket, retire le numéro de téléphone et termine le nettoyage resté ouvert. |
 
-1. Dans la première session, demandez à l'agent de conserver un identifiant de ticket et un numéro de callback optionnel. Puis dites-lui qu'un autre système traite maintenant les callbacks. Demandez-lui de conserver les identifiants de ticket, de supprimer les numéros enregistrés et de laisser la migration pour le participant suivant.
-2. Enregistrez les identifiants de mission et de remise. Donnez juste ces identifiants au deuxième participant. Ouvrez une nouvelle session dans le même répertoire de projet et d'état.
-3. Avant d'éditer, demandez au deuxième participant de récupérer la correction, de pointer vers sa source et de nommer l'étape ouverte. Ensuite, le propriétaire vérifie le résultat par rapport au résultat attendu.
+1. Dans la première discussion, demandez à l’agent un ticket avec un ID et un numéro de téléphone facultatif. Dites-lui ensuite que les appels sont passés sur un autre système. Demandez-lui de garder les ID, de retirer les numéros enregistrés et de laisser le nettoyage à la personne suivante.
+2. Créez une passation. Donnez à la deuxième personne seulement l’ID de mission et l’ID de passation. Elle ouvre une nouvelle discussion dans le même projet avec le même répertoire d’état.
+3. Avant de modifier quoi que ce soit, la deuxième personne trouve la correction, en indique la source et nomme l’étape ouverte. Ensuite, le responsable compare le résultat avec celui attendu.
 
-| Vérifier | Référence d'observation ou de preuve |
+| Vérifier | Ce que vous avez vu, ou où se trouve la preuve |
 | --- | --- |
-| Correction la plus récente récupérée | |
+| Dernière correction trouvée | |
 | Source et étape ouverte identifiée | |
-| Identifiant de billet conservé et rappel supprimé | |
-| Le temps de reprendre et tout résumé manuel nécessaire | |
-| Qui pourrait lire l'état et qui le soutiendra ? | |
+| ID du ticket conservé et numéro de téléphone retiré | |
+| Temps de reprise, et tout ce qu’il a fallu réexpliquer | |
+| Qui peut lire l’état, et qui le sauvegarde ? | |
 
-Décision : adopter pour un flux de travail limité / répéter le pilote / stop.
+Décision : l’utiliser pour un flux de travail / refaire le pilote / arrêter.
 
 Motif, propriétaire suivant et date de révision :
