@@ -39,7 +39,7 @@
         <ol><li><a href="#install">Install in your repository</a></li><li><a href="#handoff">Hand off between agents</a></li><li><a href="#hosts">Connect another host</a></li><li><a href="#verify">Verify an upgrade</a></li><li><a href="#ask-mid-task">Ask while work is running</a></li><li><a href="#review-112">Check a review</a></li><li><a href="#source-beta">Which expert gets the job?</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">Install in your repository</h2><p>Download the Windows or Linux <bdi dir="ltr">x86-64</bdi> archive and <bdi dir="ltr">SHA256SUMS</bdi> for version 1.13. Check the <bdi dir="ltr">ZIP</bdi> against its entry and extract it to a folder you’ll keep. Leave <bdi dir="ltr">assist-cross/</bdi> beside the program for offline search in Persian and English. Add that folder to <bdi dir="ltr">PATH</bdi> and run these commands in your test repository. The install command writes hook files only with the approvals that the preview prints.</p>
+        <h2 id="install-title">Install in your repository</h2><p>Download the Windows or Linux <bdi dir="ltr">x86-64</bdi> archive and <bdi dir="ltr">SHA256SUMS</bdi> for version 1.14. Check the <bdi dir="ltr">ZIP</bdi> against its entry and extract it to a folder you’ll keep. Leave <bdi dir="ltr">assist-cross/</bdi> beside the program for offline search in Persian and English. Add that folder to <bdi dir="ltr">PATH</bdi> and run these commands in your test repository. The install command writes hook files only with the approvals that the preview prints.</p>
         
         <p>Before you upgrade, stop everything that writes to the ledger and back up the whole state directory with every project that shares it. Then run the install command with the new program and the approvals it prints. The ledger uses schema 16, and one from before 1.9 is upgraded when the new program opens it. Keep the backup if you may need to go back to such a version.</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="Command"><code dir="ltr">assist preview
@@ -99,11 +99,11 @@ assist steps MISSION_ID</code></pre></div>
       <p dir="ltr"><code dir="ltr">RESULT: hold | IDs preserved | migration untested | run migration test</code></p>
       <p>This is a sample answer. Leave a field empty and the answer is rejected. The agent can correct it while the claim is still valid.</p>
     </section><section class="guide-chapter" aria-labelledby="source-beta"><h2 id="source-beta">Which expert gets the job?</h2>
-    <ul><li>Name an expert and it is used. Say you don’t want one and it stays out, in English or Persian. The refusal is saved with the task.</li><li>Name nobody and the words of your request decide, among the packs this project approved. When a sentence is unclear, the model gets a question.</li><li>A message that only mentions “skill” or «مهارت» leaves the choice to the model.</li><li>Both downloads include 59 packs. A fresh standard install selects 10 general packs plus matches for your project’s technologies.</li><li>Your choices and refusals survive upgrades. These commands show the catalog, what is installed and the exact version of each pack.</li></ul>
+    <ul><li>Name an expert and it is used. Say you don’t want one and it stays out, in English or Persian. The refusal is saved with the task.</li><li>Name nobody and the words of your request decide, among the packs this project approved. When a sentence is unclear, the model gets a question.</li><li>A message that only mentions “skill” or «مهارت» leaves the choice to the model.</li><li>Both downloads include 60 packs. A fresh standard install selects 10 general packs plus matches for your project’s technologies.</li><li>Your choices and refusals survive upgrades. These commands show the catalog, what is installed and the exact version of each pack.</li></ul>
     <pre dir="ltr" class="release-commands" tabindex="0"><code>assist init experts
 assist receipts
 assist skills list</code></pre>
-    <p><a class="page-link" href="/agent-engine-releases/experts/">Browse the 59 experts</a></p></section></div>
+    <p><a class="page-link" href="/agent-engine-releases/experts/">Browse the 60 experts</a></p></section></div>
     </div>
   </main>
   <footer class="site-footer" id="footer">
