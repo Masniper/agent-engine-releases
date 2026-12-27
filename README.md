@@ -4,9 +4,9 @@
 
 This repository hosts [public documentation](https://masniper.github.io/agent-engine-releases/), installers and checksums. The Agent Engine source code is private.
 
-## Agent Engine 1.13.0
+## Agent Engine 1.14.0
 
-Ask a question while an agent works and the work goes on. Refuse an expert and it stays out. The library now has 59 offline experts, 17 of them new.
+A scriptwriting expert that edits only what you name, animation from your own pictures, and one command to update installed experts. The library now has 60 offline experts.
 
 [Start a project](https://masniper.github.io/agent-engine-releases/start/) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with Engram, MCP Memory, SpannerCG and Graphify](https://masniper.github.io/agent-engine-releases/benchmarks/) · [Changelog](CHANGELOG.md)
 
@@ -27,7 +27,7 @@ Ask a question while an agent works and the work goes on. Refuse an expert and i
 
    If the hash does not match, delete the file and download it again.
 
-3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.13.0`. Keep the companion files beside the executable.
+3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.14.0`. Keep the companion files beside the executable.
 
 Before upgrading, stop all writers and back up the state directory and every project that shares it. Update every host that shares it, because 1.12.0 does not fully respect a waiting message.
 
@@ -41,9 +41,9 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 این مخزن شامل مستندات عمومی، فایل‌های نصب و هش آن‌هاست. کد منبع Agent Engine خصوصی است.
 
-## نسخهٔ ۱٫۱۳٫۰
+## نسخهٔ ۱٫۱۴٫۰
 
-وسط کار سؤال بپرس و کار سر جایش می‌ماند. متخصصی را رد کن و دیگر برنمی‌گردد. حالا ۵۹ متخصص آفلاین داری که ۱۷ تایشان تازه‌اند.
+متخصص سناریونویسی فقط بخشی را که می‌گویی عوض می‌کند، از روی عکس خودت انیمیشن می‌سازی و متخصص‌های نصب‌شده با یک دستور به‌روز می‌شوند. حالا ۶۰ متخصص آفلاین داری.
 
 [شروع کار](https://masniper.github.io/agent-engine-releases/fa/start/) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با Engram، MCP Memory، SpannerCG و Graphify](https://masniper.github.io/agent-engine-releases/fa/benchmarks/) · [تغییرات نسخه](CHANGELOG.md)
 
@@ -53,7 +53,7 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 ۲. پیش از باز کردن فایل، هش آن را با خط همان فایل در `SHA256SUMS` مقایسه کن (دستورهای بالا برای لینوکس و ویندوز). اگر یکی نبود، فایل را پاک و دوباره دریافت کن.
 
-۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.13.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
+۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.14.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
 
 پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر پروژه می‌نویسند متوقف کن و از پوشهٔ داده و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. همهٔ دستیارهایی را که به این دفتر وصل‌اند با هم به‌روز کن، چون ۱٫۱۲٫۰ انتظار پیام‌ها را کامل رعایت نمی‌کند.
 

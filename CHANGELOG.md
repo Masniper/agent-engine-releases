@@ -1,35 +1,35 @@
-# Agent Engine 1.13.0
+# Agent Engine 1.14.0
 
-[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.13.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with other tools](https://masniper.github.io/agent-engine-releases/benchmarks/)
+[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.14.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
 
-Correct your coding agent once. The next session still knows.
+Change one part of your work. The rest stays the way you approved it.
 
-- **Ask while work runs.** Thanks and recognized status questions leave running work alone. Any other message makes it wait until the model in your chat says whether you asked something or changed the task.
-- **A refused expert stays out.** "Do not use X" is saved and enforced, in English and Persian. Unclear wording becomes a question for the model.
-- **17 new offline experts**, 13 for games and 4 for product design. The library now has 59.
-- **Less repeated text in Claude Code.** Guides the chat already has are sent once, and again after a compaction that Claude Code reports. This is not a promise of lower cost: our trials went both ways.
-- **Safer merges of agent work.** Files that Git does not list are protected, your signing policy is kept and an interrupted merge can be recovered.
+- **A scriptwriting expert**, Persian first. It critiques without rewriting, edits only the passages you name and shows what else changed. In blind trials it won 45 of 56 comparisons against our earlier content guide. Six of the seven requests had helped to shape it.
+- **Animation from your own pictures and characters.** The content expert keeps your style in the project, says what one picture cannot show, and compares its result with your picture before delivery. It won 7 of 8 blind comparisons with the 1.13.0 guide. The extra rounds made a page cost almost five times as much.
+- **Update installed experts** with `init experts --update`. Files you added stay. An expert you edited is left alone and named.
+- **Codex's own background requests** are no longer saved as your work. The installer also says where to trust its hooks.
+- **21 official pages are back** in the Go, Node.js, JavaScript and NestJS experts.
 
-**Before you upgrade.** Stop all writers and back up the state directory and every project that shares it. Then run `install` with the new program and the approvals it prints. Codex asks you to trust its changed hooks. Update every host: 1.12.0 opens the same ledger (schema 16) but does not fully respect a waiting message.
+**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, trust the changed hooks in Codex, then run `init experts --update`. The ledger stays at schema 16 and can be shared with 1.13.0.
 
-**Tested on** Windows and on Ubuntu 24.04 in WSL. macOS and Linux outside WSL were not tested. A message that arrives in the moment a merge starts does not stop that merge. Of 568 expert checks, ten automatic selections failed, so name the expert when it matters. If you go back to 1.12.0, decide waiting messages first.
+**Tested on** Windows and on Ubuntu 24.04 in WSL. macOS and Linux outside WSL were not tested, and neither was the way back to 1.13.0. No artist or Persian creator has judged the new guides yet. Of 578 expert checks, ten automatic selections failed, so name the expert when it matters.
 
 <div dir="rtl">
 
-## تغییرات نسخهٔ ۱٫۱۳٫۰
+## تغییرات نسخهٔ ۱٫۱۴٫۰
 
-[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.13.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با ابزارهای دیگر](https://masniper.github.io/agent-engine-releases/fa/benchmarks/)
+[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.14.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
 
-نظرت عوض شد؟ چت بعدی خبر دارد.
+یک بخش را عوض کن، بقیهٔ کارت همان‌طور که تأییدش کرده بودی می‌ماند.
 
-- **وسط کار سؤال بپرس.** تشکر و سؤال‌هایی که معلوم است فقط وضعیت را می‌پرسند، کار در حال اجرا را به هم نمی‌زنند. با هر پیام دیگری کار صبر می‌کند تا مدلِ همان چت بگوید سؤال بوده یا تغییر.
-- **متخصصی که رد کردی برنمی‌گردد.** «از فلان متخصص استفاده نکن» ثبت و رعایت می‌شود، چه فارسی بنویسی چه انگلیسی. اگر جمله‌ات روشن نباشد، از مدل پرسیده می‌شود.
-- **۱۷ متخصص آفلاین تازه**، ۱۳ تا برای بازی و ۴ تا برای طراحی محصول. حالا ۵۹ متخصص داری.
-- **متن تکراری کمتر در Claude Code.** راهنمایی که چت از قبل دارد یک بار فرستاده می‌شود و وقتی Claude Code خبر فشرده شدن چت را بدهد دوباره. قول هزینهٔ کمتر نمی‌دهیم، چون آزمایش‌هایمان هر دو نتیجه را داشت.
-- **ادغام امن‌تر کار ایجنت‌ها.** فایل‌هایی که Git در فهرستش ندارد محافظت می‌شوند، تنظیم امضای تو سر جایش می‌ماند و ادغام نیمه‌کاره را می‌شود بازیابی کرد.
+- **متخصص سناریونویسی**، اول برای فارسی. نقد می‌کند بدون اینکه بازنویسی کند، فقط بخش‌هایی را که نام می‌بری عوض می‌کند و نشان می‌دهد چیز دیگری تغییر کرده یا نه. در آزمون کور ۴۵ مقایسه از ۵۶ تا را از راهنمای قبلی خودمان برد. شش درخواست از هفت تا در ساختنش نقش داشتند.
+- **انیمیشن از روی عکس و شخصیت‌های خودت.** متخصص محتوا سبکت را در پروژه نگه می‌دارد، می‌گوید از یک عکس چه حرکتی درنمی‌آید و قبل از تحویل نتیجه را با عکست مقایسه می‌کند. ۷ مقایسهٔ کور از ۸ تا را از راهنمای ۱٫۱۳ برد. این دورهای اضافه هزینهٔ هر خروجی را تقریباً پنج برابر کرد.
+- **به‌روز کردن متخصص‌های نصب‌شده** با `init experts --update`. فایل‌هایی که اضافه کرده‌ای می‌مانند. به متخصصی که ویرایشش کرده‌ای دست نمی‌زند و اسمش را می‌گوید.
+- **درخواست‌های پشت‌صحنهٔ Codex** دیگر به اسم کار تو ثبت نمی‌شود. نصب‌کننده هم می‌گوید هوک‌ها را کجا تأیید کنی.
+- **۲۱ صفحهٔ رسمی** به متخصص‌های Go، Node.js، JavaScript و NestJS برگشت.
 
-**قبل از ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از آن استفاده می‌کنند پشتیبان بگیر. بعد `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن. Codex یک بار تأیید هوک‌های تغییرکرده را می‌خواهد. همهٔ دستیارها را با هم به‌روز کن، چون ۱٫۱۲٫۰ همان دفتر (ساختار ۱۶) را باز می‌کند ولی انتظار پیام‌ها را کامل رعایت نمی‌کند.
+**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و پروژه‌ها پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، هوک‌های تغییرکرده را در Codex تأیید کن و بعد `init experts --update` را بزن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳ مشترک می‌ماند.
 
-**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. پیامی که درست لحظهٔ شروع ادغام برسد، جلوی همان ادغام را نمی‌گیرد. از ۵۶۸ بررسی متخصص‌ها ده انتخاب خودکار هنوز درست نیست، پس وقتی مهم است اسم متخصص را بیاور. اگر خواستی به ۱٫۱۲٫۰ برگردی، اول تکلیف پیام‌های منتظر را روشن کن.
+**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. macOS، لینوکسِ بیرون از WSL و برگشت به ۱٫۱۳ آزمایش نشده‌اند. هنوز هیچ انیماتور یا سازندهٔ فارسی‌زبانی راهنماهای تازه را داوری نکرده. از ۵۷۸ بررسی متخصص‌ها ده انتخاب خودکار درست نیست، پس وقتی مهم است اسم متخصص را بیاور.
 
 </div>
