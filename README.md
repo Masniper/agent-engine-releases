@@ -4,9 +4,11 @@
 
 This repository hosts [public documentation](https://masniper.github.io/agent-engine-releases/), installers and checksums. The Agent Engine source code is private.
 
-## Agent Engine 1.15.0
+## Agent Engine 1.15.1
 
-One name installs a whole field. The game expert makes small games you can win and lose, the content expert writes, films and edits your video, and 40 of the 60 offline experts have a new version. [Play six games](https://masniper.github.io/agent-engine-releases/experts/game/) · [Watch six films](https://masniper.github.io/agent-engine-releases/experts/content/)
+A patch: an upgrade no longer adds the hooks a second time, and the setup says where Codex asks for hook approval.
+
+New since 1.15.0: one name installs a whole field. The game expert makes small games you can win and lose, the content expert writes, films and edits your video, and 40 of the 60 offline experts have a new version. [Play six games](https://masniper.github.io/agent-engine-releases/experts/game/) · [Watch six films](https://masniper.github.io/agent-engine-releases/experts/content/)
 
 [Start a project](https://masniper.github.io/agent-engine-releases/start/) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with Engram, MCP Memory, SpannerCG and Graphify](https://masniper.github.io/agent-engine-releases/benchmarks/) · [Changelog](CHANGELOG.md)
 
@@ -27,7 +29,7 @@ One name installs a whole field. The game expert makes small games you can win a
 
    If the hash does not match, delete the file and download it again.
 
-3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.15.0`. Keep the companion files beside the executable.
+3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.15.1`. Keep the companion files beside the executable.
 
 Before upgrading, stop all writers and back up the state directory and every project that shares it. Update every host that shares it, because 1.12.0 does not fully respect a waiting message.
 
@@ -41,9 +43,11 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 این مخزن شامل مستندات عمومی، فایل‌های نصب و هش آن‌هاست. کد منبع Agent Engine خصوصی است.
 
-## نسخهٔ ۱٫۱۵٫۰
+## نسخهٔ ۱٫۱۵٫۱
 
-یک نام کل یک حوزه را نصب می‌کند. متخصص بازی، بازی کوچکی می‌سازد که برد و باخت دارد؛ متخصص محتوا سناریو می‌نویسد، فیلم می‌سازد و ویدیویت را تدوین می‌کند. ۴۰ متخصص از ۶۰ متخصص آفلاین هم نسخهٔ تازه دارند. [شش بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/) · [شش فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/)
+یک اصلاحیه: ارتقا دیگر هوک‌ها را دوباره اضافه نمی‌کند و راهنما می‌گوید Codex تأیید هوک را کجا می‌خواهد.
+
+از نسخهٔ ۱٫۱۵٫۰: یک نام کل یک حوزه را نصب می‌کند. متخصص بازی، بازی کوچکی می‌سازد که برد و باخت دارد؛ متخصص محتوا سناریو می‌نویسد، فیلم می‌سازد و ویدیویت را تدوین می‌کند. ۴۰ متخصص از ۶۰ متخصص آفلاین هم نسخهٔ تازه دارند. [شش بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/) · [شش فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/)
 
 [شروع کار](https://masniper.github.io/agent-engine-releases/fa/start/) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با Engram، MCP Memory، SpannerCG و Graphify](https://masniper.github.io/agent-engine-releases/fa/benchmarks/) · [تغییرات نسخه](CHANGELOG.md)
 
@@ -53,7 +57,7 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 ۲. پیش از باز کردن فایل، هش آن را با خط همان فایل در `SHA256SUMS` مقایسه کن (دستورهای بالا برای لینوکس و ویندوز). اگر یکی نبود، فایل را پاک و دوباره دریافت کن.
 
-۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.15.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
+۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.15.1` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
 
 پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر پروژه می‌نویسند متوقف کن و از پوشهٔ داده و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. همهٔ دستیارهایی را که به این دفتر وصل‌اند با هم به‌روز کن، چون ۱٫۱۲٫۰ انتظار پیام‌ها را کامل رعایت نمی‌کند.
 

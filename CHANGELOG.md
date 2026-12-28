@@ -1,37 +1,31 @@
-# Agent Engine 1.15.0
+# Agent Engine 1.15.1
 
-[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.15.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Six games it made](https://masniper.github.io/agent-engine-releases/experts/game/) · [Six films it made](https://masniper.github.io/agent-engine-releases/experts/content/)
+[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.15.1) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
 
-Ask once for a game, a film or a page. The first result should look as if somebody cared.
+A patch for people who upgrade or set up Codex. The 60 experts are the same as in 1.15.0.
 
-- **40 of the 60 experts have a new version.** New guides for design, films, scripts and games had to win a blind trial, and every new fact needed a source. Seven guides lost and stayed out.
-- **One name for a whole field.** `init experts --install game` brings all 16 parts, `--install content` its four. A second run adds only what is missing or outdated.
-- **Small games from start to end**, with a win, a loss and another round. Two scripted players try the game before you see it.
-- **Editing of recorded video** with FFmpeg: wrong takes and dead air out, Persian or English captions in, loudness set, the export measured. It never replaces a file it did not write.
-- **Facts about current versions** for web, backend, mobile and game engine work that models still get wrong.
-- **The default limit of 16 worker attempts** can be extended by the owner.
+- **Hooks stay single.** When the installation receipt in the state directory was lost, an upgrade added every hook a second time and `integrate` stopped. Agent Engine now recognizes its earlier build without the receipt. If your project already has doubled hooks, `install` and `integrate --apply` with this version clean them up. Hooks of your own and hooks you changed stay.
+- **Where to approve hooks in Codex.** In the desktop app choose **Review hooks** beside the message box, or open **Settings > Hooks**. The program also says what to do when PowerShell does not know `codex`.
+- **Approved, but nothing is recorded?** On Windows Codex keeps approval for `C:\` and `c:\` apart. `capture-check` now says so.
 
-**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, trust the changed hooks in Codex, then run `init experts --update`. The ledger stays at schema 16 and can be shared with 1.13.0 and 1.14.0.
+**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, then `integrate --apply` if you use it, and trust the changed hooks in Codex. The ledger stays at schema 16 and can be shared with 1.13.0 to 1.15.0.
 
-**Tested on** Windows and on Ubuntu 24.04 in WSL. macOS and Linux outside WSL were not tested. The judges of the trials were AI models that saw still pictures. No person has judged the new games and films yet. In the editing test Claude did as well without the guide: there it saves work and proves the result.
+**Tested on** Windows and on Ubuntu 24.04 in WSL. macOS and Linux outside WSL were not tested. If the state folder itself was copied to another place, the old hooks still point at the old one and stay. If the receipt is lost and you changed one of the old hooks, it stays beside the new one; remove the one you do not want. The place of the approval in the Codex app comes from its own files and a user’s report. We did not click through it ourselves.
 
 <div dir="rtl">
 
-## تغییرات نسخهٔ ۱٫۱۵٫۰
+## تغییرات نسخهٔ ۱٫۱۵٫۱
 
-[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.15.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [شش بازی نمونه](https://masniper.github.io/agent-engine-releases/fa/experts/game/) · [شش فیلم نمونه](https://masniper.github.io/agent-engine-releases/fa/experts/content/)
+[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.15.1) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
 
-یک بار بازی، فیلم یا صفحه‌ای بخواه؛ همان نتیجهٔ اول باید نشان بدهد که کسی برایش وقت گذاشته.
+این نسخه برای کسانی است که ارتقا می‌دهند یا Codex را راه می‌اندازند. هر ۶۰ متخصص همان نسخهٔ ۱٫۱۵٫۰ هستند.
 
-- **۴۰ متخصص از ۶۰ متخصص نسخهٔ تازه دارند.** راهنماهای تازهٔ طراحی، فیلم، سناریو و بازی باید آزمون کور را می‌بردند و هر نکتهٔ تازه باید منبع می‌داشت. هفت راهنما باختند و بیرون ماندند.
-- **یک نام برای کل یک حوزه.** ‏`init experts --install game` هر ۱۶ بخش بازی را می‌آورد و `--install content` هر چهار بخش محتوا را. بار دوم فقط چیزهای جامانده یا قدیمی را اضافه می‌کند.
-- **بازی کوچک از اول تا آخر**، با برد، باخت و دور بعد. دو بازیکن خودکار قبل از تو امتحانش می‌کنند.
-- **تدوین ویدیوی ضبط‌شده** با FFmpeg: برداشت خراب و سکوت اضافه بیرون، زیرنویس فارسی یا انگلیسی داخل، صدا تنظیم و خروجی اندازه‌گیری‌شده. فایلی را که خودش نساخته هیچ‌وقت جایگزین نمی‌کند.
-- **نکته‌های نسخه‌های امروز** برای وب، بک‌اند، موبایل و موتورهای بازی که مدل‌ها هنوز اشتباه می‌گویند.
-- **سقف پیش‌فرض ۱۶ اجرای دستیار** را صاحب پروژه می‌تواند بالا ببرد.
+- **هوک‌ها دیگر دوتایی نمی‌شوند.** اگر رسید نصب در پوشهٔ داده‌ها گم شده بود، ارتقا همهٔ هوک‌ها را یک بار دیگر اضافه می‌کرد و `integrate` متوقف می‌شد. حالا برنامه نسخهٔ قبلی خودش را بدون رسید هم می‌شناسد. اگر هوک‌های پروژه‌ات دوتایی شده، `install` و `integrate --apply` با این نسخه درستش می‌کند. هوک‌های خودت و هوک‌هایی که تغییر داده‌ای می‌مانند.
+- **تأیید هوک در Codex کجاست؟** در برنامهٔ دسکتاپ، **Review hooks** کنار جعبهٔ پیام یا **Settings > Hooks**. برنامه این را هم می‌گوید که اگر PowerShell دستور `codex` را نشناخت چه کنی.
+- **تأیید کرده‌ای ولی چیزی ثبت نمی‌شود؟** در ویندوز، Codex تأیید `C:\` و `c:\` را جدا نگه می‌دارد. حالا `capture-check` این را می‌گوید.
 
-**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و پروژه‌ها پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، هوک‌های تغییرکرده را در Codex تأیید کن و بعد `init experts --update` را بزن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳ و ۱٫۱۴ مشترک می‌ماند.
+**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از همان پوشه استفاده می‌کنند پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، اگر از `integrate` استفاده می‌کنی `integrate --apply` را هم بزن و هوک‌های تغییرکرده را در Codex تأیید کن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳٫۰ تا ۱٫۱۵٫۰ مشترک می‌ماند.
 
-**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. داورهای آزمون‌ها مدل هوش مصنوعی بودند و عکس دیدند. هنوز هیچ آدمی بازی‌ها و فیلم‌های تازه را داوری نکرده. در آزمون تدوین، Claude بدون راهنما هم همان‌قدر خوب کار کرد؛ آن‌جا راهنما کار را راحت‌تر می‌کند و نتیجه را ثابت می‌کند.
+**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. اگر خود پوشهٔ داده‌ها را جای دیگری کپی کرده باشی، هوک‌های قدیمی به جای قبلی وصل‌اند و می‌مانند. اگر رسید گم شده و یکی از هوک‌های قدیمی را خودت تغییر داده باشی، آن هوک کنار هوک تازه می‌ماند؛ هرکدام را نمی‌خواهی پاک کن. جای تأیید در برنامهٔ Codex را از فایل‌های خود برنامه و گزارش یک کاربر نوشته‌ایم و خودمان در پنجرهٔ برنامه امتحانش نکرده‌ایم.
 
 </div>
