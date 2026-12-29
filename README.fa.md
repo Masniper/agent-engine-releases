@@ -81,13 +81,15 @@
 
 ## متخصص‌های آفلاین
 
-متخصص یعنی راهنمایی با منبع، نمونه و روش بررسی که دستیارت فقط وقتی کار لازمش دارد می‌خواندش. هر ۶۰ متخصص داخل فایل دانلود هستند و بدون اینترنت کار می‌کنند. با سه نام، کل یک حوزه نصب می‌شود:
+متخصص یعنی راهنمایی با منبع، نمونه و روش بررسی که دستیارت فقط وقتی کار لازمش دارد می‌خواندش. هر ۶۰ متخصص داخل فایل دانلود هستند و بدون اینترنت کار می‌کنند. با پنج نام، کل یک حوزه نصب می‌شود:
 
 | حوزه | فرمان | ساخته‌هایش را ببین |
 | --- | --- | --- |
 | وب: طراحی رابط، React، ‏Next.js، ‏Vue، ‏Node.js، پایتون، Go، پایگاه داده، داکر و بیشتر | `assist init experts --install web` | [پنج سایت](https://masniper.github.io/agent-engine-releases/fa/experts/web/#gallery) |
 | بازی: طراحی، گرافیک، جلوه، مبارزه، مرحله، صدا، Godot، ‏Unity و Unreal | `assist init experts --install game` | [هفت بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/#gallery) |
 | محتوا: سناریو، فیلم انیمیشنی، تدوین ویدیو، زیرنویس | `assist init experts --install content` | [چهار فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/#gallery) |
+| موبایل: طراحی رابط، قواعد iOS و Android، ‏Android، ‏Swift، ‏Flutter، ‏React Native، ‏Expo، حریم خصوصی App Store | `assist init experts --install mobile` | [دو اپ](https://masniper.github.io/agent-engine-releases/fa/experts/mobile/#gallery) |
+| طراحی محصول: تحقیق، مسیر کاربر، روان‌شناسی، قواعد هر دستگاه، طراحی رابط | `assist init experts --install design` | [دو طرح](https://masniper.github.io/agent-engine-releases/fa/experts/design/#gallery) |
 
 با فرمان `assist init experts --recommended` فقط چیزهایی می‌آید که به پروژه‌ات می‌خورند. [دیدن هر ۶۰ متخصص](https://masniper.github.io/agent-engine-releases/fa/experts/)
 
@@ -120,7 +122,7 @@ sha256sum --ignore-missing -c SHA256SUMS
 </div>
 
 ```sh
-assist --version    # Agent Engine 1.17.0
+assist --version    # Agent Engine 1.18.0
 assist preview
 assist install
 ```
@@ -168,9 +170,9 @@ assist install
 
 **چطور حذفش کنم؟** فرمان `assist remove` فایل‌های خودش را برمی‌دارد، فایلی را که تغییر داده‌ای نگه می‌دارد و سابقه‌ات می‌ماند.
 
-## تازهٔ نسخهٔ ۱٫۱۷٫۰
+## تازهٔ نسخهٔ ۱٫۱۸٫۰
 
-یک صفحه یا برنامهٔ کوچک بخواه و چیزی بگیر که امروزی به نظر برسد. متخصص رابط کاربری از یک تصویر قوی شروع می‌کند، برای دسکتاپ چیدمان جدا می‌سازد و برنامهٔ در حال اجرا را بررسی می‌کند. در آزمون کور، سایت‌هایش هر ۱۶ مقایسه با نسخهٔ قبل را بردند و حدود یک‌سوم گران‌تر شدند. داورها دو مدل هوش مصنوعی بودند که عکس دیدند. [تغییرات این نسخه](CHANGELOG.md) · [همهٔ نسخه‌ها](https://github.com/Masniper/agent-engine-releases/releases)
+حالا یک فرمان همهٔ چیزهای لازم برای اپ موبایل را می‌آورد و یک فرمان دیگر، طراحی محصول را. در آزمون کور، پک طراحی هر ۸ مقایسه با Claude بدون پک را برد. پک موبایل ۵ مقایسه از ۸ را برد، کمتر از ۶ تایی که شرط گذاشته بودیم؛ پس نمی‌گوییم اپ‌هایش قشنگ‌ترند، ولی به سؤال‌های مربوط به ابزارهای امروز موبایل خیلی بهتر جواب می‌دهد. داورها دو مدل هوش مصنوعی بودند که عکس دیدند. [تغییرات این نسخه](CHANGELOG.md) · [همهٔ نسخه‌ها](https://github.com/Masniper/agent-engine-releases/releases)
 
 ## کمک
 
