@@ -39,7 +39,7 @@
         <ol><li><a href="#install">在仓库中安装</a></li><li><a href="#handoff">在智能体之间交接</a></li><li><a href="#hosts">连接其他宿主</a></li><li><a href="#verify">验证升级</a></li><li><a href="#ask-mid-task">工作进行中提问</a></li><li><a href="#review-112">检查一次审查</a></li><li><a href="#source-beta">这活交给哪个专家？</a></li></ol>
       </nav>
       <div class="guide-chapters"><section class="guide-chapter" data-material="regular" id="install" aria-labelledby="install-title">
-        <h2 id="install-title">在仓库中安装</h2><p>下载 1.16 版本的 Windows 或 Linux <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。对照 <bdi dir="ltr">ZIP</bdi> 中的对应条目进行校验，然后解压到一个你会长期保留的文件夹。把 <bdi dir="ltr">assist-cross/</bdi> 留在程序旁边，就能离线用波斯语和英语搜索。将该文件夹添加到 <bdi dir="ltr">PATH</bdi>，然后在你的测试仓库中运行这些命令。安装命令只有在带上预览输出的那些授权确认时，才会写入钩子文件。</p>
+        <h2 id="install-title">在仓库中安装</h2><p>下载 1.17 版本的 Windows 或 Linux <bdi dir="ltr">x86-64</bdi> 压缩包和 <bdi dir="ltr">SHA256SUMS</bdi>。对照 <bdi dir="ltr">ZIP</bdi> 中的对应条目进行校验，然后解压到一个你会长期保留的文件夹。把 <bdi dir="ltr">assist-cross/</bdi> 留在程序旁边，就能离线用波斯语和英语搜索。将该文件夹添加到 <bdi dir="ltr">PATH</bdi>，然后在你的测试仓库中运行这些命令。安装命令只有在带上预览输出的那些授权确认时，才会写入钩子文件。</p>
         
         <p>升级之前，停止所有向记录库写入的进程，并备份整个状态目录以及共用它的每个项目。然后用新程序运行安装命令，并带上它打印出的批准项。记录库使用架构 16，早于 1.9 的记录库会在新程序打开时升级。如果你可能需要退回到这样的版本，请保留备份。</p>
         <div class="guide-command" data-material="regular" data-theme="dark"><pre dir="ltr" tabindex="0" aria-label="命令"><code dir="ltr">assist preview

@@ -1,35 +1,35 @@
-# Agent Engine 1.16.0
+# Agent Engine 1.17.0
 
-[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.16.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
+[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.17.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
 
-Describe a film or a game in plain words and get a result you can show.
+Ask for a page or a small app and get one that looks like today.
 
-- **Short 3D films.** One sentence is enough for a funny film of about ten seconds, made with three.js. In a blind trial the new films won 7 of 8 comparisons with the version before. They cost about 80% more to make.
-- **Comics that act.** The content expert draws your comic again and lets its characters move, instead of panning over the picture. It won 16 of 16 comparisons at about four times the cost. It keeps your own voice recordings and asks before any text goes to a voice service.
-- **Game guides that were run, not only read**: a hit that shows who strikes whom, light of its own for each area, and enemies that find the door. One small game built with the installed old and new version won 4 of 4 comparisons.
-- **The web field by one name.** `init experts --install web` brings 16 parts for interfaces, frameworks, servers, databases and containers. In our trial the look won, the servers were equal, and building cost 84% more.
-- **Answers you give with a button in Codex** are kept as your question and answer. A long search in your notes now finds them by topic instead of stopping.
+- **A new interface guide.** It starts from one strong picture, gives the desktop its own layout, brings a Persian typeface and compares the result with good references. In a blind trial on four new requests its sites won 16 of 16 comparisons with the version before. 14 of the 16 verdicts said that the new site alone reaches the level of current professional ones, and none said so for the old one. Such a site cost about a third more and took 13 to 26 minutes instead of 8 to 11.
+- **A check that opens your running app.** It names a phone column on an empty desktop, a crude drawing, text on a busy picture, a button that is too small for a thumb or content that the app's own security policy blocks.
+- **New things to look at.** [Three short films with sound](https://masniper.github.io/agent-engine-releases/experts/content/#gallery) and [Duskwatch, a sword game](https://masniper.github.io/agent-engine-releases/experts/game/#gallery) for a computer with a keyboard.
 
-**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, then `integrate --apply` if you use it, trust the changed hooks in Codex and run `init experts --update`. The ledger stays at schema 16 and can be shared with 1.13.0 to 1.15.1.
+The engine itself is the same as in 1.16.0.
 
-**Tested on** Windows and on Ubuntu 24.04 in WSL. The judges of the trials were AI models that saw still pictures. No person has judged movement, sound or the feel of a game yet. Real chats in Claude Code and Codex were checked on Windows only. macOS and Linux outside WSL were not tested. The 3D films need Chrome or Edge, FFmpeg and an installed three.js. The program tells you what is missing and asks before anything is installed.
+**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, then `integrate --apply` if you use it, trust the changed hooks in Codex and run `init experts --update`. The ledger stays at schema 16 and can be shared with 1.13.0 to 1.16.0.
+
+**Tested on** Windows and on Ubuntu 24.04 in WSL. The judges were two AI models that saw pictures and a few measured facts. They did not use the sites. The guide and its check were repaired after the trial, and the trial was not repeated. macOS and Linux outside WSL were not tested. The check needs Chrome, Edge or Chromium. Pictures made with a 3D scene need Blender.
 
 <div dir="rtl">
 
-## تغییرات نسخهٔ ۱٫۱۶٫۰
+## تغییرات نسخهٔ ۱٫۱۷٫۰
 
-[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.16.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
+[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.17.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
 
-فیلم یا بازی را با زبان ساده توضیح بده و نتیجه‌ای بگیر که بشود نشانش داد.
+یک صفحه یا برنامهٔ کوچک بخواه و چیزی بگیر که امروزی به نظر برسد.
 
-- **فیلم کوتاه سه‌بعدی.** یک جمله برای یک فیلم بامزهٔ حدود ده ثانیه‌ای کافی است. فیلم‌ها با three.js ساخته می‌شوند. در آزمون کور، فیلم‌های تازه ۷ مقایسه از ۸ مقایسه با نسخهٔ قبل را بردند. ساختشان حدود ۸۰٪ گران‌تر است.
-- **کمیکی که بازی می‌کند.** متخصص محتوا کمیکت را دوباره می‌کشد و شخصیت‌هایش را حرکت می‌دهد، نه این‌که فقط دوربین را روی عکس بچرخاند. ۱۶ مقایسه از ۱۶ مقایسه را برد و حدود چهار برابر خرج داشت. صدای ضبط‌شدهٔ خودت را نگه می‌دارد و قبل از فرستادن متن به سرویس صدا می‌پرسد.
-- **راهنمای بازی که اجرا شده، نه فقط خوانده شده**: ضربه‌ای که معلوم می‌کند چه کسی چه کسی را زد، نور جدا برای هر محیط و دشمن‌هایی که راه در را پیدا می‌کنند. یک بازی کوچک با نسخهٔ قدیم و جدید ساخته شد و نسخهٔ جدید ۴ مقایسه از ۴ مقایسه را برد.
-- **حوزهٔ وب با یک نام.** ‏`init experts --install web` ‏۱۶ بخش برای رابط کاربری، فریم‌ورک‌ها، سرور، پایگاه داده و کانتینر می‌آورد. در آزمون ما ظاهر برد، سرورها برابر بودند و ساخت ۸۴٪ گران‌تر شد.
-- **جوابی که در Codex با دکمه می‌دهی** به شکل سؤال و جواب می‌ماند. جست‌وجوی بلند در یادداشت‌ها هم به‌جای توقف، بر اساس موضوع نتیجه می‌دهد.
+- **راهنمای تازهٔ رابط کاربری.** کار را از یک تصویر قوی شروع می‌کند، برای دسکتاپ چیدمان جدا می‌سازد، یک فونت فارسی می‌آورد و نتیجه را با نمونه‌های خوب مقایسه می‌کند. در آزمون کور روی چهار درخواست تازه، سایت‌هایش هر ۱۶ مقایسه با نسخهٔ قبل را بردند. ۱۴ رأی از ۱۶ رأی گفتند سایت تازه به سطح سایت‌های حرفه‌ای امروز می‌رسد؛ دربارهٔ نسخهٔ قبل هیچ رأیی این را نگفت. ساخت هر سایت حدود یک‌سوم گران‌تر شد و به‌جای ۸ تا ۱۱ دقیقه، ۱۳ تا ۲۶ دقیقه طول کشید.
+- **بررسی برنامهٔ در حال اجرا.** ابزار بررسی، برنامهٔ خودت را باز می‌کند و ایرادها را نام می‌برد: ستون باریک موبایلی وسط دسکتاپ خالی، نقاشی خام، متن روی عکس شلوغ، دکمه‌ای که برای انگشت کوچک است، یا محتوایی که سیاست امنیتی خود برنامه مسدودش کرده.
+- **نمونه‌های تازه.** [سه فیلم کوتاه با صدا](https://masniper.github.io/agent-engine-releases/fa/experts/content/#gallery) و [بازی شمشیری Duskwatch](https://masniper.github.io/agent-engine-releases/fa/experts/game/#gallery) برای کامپیوتری که صفحه‌کلید دارد.
 
-**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از همان پوشه استفاده می‌کنند پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، اگر از `integrate` استفاده می‌کنی `integrate --apply` را هم بزن، هوک‌های تغییرکرده را در Codex تأیید کن و بعد `init experts --update` را بزن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳٫۰ تا ۱٫۱۵٫۱ مشترک می‌ماند.
+خود موتور همان نسخهٔ ۱٫۱۶٫۰ است.
 
-**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. داورهای آزمون‌ها مدل هوش مصنوعی بودند و عکس دیدند. هنوز هیچ آدمی حرکت، صدا یا حس بازی را داوری نکرده. چت واقعی Claude Code و Codex فقط روی ویندوز بررسی شده. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. فیلم سه‌بعدی به Chrome یا Edge، ‏FFmpeg و three.js نصب‌شده نیاز دارد. برنامه می‌گوید چه چیزی کم است و قبل از نصب هر چیزی می‌پرسد.
+**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از همان پوشه استفاده می‌کنند پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، اگر از `integrate` استفاده می‌کنی `integrate --apply` را هم بزن، هوک‌های تغییرکرده را در Codex تأیید کن و بعد `init experts --update` را بزن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳٫۰ تا ۱٫۱۶٫۰ مشترک می‌ماند.
+
+**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. داورها دو مدل هوش مصنوعی بودند که عکس و چند عدد اندازه‌گیری‌شده دیدند و با سایت‌ها کار نکردند. راهنما و ابزارش بعد از آزمون اصلاح شدند و آزمون تکرار نشد. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. ابزار بررسی به Chrome، ‏Edge یا Chromium نیاز دارد و تصویرهای سه‌بعدی به Blender.
 
 </div>

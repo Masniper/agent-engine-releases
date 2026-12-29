@@ -4,11 +4,11 @@
 
 This repository hosts [public documentation](https://masniper.github.io/agent-engine-releases/), installers and checksums. The Agent Engine source code is private.
 
-## Agent Engine 1.16.0
+## Agent Engine 1.17.0
 
-Describe a film or a game in plain words. The content expert makes short 3D films and turns comics into films whose characters act, the game experts bring guides that were run and measured, and `init experts --install web` brings the whole web field.
+Ask for a page or a small app and get one that looks like today. The interface expert starts from one strong picture, gives the desktop its own layout and checks the running app. In a blind trial its sites won 16 of 16 comparisons with the version before, at about a third more cost.
 
-Since 1.15.0 one name installs a whole field. The game expert makes small games you can win and lose, the content expert writes, films and edits your video, and 40 of the 60 offline experts have a new version. [Play six games](https://masniper.github.io/agent-engine-releases/experts/game/) · [Watch six films](https://masniper.github.io/agent-engine-releases/experts/content/)
+Since 1.15.0 one name installs a whole field. The game expert makes small games you can win and lose, the content expert writes, films and edits your video, and 40 of the 60 offline experts have a new version. [Play seven games](https://masniper.github.io/agent-engine-releases/experts/game/) · [Watch nine films](https://masniper.github.io/agent-engine-releases/experts/content/)
 
 [Start a project](https://masniper.github.io/agent-engine-releases/start/) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with Engram, MCP Memory, SpannerCG and Graphify](https://masniper.github.io/agent-engine-releases/benchmarks/) · [Changelog](CHANGELOG.md)
 
@@ -29,7 +29,7 @@ Since 1.15.0 one name installs a whole field. The game expert makes small games 
 
    If the hash does not match, delete the file and download it again.
 
-3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.16.0`. Keep the companion files beside the executable.
+3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.17.0`. Keep the companion files beside the executable.
 
 Before upgrading, stop all writers and back up the state directory and every project that shares it. Update every host that shares it, because 1.12.0 does not fully respect a waiting message.
 
@@ -43,11 +43,11 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 این مخزن شامل مستندات عمومی، فایل‌های نصب و هش آن‌هاست. کد منبع Agent Engine خصوصی است.
 
-## نسخهٔ ۱٫۱۶٫۰
+## نسخهٔ ۱٫۱۷٫۰
 
-فیلم یا بازی را با زبان ساده توضیح بده. متخصص محتوا فیلم کوتاه سه‌بعدی می‌سازد و کمیک را به فیلمی تبدیل می‌کند که شخصیت‌هایش بازی می‌کنند. متخصص‌های بازی راهنماهایی دارند که اجرا و اندازه‌گیری شده‌اند و `init experts --install web` کل حوزهٔ وب را می‌آورد.
+یک صفحه یا برنامهٔ کوچک بخواه و چیزی بگیر که امروزی به نظر برسد. متخصص رابط کاربری از یک تصویر قوی شروع می‌کند، برای دسکتاپ چیدمان جدا می‌سازد و برنامهٔ در حال اجرا را بررسی می‌کند. در آزمون کور، سایت‌هایش هر ۱۶ مقایسه با نسخهٔ قبل را بردند و حدود یک‌سوم گران‌تر شدند.
 
-از نسخهٔ ۱٫۱۵٫۰: یک نام کل یک حوزه را نصب می‌کند. متخصص بازی، بازی کوچکی می‌سازد که برد و باخت دارد؛ متخصص محتوا سناریو می‌نویسد، فیلم می‌سازد و ویدیویت را تدوین می‌کند. ۴۰ متخصص از ۶۰ متخصص آفلاین هم نسخهٔ تازه دارند. [شش بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/) · [شش فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/)
+از نسخهٔ ۱٫۱۵٫۰: یک نام کل یک حوزه را نصب می‌کند. متخصص بازی، بازی کوچکی می‌سازد که برد و باخت دارد؛ متخصص محتوا سناریو می‌نویسد، فیلم می‌سازد و ویدیویت را تدوین می‌کند. ۴۰ متخصص از ۶۰ متخصص آفلاین هم نسخهٔ تازه دارند. [هفت بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/) · [نه فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/)
 
 [شروع کار](https://masniper.github.io/agent-engine-releases/fa/start/) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با Engram، MCP Memory، SpannerCG و Graphify](https://masniper.github.io/agent-engine-releases/fa/benchmarks/) · [تغییرات نسخه](CHANGELOG.md)
 
@@ -57,7 +57,7 @@ Before upgrading, stop all writers and back up the state directory and every pro
 
 ۲. پیش از باز کردن فایل، هش آن را با خط همان فایل در `SHA256SUMS` مقایسه کن (دستورهای بالا برای لینوکس و ویندوز). اگر یکی نبود، فایل را پاک و دوباره دریافت کن.
 
-۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.16.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
+۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.17.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
 
 پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر پروژه می‌نویسند متوقف کن و از پوشهٔ داده و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. همهٔ دستیارهایی را که به این دفتر وصل‌اند با هم به‌روز کن، چون ۱٫۱۲٫۰ انتظار پیام‌ها را کامل رعایت نمی‌کند.
 
