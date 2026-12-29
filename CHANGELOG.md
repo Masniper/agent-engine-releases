@@ -1,31 +1,35 @@
-# Agent Engine 1.15.1
+# Agent Engine 1.16.0
 
-[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.15.1) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
+[Windows and Linux downloads](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.16.0) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new)
 
-A patch for people who upgrade or set up Codex. The 60 experts are the same as in 1.15.0.
+Describe a film or a game in plain words and get a result you can show.
 
-- **Hooks stay single.** When the installation receipt in the state directory was lost, an upgrade added every hook a second time and `integrate` stopped. Agent Engine now recognizes its earlier build without the receipt. If your project already has doubled hooks, `install` and `integrate --apply` with this version clean them up. Hooks of your own and hooks you changed stay.
-- **Where to approve hooks in Codex.** In the desktop app choose **Review hooks** beside the message box, or open **Settings > Hooks**. The program also says what to do when PowerShell does not know `codex`.
-- **Approved, but nothing is recorded?** On Windows Codex keeps approval for `C:\` and `c:\` apart. `capture-check` now says so.
+- **Short 3D films.** One sentence is enough for a funny film of about ten seconds, made with three.js. In a blind trial the new films won 7 of 8 comparisons with the version before. They cost about 80% more to make.
+- **Comics that act.** The content expert draws your comic again and lets its characters move, instead of panning over the picture. It won 16 of 16 comparisons at about four times the cost. It keeps your own voice recordings and asks before any text goes to a voice service.
+- **Game guides that were run, not only read**: a hit that shows who strikes whom, light of its own for each area, and enemies that find the door. One small game built with the installed old and new version won 4 of 4 comparisons.
+- **The web field by one name.** `init experts --install web` brings 16 parts for interfaces, frameworks, servers, databases and containers. In our trial the look won, the servers were equal, and building cost 84% more.
+- **Answers you give with a button in Codex** are kept as your question and answer. A long search in your notes now finds them by topic instead of stopping.
 
-**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, then `integrate --apply` if you use it, and trust the changed hooks in Codex. The ledger stays at schema 16 and can be shared with 1.13.0 to 1.15.0.
+**To upgrade**, stop all writers and back up the state directory and every project that shares it. Run `install` with the new program and the approvals it prints, then `integrate --apply` if you use it, trust the changed hooks in Codex and run `init experts --update`. The ledger stays at schema 16 and can be shared with 1.13.0 to 1.15.1.
 
-**Tested on** Windows and on Ubuntu 24.04 in WSL. macOS and Linux outside WSL were not tested. If the state folder itself was copied to another place, the old hooks still point at the old one and stay. If the receipt is lost and you changed one of the old hooks, it stays beside the new one; remove the one you do not want. The place of the approval in the Codex app comes from its own files and a user’s report. We did not click through it ourselves.
+**Tested on** Windows and on Ubuntu 24.04 in WSL. The judges of the trials were AI models that saw still pictures. No person has judged movement, sound or the feel of a game yet. Real chats in Claude Code and Codex were checked on Windows only. macOS and Linux outside WSL were not tested. The 3D films need Chrome or Edge, FFmpeg and an installed three.js. The program tells you what is missing and asks before anything is installed.
 
 <div dir="rtl">
 
-## تغییرات نسخهٔ ۱٫۱۵٫۱
+## تغییرات نسخهٔ ۱٫۱۶٫۰
 
-[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.15.1) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
+[دانلود برای ویندوز و لینوکس](https://github.com/Masniper/agent-engine-releases/releases/tag/v1.16.0) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new)
 
-این نسخه برای کسانی است که ارتقا می‌دهند یا Codex را راه می‌اندازند. هر ۶۰ متخصص همان نسخهٔ ۱٫۱۵٫۰ هستند.
+فیلم یا بازی را با زبان ساده توضیح بده و نتیجه‌ای بگیر که بشود نشانش داد.
 
-- **هوک‌ها دیگر دوتایی نمی‌شوند.** اگر رسید نصب در پوشهٔ داده‌ها گم شده بود، ارتقا همهٔ هوک‌ها را یک بار دیگر اضافه می‌کرد و `integrate` متوقف می‌شد. حالا برنامه نسخهٔ قبلی خودش را بدون رسید هم می‌شناسد. اگر هوک‌های پروژه‌ات دوتایی شده، `install` و `integrate --apply` با این نسخه درستش می‌کند. هوک‌های خودت و هوک‌هایی که تغییر داده‌ای می‌مانند.
-- **تأیید هوک در Codex کجاست؟** در برنامهٔ دسکتاپ، **Review hooks** کنار جعبهٔ پیام یا **Settings > Hooks**. برنامه این را هم می‌گوید که اگر PowerShell دستور `codex` را نشناخت چه کنی.
-- **تأیید کرده‌ای ولی چیزی ثبت نمی‌شود؟** در ویندوز، Codex تأیید `C:\` و `c:\` را جدا نگه می‌دارد. حالا `capture-check` این را می‌گوید.
+- **فیلم کوتاه سه‌بعدی.** یک جمله برای یک فیلم بامزهٔ حدود ده ثانیه‌ای کافی است. فیلم‌ها با three.js ساخته می‌شوند. در آزمون کور، فیلم‌های تازه ۷ مقایسه از ۸ مقایسه با نسخهٔ قبل را بردند. ساختشان حدود ۸۰٪ گران‌تر است.
+- **کمیکی که بازی می‌کند.** متخصص محتوا کمیکت را دوباره می‌کشد و شخصیت‌هایش را حرکت می‌دهد، نه این‌که فقط دوربین را روی عکس بچرخاند. ۱۶ مقایسه از ۱۶ مقایسه را برد و حدود چهار برابر خرج داشت. صدای ضبط‌شدهٔ خودت را نگه می‌دارد و قبل از فرستادن متن به سرویس صدا می‌پرسد.
+- **راهنمای بازی که اجرا شده، نه فقط خوانده شده**: ضربه‌ای که معلوم می‌کند چه کسی چه کسی را زد، نور جدا برای هر محیط و دشمن‌هایی که راه در را پیدا می‌کنند. یک بازی کوچک با نسخهٔ قدیم و جدید ساخته شد و نسخهٔ جدید ۴ مقایسه از ۴ مقایسه را برد.
+- **حوزهٔ وب با یک نام.** ‏`init experts --install web` ‏۱۶ بخش برای رابط کاربری، فریم‌ورک‌ها، سرور، پایگاه داده و کانتینر می‌آورد. در آزمون ما ظاهر برد، سرورها برابر بودند و ساخت ۸۴٪ گران‌تر شد.
+- **جوابی که در Codex با دکمه می‌دهی** به شکل سؤال و جواب می‌ماند. جست‌وجوی بلند در یادداشت‌ها هم به‌جای توقف، بر اساس موضوع نتیجه می‌دهد.
 
-**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از همان پوشه استفاده می‌کنند پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، اگر از `integrate` استفاده می‌کنی `integrate --apply` را هم بزن و هوک‌های تغییرکرده را در Codex تأیید کن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳٫۰ تا ۱٫۱۵٫۰ مشترک می‌ماند.
+**برای ارتقا** هر برنامه‌ای را که در دفتر پروژه می‌نویسد ببند و از پوشهٔ داده‌ها و همهٔ پروژه‌هایی که از همان پوشه استفاده می‌کنند پشتیبان بگیر. `install` را با برنامهٔ تازه و تأییدهایی که نشانت می‌دهد اجرا کن، اگر از `integrate` استفاده می‌کنی `integrate --apply` را هم بزن، هوک‌های تغییرکرده را در Codex تأیید کن و بعد `init experts --update` را بزن. ساختار دفتر همان ۱۶ است و با ۱٫۱۳٫۰ تا ۱٫۱۵٫۱ مشترک می‌ماند.
 
-**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. اگر خود پوشهٔ داده‌ها را جای دیگری کپی کرده باشی، هوک‌های قدیمی به جای قبلی وصل‌اند و می‌مانند. اگر رسید گم شده و یکی از هوک‌های قدیمی را خودت تغییر داده باشی، آن هوک کنار هوک تازه می‌ماند؛ هرکدام را نمی‌خواهی پاک کن. جای تأیید در برنامهٔ Codex را از فایل‌های خود برنامه و گزارش یک کاربر نوشته‌ایم و خودمان در پنجرهٔ برنامه امتحانش نکرده‌ایم.
+**کجا آزمایش شده؟** ویندوز و Ubuntu 24.04 در WSL. داورهای آزمون‌ها مدل هوش مصنوعی بودند و عکس دیدند. هنوز هیچ آدمی حرکت، صدا یا حس بازی را داوری نکرده. چت واقعی Claude Code و Codex فقط روی ویندوز بررسی شده. macOS و لینوکسِ بیرون از WSL آزمایش نشده‌اند. فیلم سه‌بعدی به Chrome یا Edge، ‏FFmpeg و three.js نصب‌شده نیاز دارد. برنامه می‌گوید چه چیزی کم است و قبل از نصب هر چیزی می‌پرسد.
 
 </div>
