@@ -1,64 +1,190 @@
-# Agent Engine releases
+# Agent Engine: shared project memory for Claude Code and Codex
 
-**Correct your coding agent once. The next session still knows.** Agent Engine keeps your request, every correction, the open steps and the checks that ran on your computer. Claude Code and Codex both read and write that record, so either one can pick up the work.
+[![Agent Engine. New agent. Same memory.](docs/assets/share-en.png)](https://masniper.github.io/agent-engine-releases/)
 
-This repository hosts [public documentation](https://masniper.github.io/agent-engine-releases/), installers and checksums. The Agent Engine source code is private.
+[![Latest release](https://img.shields.io/github/v/release/Masniper/agent-engine-releases?label=release&color=17413a)](https://github.com/Masniper/agent-engine-releases/releases/latest)
+![Windows and Linux, x86-64](https://img.shields.io/badge/platform-Windows%20%7C%20Linux%20x86--64-17413a)
+![Works with Claude Code, Codex and MCP clients](https://img.shields.io/badge/works%20with-Claude%20Code%20%7C%20Codex%20%7C%20MCP-17413a)
+![60 offline experts](https://img.shields.io/badge/offline%20experts-60-17413a)
 
-## Agent Engine 1.17.0
+**Correct your coding agent once. The next session still knows.**
 
-Ask for a page or a small app and get one that looks like today. The interface expert starts from one strong picture, gives the desktop its own layout and checks the running app. In a blind trial its sites won 16 of 16 comparisons with the version before, at about a third more cost.
+You tell Claude Code to keep the ticket IDs and drop the phone numbers. Tomorrow you open Codex, or a fresh chat, and the rule is gone. Agent Engine is a local program that keeps your request, every correction, the open steps and the checks that ran, in a SQLite ledger on your own computer. Claude Code and Codex both read and write it, so either one can pick up the work.
 
-Since 1.15.0 one name installs a whole field. The game expert makes small games you can win and lose, the content expert writes, films and edits your video, and 40 of the 60 offline experts have a new version. [Play seven games](https://masniper.github.io/agent-engine-releases/experts/game/) · [Watch nine films](https://masniper.github.io/agent-engine-releases/experts/content/)
+**[Get started](https://masniper.github.io/agent-engine-releases/start/)** · [Download](https://github.com/Masniper/agent-engine-releases/releases/latest) · [Documentation](https://masniper.github.io/agent-engine-releases/guide/) · [60 experts](https://masniper.github.io/agent-engine-releases/experts/) · [Benchmarks](https://masniper.github.io/agent-engine-releases/benchmarks/) · [What's new](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · **[راهنمای فارسی](README.fa.md)**
 
-[Start a project](https://masniper.github.io/agent-engine-releases/start/) · [What changed](https://masniper.github.io/agent-engine-releases/releases/#whats-new) · [Compared with Engram, MCP Memory, SpannerCG and Graphify](https://masniper.github.io/agent-engine-releases/benchmarks/) · [Changelog](CHANGELOG.md)
+> This repository holds the installers, checksums and public documentation. The source code of Agent Engine is private.
 
-## Download and verify
+## Contents
 
-1. Open the [latest release](https://github.com/Masniper/agent-engine-releases/releases/latest) and download the ZIP for your system together with `SHA256SUMS`.
-2. Compare the ZIP with its matching entry in `SHA256SUMS` before extracting it.
+- [What it does for you](#what-it-does-for-you)
+- [How it works](#how-it-works)
+- [The engines, one by one](#the-engines-one-by-one)
+- [Offline experts](#offline-experts)
+- [Install on Windows or Linux](#install-on-windows-or-linux)
+- [How it compares](#how-it-compares)
+- [Data and privacy](#data-and-privacy)
+- [Questions and answers](#questions-and-answers)
 
-   ```sh
-   # Linux
-   sha256sum --ignore-missing -c SHA256SUMS
-   ```
+## What it does for you
+
+- **Pick up where you stopped.** Start a task in Claude Code and finish it in Codex, or come back after a week. The next agent gets the latest correction, the reason for a decision and the step that is still open.
+- **Ask while work runs.** A question in the chat does not throw away what a worker is doing. When you change the task, unfinished results of the old request are not accepted.
+- **Tell a checked result from a claim.** The record shows which check ran on which version of the request. Only you accept a result.
+- **Bring in the right expert.** 60 offline guides cover languages, databases, design, writing, games and more. Say "do not use X" and X stays out.
+- **Ask in Persian, find the English note.** Search runs on your computer, in both directions.
+
+## How it works
+
+The history of one task is a **mission**. Every correction adds a **revision** to it, and the first request stays readable.
+
+```mermaid
+flowchart LR
+    A["Your message<br/>in Claude Code or Codex"] --> B["Prompt Engine<br/>records it"]
+    B --> C["Mission Engine<br/>request and corrections"]
+    C --> D["Routing and Skill Engine<br/>the right expert"]
+    D --> E["Your agent<br/>does the work"]
+    E --> F["Verification Engine<br/>which revision passed"]
+    F --> G["You accept<br/>or correct"]
+    G -->|correction| C
+    C <--> H[("SQLite ledger<br/>on your computer")]
+    H --> I["Continuity Engine<br/>next chat, next agent"]
+```
+
+Your agent still supplies the model and edits the files. Agent Engine keeps the request, helps to choose an expert and holds the evidence. Messages are recorded through project hooks that you approve yourself.
+
+## The engines, one by one
+
+Agent Engine has 19 areas with 55 commands, 40 subcommands and 28 MCP tools. Each name links to its commands.
+
+### Remember and continue
+
+| Engine | What it is for |
+| --- | --- |
+| [Prompt Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-prompt) | Records each message once in the right chat, even after a retry. `capture-check` proves that a new chat is recorded. |
+| [Mission Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-missions) | Keeps the first request beside every correction. A message that arrives in the middle of work is not lost. |
+| [Continuity Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-continuity) | Hands an open task to another agent or a fresh chat with the last check and the next step. |
+| [Memory Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-memory) | Saves a decision with its reason and version. You can read it as it stood last week. |
+| [Retrieval Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-retrieval) | Finds notes, earlier chats and reports, across Persian and English, and leads back to the source. |
+| [Shared Memory](https://masniper.github.io/agent-engine-releases/product/#catalog-shared) | Offers a reviewed note to another project. The owner of that project decides whether to use it. |
+
+### Choose the expert and do the work
+
+| Engine | What it is for |
+| --- | --- |
+| [Skill Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-methods) | Packs a checklist or guide as a skill and approves one exact version of it. |
+| [Routing Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-routing) | Shows which approved skills fit a request, respects a refusal and names what is missing. |
+| [Task Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-tasks) | Splits work into steps that wait for each other, and shows who has claimed which step. |
+| [Agent Execution](https://masniper.github.io/agent-engine-releases/product/#catalog-agents) | Runs workers in separate Git worktrees and limits how often they may try. |
+
+### Check, permit and improve
+
+| Engine | What it is for |
+| --- | --- |
+| [Verification Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-verification) | Ties a check to the revision that passed it. Accepting the result stays with you. |
+| [Permission Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-operations) | Previews a typed change, asks for permission once and shows what happened after an interruption. |
+| [Feedback & Improvement](https://masniper.github.io/agent-engine-releases/product/#catalog-feedback) | Links a failed attempt to its repair and compares the costs that agents report. |
+
+### Connect, store and move
+
+| Engine | What it is for |
+| --- | --- |
+| [Installation Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-setup) | Shows which files setup would touch before it changes one, and removes only what it owns. |
+| [Integration Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-hooks) | Connects Claude Code and Codex with hooks, and other clients over MCP. |
+| [Database Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-database) | Keeps the records in SQLite. A one-way copy to PostgreSQL is optional. |
+| [Workspace Engine](https://masniper.github.io/agent-engine-releases/product/#catalog-workspace) | Moves the history of a project to a new installation, or previews a patch apart from your files. |
+| [Website & Documentation](https://masniper.github.io/agent-engine-releases/product/#catalog-website) | Guides in eight languages with a sample handoff to follow. |
+| [Build & Release](https://masniper.github.io/agent-engine-releases/product/#catalog-release) | Windows and Linux archives with SHA-256 checksums. |
+
+## Offline experts
+
+An expert is a guide with sources, examples and checks that your agent reads only when the task needs it. All 60 are in the download and work without internet access. Three names install a whole field:
+
+| Field | Command | See what it made |
+| --- | --- | --- |
+| Web: interface design, React, Next.js, Vue, Node.js, Python, Go, databases, Docker and more | `assist init experts --install web` | [Two web apps](https://masniper.github.io/agent-engine-releases/experts/web/#gallery) |
+| Games: design, art, effects, combat, levels, sound, Godot, Unity and Unreal | `assist init experts --install game` | [Seven games to play](https://masniper.github.io/agent-engine-releases/experts/game/#gallery) |
+| Content: scripts, animated films, video editing, captions | `assist init experts --install content` | [Nine films](https://masniper.github.io/agent-engine-releases/experts/content/#gallery) |
+
+`assist init experts --recommended` adds only what fits the project it finds. [Browse all 60 experts](https://masniper.github.io/agent-engine-releases/experts/)
+
+[![Duskwatch, a browser game made with the game expert](docs/assets/experts/game/duskwatch.webp)](https://masniper.github.io/agent-engine-releases/experts/game/#gallery)
+
+*Duskwatch, a browser game that Claude built from one request with the game expert. Play it on a computer with a keyboard.*
+
+## Install on Windows or Linux
+
+You need an x86-64 computer with Windows, or Linux with glibc 2.34 or later, and Claude Code, Codex or another MCP client. Installing experts needs Python 3.11 or later. There is no macOS package yet.
+
+1. Download the ZIP for your system and `SHA256SUMS` from the [latest release](https://github.com/Masniper/agent-engine-releases/releases/latest).
+2. Check the ZIP before you open it.
 
    ```powershell
    # Windows (PowerShell): compare the output with the line for this file in SHA256SUMS
    (Get-FileHash .\agent-engine-windows-x86_64.zip -Algorithm SHA256).Hash.ToLower()
    ```
 
+   ```sh
+   # Linux
+   sha256sum --ignore-missing -c SHA256SUMS
+   ```
+
    If the hash does not match, delete the file and download it again.
 
-3. Extract into a fresh folder. Run `assist --version` and check for `Agent Engine 1.17.0`. Keep the companion files beside the executable.
+3. Extract it to a folder that you will keep, add that folder to `PATH` and leave the companion files beside the program.
+4. Run these commands in a Git repository. `preview` changes nothing. It prints the approval that `install` needs for each hook file.
 
-Before upgrading, stop all writers and back up the state directory and every project that shares it. Update every host that shares it, because 1.12.0 does not fully respect a waiting message.
+   ```sh
+   assist --version    # Agent Engine 1.17.0
+   assist preview
+   assist install
+   ```
 
----
+5. Run `assist capture-check --host claude` or `--host codex` and send its question in a fresh chat. This shows whether your chats are recorded. Codex asks you to trust the project hooks first.
 
-<div dir="rtl">
+The [guided setup](https://masniper.github.io/agent-engine-releases/start/) has the full commands for each system.
 
-# فایل‌های نصب Agent Engine
+**Upgrading?** Stop everything that writes to the ledger, and back up the state directory and every project that shares it. Then run `preview` and `install` with the new program, trust the changed hooks in Codex and run `assist init experts --update`.
 
-**نظرت عوض شد؟ چت بعدی خبر دارد.** Agent Engine درخواستت، همهٔ اصلاح‌ها، کارهای باز و نتیجهٔ تست‌ها را روی رایانهٔ خودت نگه می‌دارد. Claude Code و Codex هر دو همین سابقه را می‌خوانند و در آن می‌نویسند، پس هر کدام می‌تواند کار را ادامه بدهد.
+## How it compares
 
-این مخزن شامل مستندات عمومی، فایل‌های نصب و هش آن‌هاست. کد منبع Agent Engine خصوصی است.
+We ran these tools ourselves on small tests that we wrote. They describe one kind of task on one machine and do not rank the products.
 
-## نسخهٔ ۱٫۱۷٫۰
+| Right note first, 25 December 2026 | All 46 questions | Same language, 30 | Other language, 16 |
+| --- | ---: | ---: | ---: |
+| Agent Engine 1.13, project search | 38 | 23 | 15 |
+| Engram 3.9.0, default search | 26 | 26 | 0 |
+| MCP Memory 2.2.4 | 13 | 13 | 0 |
 
-یک صفحه یا برنامهٔ کوچک بخواه و چیزی بگیر که امروزی به نظر برسد. متخصص رابط کاربری از یک تصویر قوی شروع می‌کند، برای دسکتاپ چیدمان جدا می‌سازد و برنامهٔ در حال اجرا را بررسی می‌کند. در آزمون کور، سایت‌هایش هر ۱۶ مقایسه با نسخهٔ قبل را بردند و حدود یک‌سوم گران‌تر شدند.
+Engram did better when the question and the note shared a language. Agent Engine's whole lead comes from questions in the other language. [All results, including the ones we lost, and a test against SpannerCG and Graphify](https://masniper.github.io/agent-engine-releases/benchmarks/)
 
-از نسخهٔ ۱٫۱۵٫۰: یک نام کل یک حوزه را نصب می‌کند. متخصص بازی، بازی کوچکی می‌سازد که برد و باخت دارد؛ متخصص محتوا سناریو می‌نویسد، فیلم می‌سازد و ویدیویت را تدوین می‌کند. ۴۰ متخصص از ۶۰ متخصص آفلاین هم نسخهٔ تازه دارند. [هفت بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/) · [نه فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/)
+## Data and privacy
 
-[شروع کار](https://masniper.github.io/agent-engine-releases/fa/start/) · [چه چیزی عوض شده؟](https://masniper.github.io/agent-engine-releases/fa/releases/#whats-new) · [مقایسه با Engram، MCP Memory، SpannerCG و Graphify](https://masniper.github.io/agent-engine-releases/fa/benchmarks/) · [تغییرات نسخه](CHANGELOG.md)
+- Requests, corrections, notes and results stay in a folder on your computer, outside your repository.
+- The search model for Persian and English ships with the program and runs on your processor.
+- Agent Engine runs no model service and needs no account. Your coding agent still sends what it reads to its own provider.
+- Another project cannot open your notes unless you share one on purpose.
 
-## دریافت و بررسی
+[What stays on your machine](https://masniper.github.io/agent-engine-releases/trust/)
 
-۱. [آخرین نسخه](https://github.com/Masniper/agent-engine-releases/releases/latest) را باز کن و فایل ZIP مخصوص سیستم خود را همراه با `SHA256SUMS` بگیر.
+## Questions and answers
 
-۲. پیش از باز کردن فایل، هش آن را با خط همان فایل در `SHA256SUMS` مقایسه کن (دستورهای بالا برای لینوکس و ویندوز). اگر یکی نبود، فایل را پاک و دوباره دریافت کن.
+**Do I need both Claude Code and Codex?** No. One of them is enough. The record is the same when you add the other one later.
 
-۳. فایل را در پوشه‌ای تازه باز کن. با اجرای `assist --version` باید عبارت `Agent Engine 1.17.0` را ببینی. فایل‌های همراه را کنار فایل اجرایی نگه دار.
+**Does it work with Cursor or another client?** Any client that supports local MCP servers can use the 28 tools. Automatic recording of chats through hooks exists for Claude Code and Codex.
 
-پیش از ارتقا، همهٔ برنامه‌هایی را که در دفتر پروژه می‌نویسند متوقف کن و از پوشهٔ داده و همهٔ پروژه‌های متصل به آن پشتیبان بگیر. همهٔ دستیارهایی را که به این دفتر وصل‌اند با هم به‌روز کن، چون ۱٫۱۲٫۰ انتظار پیام‌ها را کامل رعایت نمی‌کند.
+**Is it a replacement for `CLAUDE.md` or `AGENTS.md`?** No. Those files hold standing rules. Agent Engine keeps the course of each task: what you asked, what you changed, what was checked and what is open.
 
-</div>
+**Is it open source?** No. The source is private. This repository holds the public files.
+
+**Where was it tested?** On Windows and on Ubuntu 24.04 in WSL. Real chats in Claude Code and Codex were checked on Windows only.
+
+**How do I remove it?** `assist remove` takes away the files it owns, leaves files that you changed and keeps your history.
+
+## New in 1.17.0
+
+Ask for a page or a small app and get one that looks like today. The interface expert starts from one strong picture, gives the desktop its own layout and checks the running app. In a blind trial its sites won 16 of 16 comparisons with the version before, at about a third more cost. The judges were two AI models that looked at pictures. [Changelog](CHANGELOG.md) · [All releases](https://github.com/Masniper/agent-engine-releases/releases)
+
+## Help
+
+Found a problem or a sentence that is not clear? [Open an issue](https://github.com/Masniper/agent-engine-releases/issues). Leave out private project data, keys and chat contents.
