@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rehearsal rooms: see what is free and book</title>
+<link rel="stylesheet" href="rehearsal/style.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<header class="top">
+  <div><strong id="shop">Rehearsal rooms</strong><span>Four rehearsal rooms upstairs</span></div>
+  <button id="mine">My booking</button>
+</header>
+<main class="page">
+  <div>
+    <h1>Which room is free this week?</h1>
+    <p class="lead" id="lead">Pick a day, then tap an hour.</p>
+    <div class="weekbar">
+      <h2 id="dayname">&nbsp;</h2>
+      <div><button data-week="0" aria-pressed="true">This week</button> <button data-week="1" aria-pressed="false">Next week</button></div>
+    </div>
+    <div class="days" id="days" role="group" aria-label="Day"></div>
+    <p class="key">The four lines on each day show how much of each room is still free: red, blue, yellow, green from the top.</p>
+    <div id="rooms"><p>Loading the rooms…</p></div>
+  </div>
+  <aside class="panel" id="panel" aria-label="Your booking"></aside>
+  <p class="sample" id="sample" hidden>Preview: the shop name, address, phone, prices, sizes and gear are samples. The room pictures are drawn by computer, not photographed.</p>
+</main>
+<div class="bar" id="bar"></div>
+<dialog id="dialog"></dialog>
+<p dir="ltr" style="margin:0;padding:.6rem 1rem;text-align:center;font:14px/1.6 system-ui,sans-serif;background:#fff;color:#333">Demo: what you type stays in this browser tab.</p>
+<script type="module" src="rehearsal/server.js"></script>
+</body>
+</html>

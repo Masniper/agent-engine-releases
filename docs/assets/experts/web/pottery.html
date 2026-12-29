@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>کارگاه خاک | کلاس سفالگری در تجریش</title>
+<meta name="description" content="کلاس چرخ، سفال با دست و لعاب‌کاری در تجریش. هر جلسه هشت نفر. همین‌جا جا بگیر.">
+<meta name="theme-color" content="#c5bdb3">
+<link rel="icon" href="pottery/icon.svg">
+<link rel="preload" href="pottery/fonts/estedad.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="pottery/site.css">
+<script id="data" type="application/json">{}</script>
+</head>
+<body class="home">
+<header class="hero">
+  <picture>
+    <source media="(max-width: 760px), (max-aspect-ratio: 1/1)" srcset="pottery/img/phone.webp" width="1080" height="1920">
+    <img src="pottery/img/hero.webp" width="2400" height="1350" fetchpriority="high" alt="کاسه‌ای از گِل خیس که هنوز روی چرخ سفالگری است و جای انگشت‌ها دور تا دورش مانده">
+  </picture>
+  <nav aria-label="اصلی"><a class="brand" href="#">کارگاه خاک</a><a href="#book">کلاس‌ها</a><a href="#place">نشانی</a></nav>
+  <div class="hero-text">
+    <h1>جای دستت خالیه</h1>
+    <p>کلاس سفالگری در تجریش. هر جلسه فقط هشت نفر.</p>
+    <a class="btn" href="#book">جا بگیر</a>
+    <p class="next" id="next"></p>
+  </div>
+</header>
+
+<main>
+  <section class="book" id="book" data-view="list" aria-label="کلاس‌ها و جا گرفتن">
+    <div class="names" role="radiogroup" aria-label="کدام کلاس؟" id="names"></div>
+    <div class="picture" id="picture"></div>
+    <div class="panel" id="panel" aria-live="off">
+      <noscript><p>برای جا گرفتن به <a href="tel:02100000000">۰۲۱۰۰۰۰۰۰۰۰</a> زنگ بزن.</p></noscript>
+    </div>
+  </section>
+
+  <section class="band">
+    <img src="pottery/img/band.webp" width="2400" height="1200" loading="lazy" alt="کاسهٔ فیروزه‌ای لعاب‌خورده که لبه‌اش در کوره قهوه‌ای شده، کنار دو لیوان">
+    <div><h2>آخرش مال خودته</h2>
+    <p>گِل باید خشک شود، بپزد، لعاب بخورد و دوباره برود توی کوره. این‌ها با ما. حدود سه هفته بعد زنگ می‌زنیم که بیایی ببری‌اش.</p></div>
+  </section>
+
+  <section class="place" id="place">
+    <h2>قبل از این‌که بیای</h2>
+    <dl>
+      <div><dt>لباس</dt><dd>چیزی بپوش که گِلی شدنش ناراحتت نکند. پیش‌بند داریم.</dd></div>
+      <div><dt>ناخن و انگشتر</dt><dd>ناخن کوتاه کار را راحت‌تر می‌کند. انگشتر را خانه بگذار.</dd></div>
+      <div><dt>وسایل</dt><dd>گِل، ابزار، لعاب و پخت با خودمان. دست خالی بیا.</dd></div>
+      <div class="where"><dt>نشانی</dt><dd>تجریش، خیابان مقصودبیک، کوچهٔ بهار، پلاک ۱۲، زیرزمین<br><small>از مترو تجریش حدود ده دقیقه پیاده است.</small></dd></div>
+      <div class="where"><dt>تلفن</dt><dd><a href="tel:02100000000"><bdi dir="ltr">۰۲۱۰۰۰۰۰۰۰۰</bdi></a></dd></div>
+    </dl>
+    <a class="btn light" href="#book">یک جلسه انتخاب کن</a>
+    <p class="note">نسخهٔ نمایشی: قیمت‌ها، روز و ساعت جلسه‌ها، شیوهٔ پرداخت، زمان پخت، نشانی و تلفنِ این صفحه فعلاً نمونه‌اند.</p>
+  </section>
+</main>
+<p dir="rtl" style="margin:0;padding:.6rem 1rem;text-align:center;font:14px/1.6 system-ui,sans-serif;background:#fff;color:#333">نسخهٔ نمایشی: هر چیزی که بنویسی در همین برگهٔ مرورگر می‌ماند.</p>
+<script type="module" src="pottery/server.js"></script>
+</body>
+</html>
