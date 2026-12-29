@@ -85,9 +85,9 @@
 
 | حوزه | فرمان | ساخته‌هایش را ببین |
 | --- | --- | --- |
-| وب: طراحی رابط، React، ‏Next.js، ‏Vue، ‏Node.js، پایتون، Go، پایگاه داده، داکر و بیشتر | `assist init experts --install web` | [دو وب‌اپ](https://masniper.github.io/agent-engine-releases/fa/experts/web/#gallery) |
+| وب: طراحی رابط، React، ‏Next.js، ‏Vue، ‏Node.js، پایتون، Go، پایگاه داده، داکر و بیشتر | `assist init experts --install web` | [پنج سایت](https://masniper.github.io/agent-engine-releases/fa/experts/web/#gallery) |
 | بازی: طراحی، گرافیک، جلوه، مبارزه، مرحله، صدا، Godot، ‏Unity و Unreal | `assist init experts --install game` | [هفت بازی](https://masniper.github.io/agent-engine-releases/fa/experts/game/#gallery) |
-| محتوا: سناریو، فیلم انیمیشنی، تدوین ویدیو، زیرنویس | `assist init experts --install content` | [نه فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/#gallery) |
+| محتوا: سناریو، فیلم انیمیشنی، تدوین ویدیو، زیرنویس | `assist init experts --install content` | [چهار فیلم](https://masniper.github.io/agent-engine-releases/fa/experts/content/#gallery) |
 
 با فرمان `assist init experts --recommended` فقط چیزهایی می‌آید که به پروژه‌ات می‌خورند. [دیدن هر ۶۰ متخصص](https://masniper.github.io/agent-engine-releases/fa/experts/)
 

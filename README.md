@@ -102,9 +102,9 @@ An expert is a guide with sources, examples and checks that your agent reads onl
 
 | Field | Command | See what it made |
 | --- | --- | --- |
-| Web: interface design, React, Next.js, Vue, Node.js, Python, Go, databases, Docker and more | `assist init experts --install web` | [Two web apps](https://masniper.github.io/agent-engine-releases/experts/web/#gallery) |
+| Web: interface design, React, Next.js, Vue, Node.js, Python, Go, databases, Docker and more | `assist init experts --install web` | [Five sites to try](https://masniper.github.io/agent-engine-releases/experts/web/#gallery) |
 | Games: design, art, effects, combat, levels, sound, Godot, Unity and Unreal | `assist init experts --install game` | [Seven games to play](https://masniper.github.io/agent-engine-releases/experts/game/#gallery) |
-| Content: scripts, animated films, video editing, captions | `assist init experts --install content` | [Nine films](https://masniper.github.io/agent-engine-releases/experts/content/#gallery) |
+| Content: scripts, animated films, video editing, captions | `assist init experts --install content` | [Four films](https://masniper.github.io/agent-engine-releases/experts/content/#gallery) |
 
 `assist init experts --recommended` adds only what fits the project it finds. [Browse all 60 experts](https://masniper.github.io/agent-engine-releases/experts/)
 
