@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Appointment replies: clickable prototype</title>
+<style>
+:root{--bg:#eef1ef;--card:#fff;--ink:#17231f;--mute:#56655f;--line:#d5ddd9;--brand:#0f6b55;--brand-soft:#e1f1ec;--warn:#8a4b00;--warn-soft:#fff0d6;--bad:#a12622;--bad-soft:#fde8e7;--info:#1d4f91;--info-soft:#e6eefa}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+button,select,input{font:inherit;color:inherit}
+button{min-height:36px;padding:6px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer}
+button:hover{border-color:var(--brand)}
+button.primary{background:var(--brand);border-color:var(--brand);color:#fff;font-weight:600}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid #2f7de1;outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.bar{background:#10231d;color:#fff;padding:10px 16px;display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.bar h1{font-size:14px;font-weight:600}
+.bar small{color:#b9cbc4;flex:1 1 260px}
+.bar button{color:var(--ink)}
+.bar #clock{font-weight:700;font-variant-numeric:tabular-nums}
+main{display:grid;grid-template-columns:360px minmax(0,1fr);gap:20px;padding:16px;max-width:1360px;margin:auto;align-items:start}
+.side-label{font-size:12px;font-weight:700;color:var(--mute);margin-bottom:6px}
+.whose{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.whose select{flex:1;min-height:36px;border:1px solid var(--line);border-radius:8px;background:var(--card);padding:4px 8px;min-width:0}
+.phone{border:10px solid #1c2421;border-radius:36px;background:#fff;height:680px;display:flex;flex-direction:column;overflow:hidden}
+.phead{padding:10px 14px;border-bottom:1px solid var(--line);text-align:center;font-weight:600;background:#f7f8f8}
+.pbody{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.msg{max-width:88%;padding:10px 12px;border-radius:16px;background:#e9ecee;align-self:flex-start;white-space:pre-line}
+.msg.me{background:var(--brand);color:#fff;align-self:flex-end}
+.when{font-size:11px;color:var(--mute);text-align:center}
+.link{display:block;margin-top:8px;width:100%;min-height:44px}
+.compose{display:flex;gap:6px;padding:10px;border-top:1px solid var(--line)}
+.compose input{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);border-radius:22px;padding:0 14px}
+.web h2{font-size:21px;line-height:1.25}
+.web button{min-height:48px;width:100%;text-align:center}
+.web .box{border:1px solid var(--line);border-radius:12px;padding:12px}
+.note{border-radius:10px;padding:10px 12px;background:var(--warn-soft);color:var(--warn)}
+.mute{color:var(--mute)}
+.desk{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.dhead{padding:14px 16px;border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:8px 20px;align-items:baseline}
+.dhead h2{font-size:18px;flex:1}
+.stat b{font-size:20px;font-variant-numeric:tabular-nums}
+section{padding:14px 16px;border-bottom:1px solid var(--line)}
+section h3{font-size:14px;margin-bottom:8px}
+.task{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;border:1px solid var(--line);border-left:5px solid var(--warn);border-radius:8px;padding:10px 12px;margin-bottom:8px}
+.task.free{border-left-color:var(--brand)}
+.task.msgt{border-left-color:var(--info)}
+.task>div:first-child{flex:1 1 240px}
+.acts{display:flex;flex-wrap:wrap;gap:6px}
+.acts select{min-height:36px;border:1px solid var(--line);border-radius:8px;background:#fff;max-width:100%}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:8px 6px;border-top:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;color:var(--mute);border-top:0}
+.tag{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:600;white-space:nowrap;background:#eceff0}
+.tag.ok{background:var(--brand-soft);color:var(--brand)}
+.tag.warn{background:var(--warn-soft);color:var(--warn)}
+.tag.bad{background:var(--bad-soft);color:var(--bad)}
+.tag.info{background:var(--info-soft);color:var(--info)}
+.log{font-size:13px;color:var(--mute);margin:0;padding-left:18px}
+#toast{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#10231d;color:#fff;border-radius:10px;padding:10px 14px;display:flex;gap:12px;align-items:center;max-width:92vw;z-index:9}
+#toast[hidden]{display:none}
+#toast button{color:var(--ink)}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.phone{max-width:380px;margin:auto}.tag{white-space:normal}}
+</style>
+<link rel="icon" href="data:,"></head>
+<body>
+<header class="bar">
+  <h1>Prototype · invented clinic and people</h1>
+  <span id="clock" aria-live="polite"></span>
+  <button id="next" class="primary" style="color:#fff"></button>
+  <button id="reset">Start over</button>
+  <small id="hint"></small>
+</header>
+<main>
+  <div>
+    <p class="side-label">PET OWNER'S PHONE</p>
+    <div class="whose"><label for="who">Holding</label><select id="who"></select></div>
+    <div class="phone">
+      <div class="phead" id="phead"></div>
+      <div class="pbody" id="pbody"></div>
+      <form class="compose" id="compose">
+        <input id="text" aria-label="Text message to the clinic" placeholder="Reply 1, 2, 3 or type">
+        <button class="primary">Send</button>
+      </form>
+    </div>
+  </div>
+  <div>
+    <p class="side-label">FRONT DESK COMPUTER</p>
+    <div class="desk" id="desk"></div>
+  </div>
+</main>
+<div id="toast" role="status" hidden></div>
+<noscript><p>This prototype needs JavaScript.</p></noscript>
+<script>
+"use strict";
+const DAY="Thu 14 Jan";
+const DAYS=[
+ {clock:"Mon 11 Jan, 09:00",next:"Go to Tuesday",hint:"3 days before. Texts have just gone out. Answer on the phone and watch the desk change."},
+ {clock:"Tue 12 Jan, 09:00",next:"Go to Wednesday",hint:"Silent owners got one more text. Some others replied on their own (simulated)."},
+ {clock:"Wed 13 Jan, 09:00",next:"Go to visit day",hint:"Day before. Whoever is still silent is now on the desk's call list."},
+ {clock:"Thu 14 Jan, 08:00",next:"",hint:"Visit day. Mark who arrived. An unanswered visit is still booked: silence never cancels."}
+];
+const NEW_TIMES=["Fri 15 Jan, 16:00","Mon 18 Jan, 08:30","Tue 19 Jan, 17:30","Sat 23 Jan, 10:00"];
+let S, undoState=null, toastTimer;
+
+function fresh(){
+  const a=(id,time,owner,pet,what,extra={})=>({id,time,owner,pet,what,status:"waiting",view:"sms",thread:[],note:"",...extra});
+  S={day:0,who:"a1",log:[],msgs:[],
+   appts:[
+    a("a1","09:00","Sam Rivera","Biscuit","vaccination"),
+    a("a2","09:30","Priya Shah","Miso","yearly check-up"),
+    a("a3","10:00","Alex Kim","Juno","dental clean under anaesthetic",{surgery:true}),
+    a("a4","10:30","Jordan Lee","Pepper","follow-up visit"),
+    a("a5","11:00","Chris Novak","Olive","blood test",{landline:true}),
+    a("a6","11:30","Dana Ortiz","Ziggy","skin check")
+   ],
+   slots:[], /* freed times: {time, state:open|offered|filled|closed, to} */
+   wait:[
+    {id:"w1",owner:"Noor Haddad",pet:"Luna",what:"limping check",pref:"mornings",thread:[],state:"waiting"},
+    {id:"w2",owner:"Ben Carter",pet:"Coco",what:"vaccination",pref:"any time",thread:[],state:"waiting"},
+    {id:"w3",owner:"Mei Tan",pet:"Nori",what:"nail trim",pref:"before 11:00",thread:[],state:"waiting"}
+   ]};
+  S.appts.forEach(p=>{
+    if(p.landline){log(`${p.owner} has no mobile number. No text sent.`);return}
+    sms(p,`Maple Street Vet: ${p.pet}'s ${p.what} is ${DAY} at ${p.time}. Can you make it?\n\nReply 1 = yes, 2 = change time, 3 = cancel. Reply STOP to end texts.${p.surgery?"\n\nNo food for Juno after 22:00 the night before. Water is fine.":""}`,true);
+  });
+  log("Reminders sent to 5 owners.");
+}
+const stamp=()=>DAYS[S.day].clock;
+function log(t){S.log.unshift(`${stamp()}: ${t}`)}
+function sms(p,body,link){p.thread.push({body,link,at:stamp(),me:false})}
+function mine(p,body){p.thread.push({body,at:stamp(),me:true})}
+const byId=id=>S.appts.find(p=>p.id===id)||S.wait.find(p=>p.id===id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+/* ---------- state changes ---------- */
+function clearMsgs(p){S.msgs=S.msgs.filter(m=>m.id!==p.id)}
+function confirmAppt(p,by){
+  p.status="confirmed";p.view="done";clearMsgs(p);
+  log(`${p.pet} (${p.owner}) is coming. ${by}`);
+  if(!p.landline)sms(p,`Thanks. See you and ${p.pet} ${DAY} at ${p.time}.`);
+}
+function freeSlot(time){S.slots.push({time,state:S.day>=3?"closed":"open",to:null})}
+function cancelAppt(p,by){
+  p.status="cancelled";p.view="done";clearMsgs(p);freeSlot(p.time);
+  log(`${p.pet} cancelled, ${p.time} is free. ${by}`);
+  if(!p.landline)sms(p,`${p.pet}'s ${DAY} visit is cancelled. No need to call. If ${p.pet} is unwell, or this was a mistake, ring 555-0142.`);
+}
+function moveAppt(p,when){
+  p.status="moved";p.view="done";p.note=when;clearMsgs(p);freeSlot(p.time);
+  log(`${p.pet} moved to ${when}, ${p.time} is free.`);
+  sms(p,`Done. ${p.pet} is now booked ${when}. We'll text you before the visit.`);
+}
+function askDesk(p,text){
+  S.msgs.push({id:p.id,text,at:stamp()});
+  log(`Message from ${p.owner}.`);
+}
+function needsTime(p){
+  if(p.surgery){p.view="sms";askDesk(p,"Wants to change the dental procedure time.");sms(p,"A dental under anaesthetic needs the team to pick the new time. We've told the desk and they'll contact you. Your current time is held until then.");}
+  else p.view="times";
+}
+function takeOffer(w,yes){
+  const s=S.slots.find(s=>s.to===w.id&&s.state==="offered");if(!s)return;
+  if(yes){s.state="filled";w.state="booked";w.view="done";mine(w,"YES");sms(w,`Booked: ${w.pet}, ${DAY} at ${s.time}.`);log(`${w.owner} took ${s.time} for ${w.pet}. Slot refilled.`)}
+  else{s.state="open";s.to=null;w.state="declined";w.view="done";mine(w,"NO");sms(w,"No problem. You keep your place on the list.");log(`${w.owner} passed on ${s.time}.`)}
+}
+function advance(){
+  if(S.day>=3)return;
+  S.day++;
+  S.slots.filter(s=>s.state==="offered").forEach(s=>{const w=byId(s.to);w.state="no reply";sms(w,`The ${s.time} offer has ended. You keep your place on the list.`);log(`Offer to ${w.owner} for ${s.time} ran out.`);s.state="open";s.to=null});
+  if(S.day===1){
+    ["a3","a4"].map(byId).filter(p=>p.status==="waiting"&&p.id!==S.who&&!p.thread.some(m=>m.me)).forEach(p=>{mine(p,"1");confirmAppt(p,"Replied by text.")});
+    S.appts.filter(p=>p.status==="waiting"&&!p.landline&&!S.msgs.some(m=>m.id===p.id)).forEach(p=>sms(p,`Maple Street Vet: we haven't heard about ${p.pet}, ${DAY} ${p.time}. Reply 1 = yes, 2 = change, 3 = cancel.`,true));
+  }
+  if(S.day===3){S.slots.forEach(s=>{if(s.state==="open")s.state="closed"})}
+}
+
+/* ---------- phone ---------- */
+function phoneHTML(p){
+  const isWait=p.id[0]==="w";
+  if(p.landline)return `<p class="note">${esc(p.owner)} gets no texts (landline only, or replied STOP). The desk calls them, as today.</p>`;
+  const offer=isWait&&S.slots.find(s=>s.to===p.id&&s.state==="offered");
+  if(p.view==="times")return `<div class="web" style="display:contents"><p class="mute">Maple Street Vet</p><h2>Pick a new time for ${p.pet}</h2>${NEW_TIMES.map(t=>`<button data-act="move" data-t="${t}">${t}</button>`).join("")}<button data-act="call">None of these work: ask the desk</button><button data-act="page">Back</button></div>`;
+  if(p.view==="cancel")return `<div class="web" style="display:contents"><p class="mute">Maple Street Vet</p><h2>Cancel ${p.pet}'s visit at ${p.time}?</h2><p class="note">If ${p.pet} is unwell or getting worse, ring us on 555-0142 now. Don't wait for a new booking.</p><button class="primary" data-act="cancel">Yes, cancel it</button><button data-act="times">Change the time instead</button><button data-act="page">Keep it</button></div>`;
+  if(p.view==="page"){
+    const open=["waiting","confirmed","unreached"].includes(p.status);
+    return `<div class="web" style="display:contents"><p class="mute">Maple Street Vet · no login needed</p>
+    <h2>${open?`Can you bring ${p.pet}?`:p.status==="moved"?`${p.pet} has a new time`:`This visit is closed`}</h2>
+    <div class="box"><b>${p.status==="moved"?esc(p.note):`${DAY} at ${p.time}`}</b><br>${p.what}<br><span class="mute">14 Maple Street</span></div>
+    ${p.surgery?`<p class="note">No food after 22:00 the night before. Water is fine.</p>`:""}
+    ${open?`${p.status==="confirmed"?`<p><span class="tag ok">You said yes</span></p>`:`<button class="primary" data-act="confirm">Yes, we're coming</button>`}<button data-act="times">Change the time</button><button data-act="askcancel">Cancel the visit</button>`:""}
+    <button data-act="sms">Back to messages</button></div>`;
+  }
+  let h=p.thread.map((m,i)=>`<div class="when">${m.at}</div><div class="msg ${m.me?"me":""}">${esc(m.body)}${m.link&&i===p.thread.map(x=>!!x.link).lastIndexOf(true)?`<button class="link" data-act="page">Open maplest.vet/a/7Kd2</button>`:""}</div>`).join("");
+  if(offer)h+=`<div class="acts"><button class="primary" data-act="take">Yes, book it</button><button data-act="pass">No thanks</button></div>`;
+  return h||`<p class="mute">No messages yet. ${p.owner} is on the waiting list and gets a text only if the desk offers a time.</p>`;
+}
+
+/* ---------- desk ---------- */
+const TAGS={waiting:["No answer yet",""],confirmed:["Coming","ok"],cancelled:["Cancelled","bad"],moved:["Moved","info"],arrived:["Arrived","ok"],noshow:["Did not come","bad"],unreached:["Called, no answer","warn"]};
+function deskHTML(){
+  const A=S.appts, n=f=>A.filter(f).length;
+  const open=S.slots.filter(s=>s.state==="open"||s.state==="offered");
+  let tasks=S.msgs.map((m,i)=>{const p=byId(m.id);return `<div class="task msgt"><div><b>Message · ${p.owner} (${p.pet}, ${p.time||"waiting list"})</b><br>“${esc(m.text)}”</div><div class="acts"><button data-desk="handled" data-i="${i}">Mark handled</button></div></div>`}).join("");
+  tasks+=S.slots.map((s,i)=>{
+    if(s.state==="offered"){const w=byId(s.to);return `<div class="task free"><div><b>${s.time} held for ${w.owner}</b><br>Offer sent. Waiting until the next day.</div><div class="acts"><button data-desk="phone" data-id="${w.id}">See their phone</button><button data-desk="withdraw" data-i="${i}">Withdraw</button></div></div>`}
+    if(s.state!=="open")return "";
+    const c=S.wait.filter(w=>!["offered","booked"].includes(w.state)&&!w.landline);
+    return `<div class="task free"><div><b>${s.time} is free</b><br>Offer it to one person at a time, so nobody is told yes and then no.</div><div class="acts">${c.length?`<select id="pick${i}" aria-label="Who to offer ${s.time} to">${c.map(w=>`<option value="${w.id}">${w.owner} · ${w.pet}, ${w.what} (${w.pref})</option>`).join("")}</select><button class="primary" data-desk="offer" data-i="${i}">Send offer</button>`:"Waiting list used up."}<button data-desk="leave" data-i="${i}">Leave empty</button></div></div>`}).join("");
+  const calls=A.filter(p=>(p.status==="waiting"||p.status==="unreached")&&(S.day>=2||p.landline));
+  tasks+=calls.map(p=>`<div class="task"><div><b>Call ${p.owner} · 555-01${p.id.slice(1)}0</b><br>${p.pet}, ${p.time}, ${p.what}. ${p.landline?"Landline only.":p.thread.some(m=>m.me)||S.msgs.some(m=>m.id===p.id)?"Replied, but the visit is not confirmed.":"No reply to the texts."}${p.status==="unreached"?" <b>Tried once.</b>":""}</div><div class="acts"><button data-desk="yes" data-id="${p.id}">Coming</button><button data-desk="no" data-id="${p.id}">Cancel</button><button data-desk="na" data-id="${p.id}">No answer</button></div></div>`).join("");
+  return `<div class="dhead"><h2>${DAY} · Dr. Morgan</h2>
+   <span class="stat"><b>${n(p=>p.status==="confirmed"||p.status==="arrived")}</b> coming</span>
+   <span class="stat"><b>${n(p=>p.status==="waiting"||p.status==="unreached")}</b> not answered</span>
+   <span class="stat"><b>${open.length}</b> free to fill</span>
+   <span class="stat"><b>${S.slots.filter(s=>s.state==="filled").length}</b> refilled</span></div>
+  <section><h3>Needs you</h3>${tasks||`<p class="mute">Nothing to do. Replies arrive here on their own.</p>`}</section>
+  <section><h3>The day</h3><div class="scroll"><table><tr><th>Time</th><th>Pet and owner</th><th>Status</th><th><span class="mute">Actions</span></th></tr>
+   ${A.map(p=>{const [t,c]=TAGS[p.status];const s=S.slots.find(s=>s.time===p.time);
+     const fill=s&&s.state==="filled"?byId(s.to):null;
+     return `<tr><td>${p.time}</td><td><b>${p.pet}</b> · ${p.owner}<br><span class="mute">${p.what}</span>${fill?`<br><span class="tag ok">Refilled: ${fill.pet} · ${fill.owner}</span>${fill.status?` <span class="tag ${TAGS[fill.status][1]}">${TAGS[fill.status][0]}</span>`:""}`:""}</td><td><span class="tag ${c}">${t}</span>${p.note?`<br><span class="mute">${p.note}</span>`:""}</td><td><div class="acts">${
+      S.day===3&&fill&&!fill.status?`<button data-desk="arrived" data-id="${fill.id}">Arrived</button><button data-desk="noshow" data-id="${fill.id}">No-show</button>`
+      :S.day===3&&["waiting","confirmed","unreached"].includes(p.status)?`<button data-desk="arrived" data-id="${p.id}">Arrived</button><button data-desk="noshow" data-id="${p.id}">No-show</button>`
+      :`<button data-desk="phone" data-id="${p.id}">Phone</button>${["waiting","confirmed","unreached"].includes(p.status)?`<button data-desk="no" data-id="${p.id}">Cancel</button>`:""}`}</div></td></tr>`}).join("")}
+  </table></div></section>
+  <section><h3>What happened</h3><ul class="log">${S.log.slice(0,8).map(l=>`<li>${esc(l)}</li>`).join("")}</ul></section>`;
+}
+
+/* ---------- render and events ---------- */
+const $=id=>document.getElementById(id);
+function render(){
+  const d=DAYS[S.day];
+  $("clock").textContent=d.clock;$("hint").textContent=d.hint;
+  $("next").textContent=d.next||"End of demo";$("next").disabled=!d.next;
+  $("who").innerHTML=`<optgroup label="Booked ${DAY}">${S.appts.map(p=>`<option value="${p.id}">${p.owner} (${p.pet})</option>`).join("")}</optgroup><optgroup label="Waiting list">${S.wait.map(p=>`<option value="${p.id}">${p.owner} (${p.pet})</option>`).join("")}</optgroup>`;
+  $("who").value=S.who;
+  const p=byId(S.who);
+  $("phead").textContent=["page","times","cancel"].includes(p.view)?"maplest.vet":"Maple Street Vet";
+  $("pbody").innerHTML=phoneHTML(p);
+  if(!["page","times","cancel"].includes(p.view))$("pbody").scrollTop=1e6;else $("pbody").scrollTop=0;
+  $("compose").style.display=p.landline||["page","times","cancel"].includes(p.view)?"none":"flex";
+  $("desk").innerHTML=deskHTML();
+}
+function toast(text,canUndo){
+  const t=$("toast");t.innerHTML=`<span>${esc(text)}</span>${canUndo?`<button id="undo">Undo</button>`:""}`;t.hidden=false;
+  clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,8000);
+}
+$("who").onchange=e=>{S.who=e.target.value;render()};
+$("next").onclick=()=>{undoState=null;$("toast").hidden=true;advance();render()};
+$("reset").onclick=()=>{undoState=null;$("toast").hidden=true;fresh();render()};
+$("toast").onclick=e=>{if(e.target.id==="undo"&&undoState){S=JSON.parse(undoState);undoState=null;$("toast").hidden=true;render()}};
+
+$("pbody").onclick=e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;
+  const p=byId(S.who), a=b.dataset.act;undoState=null;$("toast").hidden=true;
+  if(a==="page"||a==="sms")p.view=a;
+  if(a==="askcancel")p.view="cancel";
+  if(a==="times")needsTime(p);
+  if(a==="confirm")confirmAppt(p,"Used the link.");
+  if(a==="cancel")cancelAppt(p,"Used the link.");
+  if(a==="move")moveAppt(p,b.dataset.t);
+  if(a==="call"){p.view="sms";askDesk(p,"None of the offered times work. Please contact me.");sms(p,`We've told the desk. Your ${p.time} time is held until they reach you.`)}
+  if(a==="take")takeOffer(p,true);
+  if(a==="pass")takeOffer(p,false);
+  render();
+};
+$("compose").onsubmit=e=>{
+  e.preventDefault();
+  const v=$("text").value.trim();if(!v)return;$("text").value="";
+  const p=byId(S.who), k=v.toLowerCase(), open=["waiting","confirmed","unreached"].includes(p.status);
+  const offer=S.slots.some(s=>s.to===p.id&&s.state==="offered");
+  undoState=null;$("toast").hidden=true;
+  if(offer&&/^(y|yes)$/.test(k))takeOffer(p,true);
+  else if(offer&&/^(n|no)$/.test(k))takeOffer(p,false);
+  else{
+    mine(p,v);
+    if(k==="stop"){p.landline=true;if(offer){const s=S.slots.find(s=>s.to===p.id&&s.state==="offered");s.state="open";s.to=null;p.state="waiting"}log(`${p.owner} stopped texts. Call them from now on.`)}
+    else if(open&&S.day<3&&/^(1|y|yes)$/.test(k))confirmAppt(p,"Replied by text.");
+    else if(open&&k==="2"){if(p.surgery)needsTime(p);else sms(p,"Pick a new time here. Your current one is held until you do.",true)}
+    else if(open&&k==="3")cancelAppt(p,"Replied by text.");
+    else{askDesk(p,v);sms(p,"Got it. A person at the desk will read this during opening hours. If it's urgent, ring 555-0142.")}
+  }
+  render();
+};
+$("desk").onclick=e=>{
+  const b=e.target.closest("[data-desk]");if(!b)return;
+  const a=b.dataset.desk, i=+b.dataset.i;
+  if(a==="phone"){S.who=b.dataset.id;render();$("who").scrollIntoView({block:"nearest",behavior:"smooth"});return}
+  const before=JSON.stringify(S), p=b.dataset.id&&byId(b.dataset.id);
+  if(a==="no"&&!p.landline&&!confirm(`Cancel ${p.pet} at ${p.time}? ${p.owner} will get a text.`))return;
+  let said="Saved.";
+  if(a==="yes"){confirmAppt(p,"By phone.");said=`${p.pet}: coming.`}
+  if(a==="no"){cancelAppt(p,"Cancelled by the desk.");said=`${p.pet} cancelled. ${p.time} is free.`}
+  if(a==="na"){p.status="unreached";log(`Called ${p.owner}, no answer. Visit stays booked.`);said="Noted. The visit stays booked."}
+  if(a==="arrived"||a==="noshow"){p.status=a;log(`${p.pet}: ${TAGS[a][0].toLowerCase()}.`);said=`${p.pet}: ${TAGS[a][0].toLowerCase()}.`}
+  if(a==="handled"){S.msgs.splice(i,1);said="Message marked handled."}
+  if(a==="leave"){S.slots[i].state="closed";said="Slot left empty."}
+  if(a==="offer"){
+    const s=S.slots[i], w=byId($("pick"+i).value);
+    s.state="offered";s.to=w.id;w.state="offered";w.view="sms";
+    sms(w,`Maple Street Vet: a time opened for ${w.pet}: ${DAY} at ${s.time}. Want it? Reply YES or NO. We'll hold it for you until tomorrow morning.`);
+    log(`Offered ${s.time} to ${w.owner}.`);S.who=w.id;said=`Offer sent. The phone now shows ${w.owner}'s.`;
+  }
+  if(a==="withdraw"){const s=S.slots[i], w=byId(s.to);w.state="waiting";sms(w,`Sorry, the ${s.time} time is no longer available. You keep your place on the list.`);s.state="open";s.to=null;said="Offer withdrawn."}
+  /* a sent text cannot be taken back, so no undo for offers and withdrawals */
+  const canUndo=!["offer","withdraw","yes","no"].includes(a)||(p&&p.landline);
+  undoState=canUndo?before:null;
+  render();toast(said,canUndo);
+};
+fresh();render();
+</script>
+<p dir="ltr" style="margin:0;padding:.6rem 1rem;text-align:center;font:14px/1.6 system-ui,sans-serif;background:#fff;color:#333">Demo with invented data. What you do stays in this tab. <a href="clinic-note.html" style="color:#0d5b52">Why is it designed like this?</a></p>
+</body>
+</html>

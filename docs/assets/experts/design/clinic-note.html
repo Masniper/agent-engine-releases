@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>No-shows: what we are fixing</title><link rel="icon" href="data:,"><style>body{max-width:820px;margin:0 auto;padding:24px 20px 60px;font:17px/1.8 system-ui,sans-serif;color:#1b2a28;background:#fbfaf6}table{border-collapse:collapse;width:100%}td,th{border:1px solid #d9d6cc;padding:8px 12px;text-align:start;vertical-align:top}h1{line-height:1.3}a{color:#0d5b52}code{direction:ltr;unicode-bidi:isolate}@media(max-width:600px){td,th{padding:7px 8px;font-size:15px}}</style></head>
+<body><p><a href="clinic.html">Back to the prototype</a></p>
+<h1>No-shows: what we are fixing</h1>
+<h2>Are we solving the right problem?</h2>
+<p><strong>Partly.</strong> "No-shows" is the symptom you count. The cost is a <strong>vet's time left empty because you heard too late to give it to someone else</strong>. A reminder only helps people who forgot. An easy "cancel" or "change" turns some no-shows into early notice, and a waiting list turns notice into a visit.</p>
+<p>We have not checked that the morning phone time is confirmation calls. If it is mostly new bookings, prescriptions or worried owners, this will not free the morning, and online booking or phone routing may matter more.</p>
+<p><strong>Before building (one week, a paper tally):</strong> what each call is about; for each no-show, the visit type, how far ahead it was booked and, if you reach them, why. Also check whether your current practice software already sends two-way texts. If it does, switch that on before building anything.</p>
+<h2>Decisions</h2>
+<p>Based on general design judgment, not on research with your clinic.</p>
+<markdown-accessiblity-table><table>
+<thead>
+<tr>
+<th>Decision</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Text message plus a web page; no app, no login</td>
+<td>An occasional visit does not justify an install.</td>
+</tr>
+<tr>
+<td>Yes, change and cancel are all offered</td>
+<td>Cancelling must be easier than not turning up. No guilt wording.</td>
+</tr>
+<tr>
+<td>Ask 3 days before, nudge once, call the day before</td>
+<td>Leaves time to refill. These timings are a first guess.</td>
+</tr>
+<tr>
+<td>Silence never cancels a visit</td>
+<td>A missed text must not cost an animal its care.</td>
+</tr>
+<tr>
+<td>Desk sees a "Needs you" list above the day</td>
+<td>Staff act on exceptions instead of calling everyone.</td>
+</tr>
+<tr>
+<td>A person offers a freed slot, to one owner at a time</td>
+<td>They can judge fit; nobody gets a yes and then a no.</td>
+</tr>
+<tr>
+<td>Surgery changes go to the desk</td>
+<td>Fasting, theatre time and clinical urgency.</td>
+</tr>
+<tr>
+<td>Cancel screen says to ring if the pet is unwell; typed messages reach a person</td>
+<td>A self-service screen must not delay care.</td>
+</tr>
+<tr>
+<td>No deposits or no-show fees yet</td>
+<td>They may deter people from seeking care. Revisit with reasons in hand.</td>
+</tr>
+</tbody>
+</table></markdown-accessiblity-table>
+<h2>How we will know</h2>
+<p>Record 4 weeks before and 8 weeks after: no-shows, cancellations under 24 hours, freed slots refilled, desk minutes on the phone. Agree the target once the starting numbers exist. If no-shows barely move, the cause is not forgetting or difficulty cancelling.</p>
+<h2>What we do not know yet</h2>
+<ul>
+<li>Why people miss visits, and whether some visit types or owners miss far more.</li>
+<li>What fills the front desk's morning.</li>
+<li>Which practice software you use and whether it can sync. Without sync, staff would type everything twice, and I would not build this.</li>
+<li>How many owners have mobiles, read texts, or need another language.</li>
+<li>Whether enough people want short-notice slots to keep a waiting list.</li>
+<li>The texting and consent rules where you are, and the cost per message.</li>
+</ul>
+<p><strong>Not tested:</strong> no owner or receptionist has used the prototype. Try it with 5 owners and everyone who works the desk. The prototype covers one vet and one day; it has no real texting, sync, new booking or settings. Names and numbers in it are invented.</p>
+</body>
+</html>
