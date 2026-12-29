@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>نانِ الان — نانوایی محله</title>
+<meta name="theme-color" content="#2a170c">
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="bakery/app.css">
+</head>
+<body class="shopfront">
+<header class="hero">
+  <picture>
+    <source media="(max-width: 700px)" srcset="bakery/img/heroPhone.webp" width="1200" height="820">
+    <img src="bakery/img/hero.webp" width="2400" height="800" alt="بربری، سنگک، تافتون و لواشِ تازه روی میز چوبیِ آردپاشیده">
+  </picture>
+  <div class="hero-text">
+    <p class="shop"><strong id="shopName">نانوایی محله</strong><span id="shopAddress"></span></p>
+    <h1 id="headline">از تنور چه درآمده؟</h1>
+    <p class="lead" id="lead"></p>
+  </div>
+</header>
+
+<p class="banner" id="offline" role="status" hidden>ارتباط با نانوایی قطع است؛ عددها ممکن است کهنه باشند. خودمان دوباره وصل می‌شویم.</p>
+
+<main class="counter">
+  <section aria-labelledby="listTitle">
+    <div class="section-head">
+      <h2 id="listTitle">روی پیشخوان</h2>
+      <p>زنده، بدون تازه‌کردنِ صفحه</p>
+    </div>
+    <ul class="breads" id="breads"></ul>
+    <p class="note" id="sample" hidden>نسخهٔ نمایشی: قیمت‌ها و نشانی نمونه‌اند.</p>
+  </section>
+
+  <aside id="side">
+    <form id="order" class="panel" novalidate>
+      <h2>کنار بگذارید</h2>
+      <p class="empty" id="emptyCart">با دکمهٔ «+» کنار هر نان، تعداد را انتخاب کنید.</p>
+      <ul class="lines" id="lines"></ul>
+      <p class="total" id="totalRow" hidden><span>جمع (دم دخل می‌دهید)</span> <strong id="total"></strong></p>
+      <label for="name">نام</label>
+      <input id="name" name="name" autocomplete="name" maxlength="40">
+      <p class="err" id="nameErr"></p>
+      <label for="phone">موبایل</label>
+      <input id="phone" name="phone" inputmode="tel" autocomplete="tel" dir="ltr" maxlength="16" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+      <p class="err" id="phoneErr"></p>
+      <p class="err" id="formErr" role="alert"></p>
+      <button class="primary" id="submit">کنار بگذار</button>
+      <p class="hint" id="holdHint"></p>
+    </form>
+    <section id="ticket" class="ticket" hidden aria-live="polite" tabindex="-1"></section>
+  </aside>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <p><strong id="barCount"></strong><span id="barTotal"></span></p>
+  <button class="primary" type="button" id="barGo">ادامه</button>
+</div>
+<noscript><p class="banner">برای دیدنِ موجودی، جاوااسکریپتِ مرورگر را روشن کنید.</p></noscript>
+<p dir="rtl" style="margin:0;padding:.6rem 1rem;text-align:center;font:14px/1.6 system-ui,sans-serif;background:#fff;color:#333">نسخهٔ نمایشی: هر چیزی که بنویسی در همین برگهٔ مرورگر می‌ماند.</p>
+<script type="module" src="bakery/server.js"></script>
+</body>
+</html>
