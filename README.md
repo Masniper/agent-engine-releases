@@ -98,13 +98,15 @@ Agent Engine has 19 areas with 55 commands, 40 subcommands and 28 MCP tools. Eac
 
 ## Offline experts
 
-An expert is a guide with sources, examples and checks that your agent reads only when the task needs it. All 60 are in the download and work without internet access. Three names install a whole field:
+An expert is a guide with sources, examples and checks that your agent reads only when the task needs it. All 60 are in the download and work without internet access. Five names install a whole field:
 
 | Field | Command | See what it made |
 | --- | --- | --- |
 | Web: interface design, React, Next.js, Vue, Node.js, Python, Go, databases, Docker and more | `assist init experts --install web` | [Five sites to try](https://masniper.github.io/agent-engine-releases/experts/web/#gallery) |
 | Games: design, art, effects, combat, levels, sound, Godot, Unity and Unreal | `assist init experts --install game` | [Seven games to play](https://masniper.github.io/agent-engine-releases/experts/game/#gallery) |
 | Content: scripts, animated films, video editing, captions | `assist init experts --install content` | [Four films](https://masniper.github.io/agent-engine-releases/experts/content/#gallery) |
+| Mobile: interface design, iOS and Android rules, Android, Swift, Flutter, React Native, Expo, App Store privacy check | `assist init experts --install mobile` | [Two apps to try](https://masniper.github.io/agent-engine-releases/experts/mobile/#gallery) |
+| Product design: research, flows, psychology, platform rules, interface design | `assist init experts --install design` | [Two designs to click through](https://masniper.github.io/agent-engine-releases/experts/design/#gallery) |
 
 `assist init experts --recommended` adds only what fits the project it finds. [Browse all 60 experts](https://masniper.github.io/agent-engine-releases/experts/)
 
@@ -135,7 +137,7 @@ You need an x86-64 computer with Windows, or Linux with glibc 2.34 or later, and
 4. Run these commands in a Git repository. `preview` changes nothing. It prints the approval that `install` needs for each hook file.
 
    ```sh
-   assist --version    # Agent Engine 1.17.0
+   assist --version    # Agent Engine 1.18.0
    assist preview
    assist install
    ```
@@ -181,9 +183,9 @@ Engram did better when the question and the note shared a language. Agent Engine
 
 **How do I remove it?** `assist remove` takes away the files it owns, leaves files that you changed and keeps your history.
 
-## New in 1.17.0
+## New in 1.18.0
 
-Ask for a page or a small app and get one that looks like today. The interface expert starts from one strong picture, gives the desktop its own layout and checks the running app. In a blind trial its sites won 16 of 16 comparisons with the version before, at about a third more cost. The judges were two AI models that looked at pictures. [Changelog](CHANGELOG.md) · [All releases](https://github.com/Masniper/agent-engine-releases/releases)
+One command now brings everything for a phone app, and one more for product design. In a blind trial the design pack won 8 of 8 comparisons with Claude without it. The mobile pack won 5 of 8, below the 6 we had asked for, so we do not claim better looking apps, but it answers questions about current phone tools far better. The judges were two AI models that looked at pictures. [Changelog](CHANGELOG.md) · [All releases](https://github.com/Masniper/agent-engine-releases/releases)
 
 ## Help
 
